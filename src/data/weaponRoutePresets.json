@@ -1,16 +1,14 @@
 {
   "_comment": "推荐武器路线导出的装备预设，键是「实验体名|武器类型」。由 scripts/sync-weapon-routes.mjs 与 scripts/build-weapon-route-presets.mjs 生成，不要手改。",
   "_usage": "切换实验体或武器类型时，若用户没有自己改过这个组合的配装，就套用这里的预设；用户改过则以用户的为准（存在浏览器缓存里）。",
-  "generatedAt": "2026-11-26T07:28:31.754Z",
+  "generatedAt": "2026-12-04T14:53:55.634Z",
   "source": "dak.gg routes API (zh-CN) + pypy-vrc/er-gamedata WeaponRoute.json fallback",
   "counts": {
     "routes": 120,
     "presets": 120,
     "heroes": 92,
     "byVersion": {
-      "13.1.0": 81,
-      "13.2.0": 38,
-      "13.0.0": 1
+      "13.2.0": 120
     }
   },
   "presets": {
@@ -18,10 +16,10 @@
       "hero": "杰琪",
       "weaponTypeRaw": "OneHandSword",
       "gear": {
-        "武器": "噬灵短剑",
+        "武器": "佛拉格拉克",
         "衣服": "战术重甲",
         "头部": "暮光头饰",
-        "手部": "普赛克之刃",
+        "手部": "秘银箭筒",
         "鞋子": "剑齿虎"
       },
       "traitSelection": {
@@ -37,8 +35,8 @@
       "routeId": 3191,
       "routeTitle": "단재 만점",
       "routeAuthor": "뮤황이",
-      "gameVersion": "13.1.0",
-      "routeLikes": 427,
+      "gameVersion": "13.2.0",
+      "routeLikes": 677,
       "routeSource": "dak.gg"
     },
     "杰琪|TwoHandSword": {
@@ -58,52 +56,52 @@
         "sub2": "7011401",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7110101",
-        "secondarySub2": "7110201"
+        "secondarySub2": "7111201"
       },
       "tacticalSkill": "闪灵",
       "routeId": 426,
       "routeTitle": "10174점 재키",
       "routeAuthor": "Husky",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1690,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2638,
       "routeSource": "dak.gg"
     },
     "杰琪|Axe": {
       "hero": "杰琪",
       "weaponTypeRaw": "Axe",
       "gear": {
-        "武器": "战坦克",
-        "衣服": "奥黛",
-        "头部": "玄见",
-        "手部": "秘银箭筒",
-        "鞋子": "银河战靴"
+        "武器": "盘古斧",
+        "衣服": "战术重甲",
+        "头部": "暮光头饰",
+        "手部": "苏丹箭筒",
+        "鞋子": "剑齿虎"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000401",
-        "sub1": "7010901",
-        "sub2": "7011401",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7110101",
-        "secondarySub2": "7110201"
+        "group": "Fortification",
+        "core": "7100201",
+        "sub1": "7110101",
+        "sub2": "7110201",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011001",
+        "secondarySub2": "7011301"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 6853,
-      "routeTitle": "흡마 도재 되냐",
-      "routeAuthor": "마커스꼭지돌리기",
+      "routeId": 3662,
+      "routeTitle": "불괴 도재",
+      "routeAuthor": "뮤황이",
       "gameVersion": "13.2.0",
-      "routeLikes": 71,
+      "routeLikes": 1070,
       "routeSource": "dak.gg"
     },
     "杰琪|DualSword": {
       "hero": "杰琪",
       "weaponTypeRaw": "DualSword",
       "gear": {
-        "武器": "阴阳双刃",
+        "武器": "幻影刀 - 绯红",
         "衣服": "奥黛",
         "头部": "恶魔面具",
         "手部": "召唤手表",
-        "鞋子": "银河战靴"
+        "鞋子": "秘银靴"
       },
       "traitSelection": {
         "group": "Havoc",
@@ -116,75 +114,21 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 641,
-      "routeTitle": "만점 쌍재",
+      "routeTitle": "쌍재의 최종 진화",
       "routeAuthor": "Husky",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1279,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2097,
       "routeSource": "dak.gg"
     },
     "阿雅|Pistol": {
       "hero": "阿雅",
       "weaponTypeRaw": "Pistol",
       "gear": {
-        "武器": "正午",
+        "武器": "牵牛星",
         "衣服": "神职法衣",
         "头部": "先知头巾",
         "手部": "斯嘉蒂的手镯",
         "鞋子": "恨天高"
-      },
-      "traitSelection": {
-        "group": "Chaos",
-        "core": "7300201",
-        "sub1": "7310401",
-        "sub2": "7310101",
-        "secondaryGroup": "Havoc",
-        "secondarySub1": "7010501",
-        "secondarySub2": "7011101"
-      },
-      "tacticalSkill": "闪灵",
-      "routeId": 6908,
-      "routeTitle": "123",
-      "routeAuthor": "Toba",
-      "gameVersion": "13.2.0",
-      "routeLikes": 42,
-      "routeSource": "dak.gg"
-    },
-    "阿雅|AssaultRifle": {
-      "hero": "阿雅",
-      "weaponTypeRaw": "AssaultRifle",
-      "gear": {
-        "武器": "极地加农炮",
-        "衣服": "魅影",
-        "头部": "雷加图斯",
-        "手部": "越王勾践剑",
-        "鞋子": "银河战靴"
-      },
-      "traitSelection": {
-        "group": "Havoc",
-        "core": "7000601",
-        "sub1": "7010501",
-        "sub2": "7011301",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7110101",
-        "secondarySub2": "7110601"
-      },
-      "tacticalSkill": "赤色风暴",
-      "routeId": 13106,
-      "routeTitle": "稳健阿雅←关注B站",
-      "routeAuthor": "SnowPodicepsR",
-      "gameVersion": "13.2.0",
-      "routeLikes": 475,
-      "routeSource": "dak.gg"
-    },
-    "阿雅|SniperRifle": {
-      "hero": "阿雅",
-      "weaponTypeRaw": "SniperRifle",
-      "gear": {
-        "武器": "死亡之眼",
-        "衣服": "神职法衣",
-        "头部": "瘟疫使者",
-        "手部": "荷鲁斯之眼",
-        "鞋子": "锋利长靴"
       },
       "traitSelection": {
         "group": "Chaos",
@@ -196,11 +140,65 @@
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 1546,
-      "routeTitle": "저격아야)루트바뀜 설명",
-      "routeAuthor": "택시",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2215,
+      "routeId": 6908,
+      "routeTitle": "123",
+      "routeAuthor": "Toba",
+      "gameVersion": "13.2.0",
+      "routeLikes": 90,
+      "routeSource": "dak.gg"
+    },
+    "阿雅|AssaultRifle": {
+      "hero": "阿雅",
+      "weaponTypeRaw": "AssaultRifle",
+      "gear": {
+        "武器": "极地加农炮",
+        "衣服": "魅影",
+        "头部": "雷加图斯",
+        "手部": "苏丹箭筒",
+        "鞋子": "亚历山大"
+      },
+      "traitSelection": {
+        "group": "Havoc",
+        "core": "7000601",
+        "sub1": "7010501",
+        "sub2": "7011301",
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7110101",
+        "secondarySub2": "7110601"
+      },
+      "tacticalSkill": "赤色风暴",
+      "routeId": 7886,
+      "routeTitle": "넙치사랑단님 카피하기 살라딘",
+      "routeAuthor": "이렇겐못살아",
+      "gameVersion": "13.2.0",
+      "routeLikes": 2970,
+      "routeSource": "dak.gg"
+    },
+    "阿雅|SniperRifle": {
+      "hero": "阿雅",
+      "weaponTypeRaw": "SniperRifle",
+      "gear": {
+        "武器": "死亡之眼",
+        "衣服": "神职法衣",
+        "头部": "瘟疫使者",
+        "手部": "荷鲁斯之眼",
+        "鞋子": "SCV"
+      },
+      "traitSelection": {
+        "group": "Chaos",
+        "core": "7000501",
+        "sub1": "7310401",
+        "sub2": "7310101",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7010501",
+        "secondarySub2": "7011101"
+      },
+      "tacticalSkill": "闪灵",
+      "routeId": 6960,
+      "routeTitle": "★ 10원의소중함 ★",
+      "routeAuthor": "주르르남편",
+      "gameVersion": "13.2.0",
+      "routeLikes": 282,
       "routeSource": "dak.gg"
     },
     "菲欧娜|Rapier": {
@@ -226,8 +224,8 @@
       "routeId": 319,
       "routeTitle": "익숙한 맛",
       "routeAuthor": "도화",
-      "gameVersion": "13.1.0",
-      "routeLikes": 310,
+      "gameVersion": "13.2.0",
+      "routeLikes": 577,
       "routeSource": "dak.gg"
     },
     "菲欧娜|TwoHandSword": {
@@ -253,8 +251,8 @@
       "routeId": 8630,
       "routeTitle": "전시즌꺼",
       "routeAuthor": "킹반인입니다",
-      "gameVersion": "13.1.0",
-      "routeLikes": 145,
+      "gameVersion": "13.2.0",
+      "routeLikes": 210,
       "routeSource": "dak.gg"
     },
     "菲欧娜|Spear": {
@@ -262,26 +260,26 @@
       "weaponTypeRaw": "Spear",
       "gear": {
         "武器": "猎星者",
-        "衣服": "日轮之铠",
-        "头部": "En Garde",
-        "手部": "廷达罗斯君主",
-        "鞋子": "星际战靴"
+        "衣服": "神职法衣",
+        "头部": "昆德拉",
+        "手部": "星之碎片",
+        "鞋子": "赫尔墨斯之靴"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000401",
-        "sub1": "7010901",
-        "sub2": "7011201",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310101"
+        "group": "Support",
+        "core": "7200201",
+        "sub1": "7211401",
+        "sub2": "7211101",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011501",
+        "secondarySub2": "7011201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 12141,
-      "routeTitle": "앙가 흡마창피",
-      "routeAuthor": "개구택",
-      "gameVersion": "13.1.0",
-      "routeLikes": 341,
+      "routeId": 7187,
+      "routeTitle": "창피",
+      "routeAuthor": "쿠리카라천동",
+      "gameVersion": "13.2.0",
+      "routeLikes": 205,
       "routeSource": "dak.gg"
     },
     "马格努斯|Hammer": {
@@ -298,7 +296,7 @@
         "group": "Fortification",
         "core": "7100101",
         "sub1": "7111001",
-        "sub2": "7111201",
+        "sub2": "7110601",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
         "secondarySub2": "7011201"
@@ -307,8 +305,8 @@
       "routeId": 5342,
       "routeTitle": "딜탱매그",
       "routeAuthor": "연못여우",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2182,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3721,
       "routeSource": "dak.gg"
     },
     "马格努斯|Bat": {
@@ -317,25 +315,25 @@
       "gear": {
         "武器": "心之杖 - 绯红",
         "衣服": "吉利服",
-        "头部": "雷加图斯",
-        "手部": "荆刺护手",
-        "鞋子": "赛车靴"
+        "头部": "圣光冠冕",
+        "手部": "普赛克之刃",
+        "鞋子": "亚历山大"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000701",
         "sub1": "7011001",
         "sub2": "7011101",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310401",
-        "secondarySub2": "7310101"
+        "secondaryGroup": "Support",
+        "secondarySub1": "7211001",
+        "secondarySub2": "7210801"
       },
       "tacticalSkill": "闪灵",
       "routeId": 5488,
       "routeTitle": "방매그는 살아있다!",
       "routeAuthor": "얀한준이야",
-      "gameVersion": "13.1.0",
-      "routeLikes": 493,
+      "gameVersion": "13.2.0",
+      "routeLikes": 660,
       "routeSource": "dak.gg"
     },
     "扎希尔|HighAngleFire": {
@@ -362,71 +360,71 @@
       "routeTitle": "투히르 고수의 참고서",
       "routeAuthor": "악마",
       "gameVersion": "13.2.0",
-      "routeLikes": 190,
+      "routeLikes": 397,
       "routeSource": "dak.gg"
     },
     "扎希尔|DirectFire": {
       "hero": "扎希尔",
       "weaponTypeRaw": "DirectFire",
       "gear": {
-        "武器": "冰魄银针",
-        "衣服": "私人定制",
-        "头部": "昆德拉",
-        "手部": "守护之眼",
+        "武器": "亡者之符",
+        "衣服": "神职法衣",
+        "头部": "En Garde",
+        "手部": "斯嘉蒂的手镯",
         "鞋子": "锋利长靴"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000401",
-        "sub1": "7010501",
-        "sub2": "7011101",
+        "sub1": "7010901",
+        "sub2": "7011201",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310201",
-        "secondarySub2": "7310501"
+        "secondarySub2": "7310101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 1233,
-      "routeTitle": "3124",
-      "routeAuthor": "네네코마시로",
-      "gameVersion": "13.1.0",
-      "routeLikes": 150,
+      "routeId": 1291,
+      "routeTitle": "암기자히르",
+      "routeAuthor": "연약한영혼",
+      "gameVersion": "13.2.0",
+      "routeLikes": 56,
       "routeSource": "dak.gg"
     },
     "娜町|Bow": {
       "hero": "娜町",
       "weaponTypeRaw": "Bow",
       "gear": {
-        "武器": "阿耳古洛托克索斯",
-        "衣服": "能量战衣",
-        "头部": "暗影面纱",
-        "手部": "银河腕表",
+        "武器": "阿提米丝",
+        "衣服": "神职法衣",
+        "头部": "瘟疫使者",
+        "手部": "鬼灵之爪",
         "鞋子": "万年冰鞋"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000701",
-        "sub1": "7010501",
-        "sub2": "7011101",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310401",
-        "secondarySub2": "7310501"
+        "group": "Chaos",
+        "core": "7300201",
+        "sub1": "7310401",
+        "sub2": "7310101",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011001",
+        "secondarySub2": "7011101"
       },
-      "tacticalSkill": "斥力弹",
-      "routeId": 1902,
-      "routeTitle": "병골-엑셀",
-      "routeAuthor": "생존",
+      "tacticalSkill": "闪灵",
+      "routeId": 10172,
+      "routeTitle": "포킹",
+      "routeAuthor": "담에잘해봐요",
       "gameVersion": "13.2.0",
-      "routeLikes": 39,
+      "routeLikes": 292,
       "routeSource": "dak.gg"
     },
     "娜町|CrossBow": {
       "hero": "娜町",
       "weaponTypeRaw": "CrossBow",
       "gear": {
-        "武器": "狂澜",
-        "衣服": "贤者之袍",
-        "头部": "圣光冠冕",
-        "手部": "命运之骰",
+        "武器": "血色弦月 - 绯红",
+        "衣服": "吉利服",
+        "头部": "雷加图斯",
+        "手部": "苏丹箭筒",
         "鞋子": "亚历山大"
       },
       "traitSelection": {
@@ -435,15 +433,15 @@
         "sub1": "7010501",
         "sub2": "7011301",
         "secondaryGroup": "Chaos",
-        "secondarySub1": "7310401",
+        "secondarySub1": "7310601",
         "secondarySub2": "7310501"
       },
       "tacticalSkill": "赤色风暴",
-      "routeId": 50,
-      "routeTitle": "석궁 기본 루트",
-      "routeAuthor": "커리",
-      "gameVersion": "13.1.0",
-      "routeLikes": 201,
+      "routeId": 10856,
+      "routeTitle": "321",
+      "routeAuthor": "페이블",
+      "gameVersion": "13.2.0",
+      "routeLikes": 849,
       "routeSource": "dak.gg"
     },
     "玄佑|Glove": {
@@ -460,7 +458,7 @@
         "group": "Fortification",
         "core": "7100501",
         "sub1": "7111001",
-        "sub2": "7111201",
+        "sub2": "7110601",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
         "secondarySub2": "7011201"
@@ -470,7 +468,7 @@
       "routeTitle": "패시브 버프 개쳐나이스ㅋㅋ",
       "routeAuthor": "과거에살았던사람",
       "gameVersion": "13.2.0",
-      "routeLikes": 2145,
+      "routeLikes": 3352,
       "routeSource": "dak.gg"
     },
     "玄佑|Tonfa": {
@@ -478,37 +476,37 @@
       "weaponTypeRaw": "Tonfa",
       "gear": {
         "武器": "黑曜石双钗",
-        "衣服": "日轮之铠",
-        "头部": "幽灵面具",
-        "手部": "翡翠石板",
-        "鞋子": "万年冰鞋"
+        "衣服": "神职法衣",
+        "头部": "昆德拉",
+        "手部": "龙鳞",
+        "鞋子": "剑齿虎"
       },
       "traitSelection": {
-        "group": "Chaos",
-        "core": "7300201",
-        "sub1": "7310401",
-        "sub2": "7310501",
-        "secondaryGroup": "Support",
-        "secondarySub1": "7211401",
-        "secondarySub2": "7210801"
+        "group": "Support",
+        "core": "7200201",
+        "sub1": "7210101",
+        "sub2": "7210801",
+        "secondaryGroup": "Chaos",
+        "secondarySub1": "7310401",
+        "secondarySub2": "7310501"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 8681,
-      "routeTitle": "미움받을 용기",
-      "routeAuthor": "게1이스",
-      "gameVersion": "13.1.0",
-      "routeLikes": 245,
+      "routeId": 9139,
+      "routeTitle": "톤야호",
+      "routeAuthor": "벽꿍각이보이면",
+      "gameVersion": "13.2.0",
+      "routeLikes": 134,
       "routeSource": "dak.gg"
     },
     "哈特|Guitar": {
       "hero": "哈特",
       "weaponTypeRaw": "Guitar",
       "gear": {
-        "武器": "自由之翼",
+        "武器": "绝色之夜",
         "衣服": "魅影",
-        "头部": "爆破者头盔",
-        "手部": "命运之骰",
-        "鞋子": "亚历山大"
+        "头部": "夜视头盔",
+        "手部": "召唤手表",
+        "鞋子": "银河战靴"
       },
       "traitSelection": {
         "group": "Havoc",
@@ -520,11 +518,11 @@
         "secondarySub2": "7310701"
       },
       "tacticalSkill": "斥力弹",
-      "routeId": 1687,
-      "routeTitle": "블탄운주",
-      "routeAuthor": "AIbireo",
+      "routeId": 87,
+      "routeTitle": "123",
+      "routeAuthor": "Lovely",
       "gameVersion": "13.2.0",
-      "routeLikes": 6,
+      "routeLikes": 854,
       "routeSource": "dak.gg"
     },
     "埃索|AssaultRifle": {
@@ -548,10 +546,10 @@
       },
       "tacticalSkill": "赤色风暴",
       "routeId": 3302,
-      "routeTitle": "13.1 적용 - 학개 0주문",
+      "routeTitle": "13.2 적용 - 학개 0주문",
       "routeAuthor": "초코쉐이크미디움",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1721,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2461,
       "routeSource": "dak.gg"
     },
     "埃索|Pistol": {
@@ -577,8 +575,8 @@
       "routeId": 4863,
       "routeTitle": "2루트 아흐라만 ",
       "routeAuthor": "알루비아",
-      "gameVersion": "13.1.0",
-      "routeLikes": 722,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1101,
       "routeSource": "dak.gg"
     },
     "李黛琳|Glove": {
@@ -587,7 +585,7 @@
       "gear": {
         "武器": "天蚕手套",
         "衣服": "魅影",
-        "头部": "天使光环",
+        "头部": "暮光头饰",
         "手部": "自动臂",
         "鞋子": "亚历山大"
       },
@@ -602,19 +600,19 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 588,
-      "routeTitle": "브루저 리다 좀 약함",
+      "routeTitle": "프시케 스캠이였나?",
       "routeAuthor": "귀련",
       "gameVersion": "13.2.0",
-      "routeLikes": 696,
+      "routeLikes": 1052,
       "routeSource": "dak.gg"
     },
     "李黛琳|Nunchaku": {
       "hero": "李黛琳",
       "weaponTypeRaw": "Nunchaku",
       "gear": {
-        "武器": "刻耳柏洛斯",
+        "武器": "超级震动双节棍",
         "衣服": "战术重甲",
-        "头部": "暮光头饰",
+        "头部": "圣光冠冕",
         "手部": "蓝纹臂章",
         "鞋子": "亚历山大"
       },
@@ -624,15 +622,15 @@
         "sub1": "7011001",
         "sub2": "7011101",
         "secondaryGroup": "Fortification",
-        "secondarySub1": "7110701",
+        "secondarySub1": "7111101",
         "secondarySub2": "7110201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 601,
-      "routeTitle": "취~~~약",
-      "routeAuthor": "귀련",
+      "routeId": 3311,
+      "routeTitle": "개사기 템이 된 락자",
+      "routeAuthor": "hwata",
       "gameVersion": "13.2.0",
-      "routeLikes": 204,
+      "routeLikes": 1246,
       "routeSource": "dak.gg"
     },
     "雪|TwoHandSword": {
@@ -658,8 +656,8 @@
       "routeId": 3723,
       "routeTitle": "13시즌 정석 오메르타 유키",
       "routeAuthor": "이월",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1675,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3073,
       "routeSource": "dak.gg"
     },
     "雪|DualSword": {
@@ -686,7 +684,7 @@
       "routeTitle": "13시즌을 맞이하는 쌍유루트",
       "routeAuthor": "음쩝맛있다",
       "gameVersion": "13.2.0",
-      "routeLikes": 1501,
+      "routeLikes": 2473,
       "routeSource": "dak.gg"
     },
     "慧珍|Bow": {
@@ -712,8 +710,8 @@
       "routeId": 3449,
       "routeTitle": "2루트 0배달",
       "routeAuthor": "유갸무",
-      "gameVersion": "13.1.0",
-      "routeLikes": 723,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1118,
       "routeSource": "dak.gg"
     },
     "慧珍|DirectFire": {
@@ -723,24 +721,24 @@
         "武器": "亡者之符",
         "衣服": "日轮之铠",
         "头部": "幽灵面具",
-        "手部": "鬼灵之爪",
+        "手部": "芭蕉扇",
         "鞋子": "恨天高"
       },
       "traitSelection": {
         "group": "Support",
         "core": "7200201",
         "sub1": "7210101",
-        "sub2": "7210801",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310401",
-        "secondarySub2": "7310501"
+        "sub2": "7211101",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7010501",
+        "secondarySub2": "7011101"
       },
-      "tacticalSkill": "闪灵",
-      "routeId": 27331,
-      "routeTitle": "조금 수정본(안정형)\t",
-      "routeAuthor": "설치마법사",
-      "gameVersion": "13.1.0",
-      "routeLikes": 3,
+      "tacticalSkill": "斥力弹",
+      "routeId": 22296,
+      "routeTitle": "암기 혜진",
+      "routeAuthor": "치카쟝",
+      "gameVersion": "13.2.0",
+      "routeLikes": 185,
       "routeSource": "dak.gg"
     },
     "修凯|Spear": {
@@ -750,8 +748,8 @@
         "武器": "宇宙双叉戟",
         "衣服": "骑士战甲",
         "头部": "圣骑士头盔",
-        "手部": "微型太阳系统",
-        "鞋子": "星际战靴"
+        "手部": "图腾",
+        "鞋子": "EOD防爆靴"
       },
       "traitSelection": {
         "group": "Support",
@@ -762,12 +760,12 @@
         "secondarySub1": "7111001",
         "secondarySub2": "7110601"
       },
-      "tacticalSkill": "羁绊者",
-      "routeId": 5261,
-      "routeTitle": "뉴비용 쇼우",
-      "routeAuthor": "띠띠",
-      "gameVersion": "13.1.0",
-      "routeLikes": 341,
+      "tacticalSkill": "超越",
+      "routeId": 9409,
+      "routeTitle": "P추가체력300+파쇄타성뚝",
+      "routeAuthor": "일광욕하는치킨",
+      "gameVersion": "13.2.0",
+      "routeLikes": 83,
       "routeSource": "dak.gg"
     },
     "修凯|OneHandSword": {
@@ -785,43 +783,43 @@
         "core": "7200201",
         "sub1": "7211001",
         "sub2": "7110801",
-        "secondaryGroup": "Havoc",
-        "secondarySub1": "7011501",
-        "secondarySub2": "7011201"
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7111001",
+        "secondarySub2": "7110601"
       },
       "tacticalSkill": "震裂",
       "routeId": 2589,
-      "routeTitle": "퀘이크 단검 쇼우(설명o)",
+      "routeTitle": "퀘이크 단검 탱쇼우(설명o)",
       "routeAuthor": "김미",
-      "gameVersion": "13.1.0",
-      "routeLikes": 105,
+      "gameVersion": "13.2.0",
+      "routeLikes": 264,
       "routeSource": "dak.gg"
     },
     "奇娅拉|Rapier": {
       "hero": "奇娅拉",
       "weaponTypeRaw": "Rapier",
       "gear": {
-        "武器": "苍野荆棘",
-        "衣服": "神职法衣",
-        "头部": "En Garde",
+        "武器": "阿戈斯之眼",
+        "衣服": "异端审判官",
+        "头部": "幽灵面具",
         "手部": "翡翠石板",
-        "鞋子": "万年冰鞋"
+        "鞋子": "恨天高"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000401",
-        "sub1": "7010901",
-        "sub2": "7011401",
+        "group": "Support",
+        "core": "7200201",
+        "sub1": "7211001",
+        "sub2": "7211101",
         "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
+        "secondarySub1": "7010701",
         "secondarySub2": "7310501"
       },
       "tacticalSkill": "极光陀螺",
-      "routeId": 2518,
-      "routeTitle": "에타개사긴데?",
-      "routeAuthor": "Tear",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1437,
+      "routeId": 3333,
+      "routeTitle": "키아라 1등",
+      "routeAuthor": "유미",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1330,
       "routeSource": "dak.gg"
     },
     "希瑟拉|DirectFire": {
@@ -830,8 +828,8 @@
       "gear": {
         "武器": "亡者之符",
         "衣服": "血色斗篷",
-        "头部": "幽灵面具",
-        "手部": "鬼灵之爪",
+        "头部": "瘟疫使者",
+        "手部": "守护之眼",
         "鞋子": "万年冰鞋"
       },
       "traitSelection": {
@@ -840,15 +838,15 @@
         "sub1": "7010701",
         "sub2": "7310101",
         "secondaryGroup": "Havoc",
-        "secondarySub1": "7010501",
+        "secondarySub1": "7011501",
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 2299,
-      "routeTitle": "셀루",
-      "routeAuthor": "정상현",
+      "routeId": 182,
+      "routeTitle": "32131",
+      "routeAuthor": "농탐곰",
       "gameVersion": "13.2.0",
-      "routeLikes": 139,
+      "routeLikes": 1073,
       "routeSource": "dak.gg"
     },
     "希瑟拉|HighAngleFire": {
@@ -871,11 +869,11 @@
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 23697,
-      "routeTitle": "라셀시 다싶고먹따",
-      "routeAuthor": "SinGong",
+      "routeId": 2482,
+      "routeTitle": "노주문 셀라루트(설명있음)",
+      "routeAuthor": "도화가",
       "gameVersion": "13.2.0",
-      "routeLikes": 12,
+      "routeLikes": 1550,
       "routeSource": "dak.gg"
     },
     "西尔维娅|Pistol": {
@@ -901,8 +899,8 @@
       "routeId": 307,
       "routeTitle": "튜닝의 끝은 순정",
       "routeAuthor": "의문의실비아장인",
-      "gameVersion": "13.1.0",
-      "routeLikes": 867,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1227,
       "routeSource": "dak.gg"
     },
     "阿德瑞娜|HighAngleFire": {
@@ -928,8 +926,8 @@
       "routeId": 4888,
       "routeTitle": "아드1",
       "routeAuthor": "RIOORI",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2214,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3431,
       "routeSource": "dak.gg"
     },
     "彰一|OneHandSword": {
@@ -947,16 +945,16 @@
         "core": "7000401",
         "sub1": "7010901",
         "sub2": "7011201",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310701"
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7110701",
+        "secondarySub2": "7110201"
       },
       "tacticalSkill": "闪灵",
       "routeId": 2408,
       "routeTitle": "숲고",
       "routeAuthor": "Luminal",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2635,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3996,
       "routeSource": "dak.gg"
     },
     "艾玛|DirectFire": {
@@ -980,10 +978,10 @@
       },
       "tacticalSkill": "极光陀螺",
       "routeId": 635,
-      "routeTitle": "먹던 맛",
+      "routeTitle": "오른쪽 아래로 뛰어욧",
       "routeAuthor": "엠마가너무예뻐요",
-      "gameVersion": "13.1.0",
-      "routeLikes": 826,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1181,
       "routeSource": "dak.gg"
     },
     "艾玛|Arcana": {
@@ -994,50 +992,50 @@
         "衣服": "神职法衣",
         "头部": "暗影面纱",
         "手部": "荷鲁斯之眼",
-        "鞋子": "锋利长靴"
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
         "group": "Chaos",
-        "core": "7300101",
-        "sub1": "7310601",
-        "sub2": "7310501",
+        "core": "7000501",
+        "sub1": "7310201",
+        "sub2": "7310301",
         "secondaryGroup": "Havoc",
-        "secondarySub1": "7010501",
+        "secondarySub1": "7011501",
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "极光陀螺",
-      "routeId": 12849,
-      "routeTitle": "엠마의 시대가 왔나요",
-      "routeAuthor": "SoundVoltex",
-      "gameVersion": "13.1.0",
-      "routeLikes": 476,
+      "routeId": 24084,
+      "routeTitle": "高住-海滩(神职法衣)",
+      "routeAuthor": "일단때린게잘못",
+      "gameVersion": "13.2.0",
+      "routeLikes": 25,
       "routeSource": "dak.gg"
     },
     "伦诺克斯|Whip": {
       "hero": "伦诺克斯",
       "weaponTypeRaw": "Whip",
       "gear": {
-        "武器": "命运之环",
-        "衣服": "秘银链甲",
-        "头部": "魔兔帽",
+        "武器": "负极离子鞭",
+        "衣服": "监管者套装",
+        "头部": "圣骑士头盔",
         "手部": "蜈蚣护肩",
-        "鞋子": "星际战靴"
+        "鞋子": "荒野行者"
       },
       "traitSelection": {
         "group": "Support",
         "core": "7200301",
         "sub1": "7210101",
-        "sub2": "7211101",
+        "sub2": "7110801",
         "secondaryGroup": "Fortification",
-        "secondarySub1": "7111001",
+        "secondarySub1": "7110101",
         "secondarySub2": "7110601"
       },
-      "tacticalSkill": "闪灵",
-      "routeId": 205,
-      "routeTitle": "늘 쓰던 템트리",
-      "routeAuthor": "엘레이드",
+      "tacticalSkill": "超越",
+      "routeId": 841,
+      "routeTitle": "누나랑 낚시하러갈래?",
+      "routeAuthor": "낚시",
       "gameVersion": "13.2.0",
-      "routeLikes": 759,
+      "routeLikes": 1920,
       "routeSource": "dak.gg"
     },
     "洛兹|Pistol": {
@@ -1063,8 +1061,8 @@
       "routeId": 9751,
       "routeTitle": "321",
       "routeAuthor": "페이블",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2812,
+      "gameVersion": "13.2.0",
+      "routeLikes": 4447,
       "routeSource": "dak.gg"
     },
     "卢克|Bat": {
@@ -1090,35 +1088,35 @@
       "routeId": 155,
       "routeTitle": "13시즌 청소 시작 ",
       "routeAuthor": "노토",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2467,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3602,
       "routeSource": "dak.gg"
     },
     "凯希|OneHandSword": {
       "hero": "凯希",
       "weaponTypeRaw": "OneHandSword",
       "gear": {
-        "武器": "恶意",
-        "衣服": "能量战衣",
-        "头部": "幽灵面具",
-        "手部": "荷鲁斯之眼",
-        "鞋子": "恨天高"
+        "武器": "月蚀",
+        "衣服": "神职法衣",
+        "头部": "赛博追踪者",
+        "手部": "龙鳞",
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000701",
-        "sub1": "7011501",
+        "sub1": "7011001",
         "sub2": "7011101",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310601",
         "secondarySub2": "7310501"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 24761,
-      "routeTitle": "단캐",
-      "routeAuthor": "수쳐조심하세요",
+      "routeId": 6782,
+      "routeTitle": "크리에이터 코드 : HYDE5",
+      "routeAuthor": "HydeeeeE",
       "gameVersion": "13.2.0",
-      "routeLikes": 7,
+      "routeLikes": 2633,
       "routeSource": "dak.gg"
     },
     "凯希|DualSword": {
@@ -1126,26 +1124,26 @@
       "weaponTypeRaw": "DualSword",
       "gear": {
         "武器": "塔纳托斯",
-        "衣服": "幽冥战甲",
+        "衣服": "神职法衣",
         "头部": "赛博追踪者",
-        "手部": "邀明月",
-        "鞋子": "荒野行者"
+        "手部": "荷鲁斯之眼",
+        "鞋子": "赫尔墨斯之靴"
       },
       "traitSelection": {
         "group": "Fortification",
         "core": "7100201",
-        "sub1": "7110701",
+        "sub1": "7111101",
         "sub2": "7110201",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310401",
         "secondarySub2": "7310501"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 22248,
-      "routeTitle": "탱키",
-      "routeAuthor": "TacticMInd",
-      "gameVersion": "13.1.0",
-      "routeLikes": 6,
+      "routeId": 1483,
+      "routeTitle": "크리에이터 코드 : HYDE5",
+      "routeAuthor": "HydeeeeE",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1357,
       "routeSource": "dak.gg"
     },
     "阿德拉|Rapier": {
@@ -1153,9 +1151,9 @@
       "weaponTypeRaw": "Rapier",
       "gear": {
         "武器": "阿戈斯之眼",
-        "衣服": "日轮之铠",
-        "头部": "幽灵面具",
-        "手部": "龙鳞",
+        "衣服": "神职法衣",
+        "头部": "暗影面纱",
+        "手部": "鬼灵之爪",
         "鞋子": "万年冰鞋"
       },
       "traitSelection": {
@@ -1168,11 +1166,11 @@
         "secondarySub2": "7310101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 2743,
-      "routeTitle": "너프할거면 삭제하라고",
-      "routeAuthor": "주민정",
+      "routeId": 4103,
+      "routeTitle": "S12 아델라 1등",
+      "routeAuthor": "띠후",
       "gameVersion": "13.2.0",
-      "routeLikes": 60,
+      "routeLikes": 576,
       "routeSource": "dak.gg"
     },
     "阿德拉|Bat": {
@@ -1196,37 +1194,37 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 9,
-      "routeTitle": "백우선너프, w딜너프 x발",
+      "routeTitle": "진짜뒤지게약하네ㅋㅋㅋㅋㅋ",
       "routeAuthor": "건피의악마로즈너",
-      "gameVersion": "13.1.0",
-      "routeLikes": 403,
+      "gameVersion": "13.2.0",
+      "routeLikes": 538,
       "routeSource": "dak.gg"
     },
     "伯尼斯|SniperRifle": {
       "hero": "伯尼斯",
       "weaponTypeRaw": "SniperRifle",
       "gear": {
-        "武器": "夜行",
-        "衣服": "摇滚外套",
-        "头部": "雷加图斯",
-        "手部": "苏丹箭筒",
-        "鞋子": "赛车靴"
+        "武器": "仙女座",
+        "衣服": "魅影",
+        "头部": "夜视头盔",
+        "手部": "雷达",
+        "鞋子": "银河战靴"
       },
       "traitSelection": {
-        "group": "Fortification",
-        "core": "7100401",
-        "sub1": "7111101",
-        "sub2": "7111201",
-        "secondaryGroup": "Havoc",
-        "secondarySub1": "7010501",
-        "secondarySub2": "7011301"
+        "group": "Havoc",
+        "core": "7000401",
+        "sub1": "7010901",
+        "sub2": "7011401",
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7110701",
+        "secondarySub2": "7111201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 6631,
-      "routeTitle": "비행청소년슈스버니스",
-      "routeAuthor": "QWERT이렘눈치콘",
+      "routeId": 2107,
+      "routeTitle": "피흡마",
+      "routeAuthor": "천기신",
       "gameVersion": "13.2.0",
-      "routeLikes": 169,
+      "routeLikes": 434,
       "routeSource": "dak.gg"
     },
     "芭芭拉|Pistol": {
@@ -1252,35 +1250,35 @@
       "routeId": 4625,
       "routeTitle": "이터니티 바바라",
       "routeAuthor": "manaya",
-      "gameVersion": "13.1.0",
-      "routeLikes": 458,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1017,
       "routeSource": "dak.gg"
     },
     "亚历克斯|Tonfa": {
       "hero": "亚历克斯",
       "weaponTypeRaw": "Tonfa",
       "gear": {
-        "武器": "螳螂旋棍",
+        "武器": "等离子旋棍",
         "衣服": "摇滚外套",
-        "头部": "战术面罩",
+        "头部": "暮光头饰",
         "手部": "赫利克斯",
-        "鞋子": "战术鞋"
+        "鞋子": "幻影行者"
       },
       "traitSelection": {
         "group": "Chaos",
         "core": "7300101",
         "sub1": "7310201",
-        "sub2": "7310701",
+        "sub2": "7310301",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
-        "secondarySub2": "7011201"
+        "secondarySub2": "7011301"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 2060,
-      "routeTitle": "강소금식 알렉스",
-      "routeAuthor": "소금49호",
-      "gameVersion": "13.1.0",
-      "routeLikes": 73,
+      "routeId": 7525,
+      "routeTitle": "나여1",
+      "routeAuthor": "제이크워커",
+      "gameVersion": "13.2.0",
+      "routeLikes": 435,
       "routeSource": "dak.gg"
     },
     "亚历克斯|TwoHandSword": {
@@ -1306,62 +1304,62 @@
       "routeId": 7136,
       "routeTitle": "슈스자 날개를 달아줘요",
       "routeAuthor": "알렉스는숨어야해",
-      "gameVersion": "13.1.0",
-      "routeLikes": 541,
+      "gameVersion": "13.2.0",
+      "routeLikes": 990,
       "routeSource": "dak.gg"
     },
     "亚历克斯|DirectFire": {
       "hero": "亚历克斯",
       "weaponTypeRaw": "DirectFire",
       "gear": {
-        "武器": "满天花雨",
-        "衣服": "幽灵战衣",
-        "头部": "战术面罩",
-        "手部": "苏丹箭筒",
-        "鞋子": "战术鞋"
+        "武器": "疯子国王的卡片",
+        "衣服": "魅影",
+        "头部": "戴维德耳机",
+        "手部": "赫利克斯",
+        "鞋子": "亚历山大"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000601",
-        "sub1": "7010901",
-        "sub2": "7011301",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7010701",
-        "secondarySub2": "7310301"
+        "group": "Support",
+        "core": "7200501",
+        "sub1": "7210101",
+        "sub2": "7210801",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011501",
+        "secondarySub2": "7011301"
       },
-      "tacticalSkill": "闪灵",
-      "routeId": 18119,
-      "routeTitle": "아드 평렉스",
-      "routeAuthor": "보이면박는사람09",
-      "gameVersion": "13.0.0",
-      "routeLikes": 2,
+      "tacticalSkill": "赤色风暴",
+      "routeId": 33022,
+      "routeTitle": "치명",
+      "routeAuthor": "알렉스장인될거야",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1,
       "routeSource": "dak.gg"
     },
     "亚历克斯|Pistol": {
       "hero": "亚历克斯",
       "weaponTypeRaw": "Pistol",
       "gear": {
-        "武器": "电子光束枪",
-        "衣服": "摇滚外套",
-        "头部": "月桂冠",
-        "手部": "赫利克斯",
-        "鞋子": "幻影行者"
+        "武器": "凯尔特",
+        "衣服": "仙女服",
+        "头部": "夜视头盔",
+        "手部": "命运之骰",
+        "鞋子": "亚历山大"
       },
       "traitSelection": {
         "group": "Chaos",
         "core": "7300101",
-        "sub1": "7310601",
+        "sub1": "7310201",
         "sub2": "7310101",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011001",
         "secondarySub2": "7011301"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 4196,
-      "routeTitle": "습박바로크레딧정상화",
-      "routeAuthor": "CL유령",
-      "gameVersion": "13.1.0",
-      "routeLikes": 25,
+      "routeId": 8729,
+      "routeTitle": "치명알렉스",
+      "routeAuthor": "분홍쨔응",
+      "gameVersion": "13.2.0",
+      "routeLikes": 70,
       "routeSource": "dak.gg"
     },
     "秀雅|Hammer": {
@@ -1369,10 +1367,10 @@
       "weaponTypeRaw": "Hammer",
       "gear": {
         "武器": "和平暗使",
-        "衣服": "能量战衣",
-        "头部": "En Garde",
-        "手部": "星之碎片",
-        "鞋子": "荒野行者"
+        "衣服": "神职法衣",
+        "头部": "战术护目镜",
+        "手部": "廷达罗斯君主",
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
         "group": "Fortification",
@@ -1381,14 +1379,14 @@
         "sub2": "7111201",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310601",
-        "secondarySub2": "7310301"
+        "secondarySub2": "7310701"
       },
       "tacticalSkill": "闪灵",
       "routeId": 12430,
-      "routeTitle": "★ 제너레이터 망수아 ★",
+      "routeTitle": "★ 시즌13 망수아 ★",
       "routeAuthor": "민트별",
-      "gameVersion": "13.1.0",
-      "routeLikes": 187,
+      "gameVersion": "13.2.0",
+      "routeLikes": 811,
       "routeSource": "dak.gg"
     },
     "秀雅|Bat": {
@@ -1414,8 +1412,8 @@
       "routeId": 2329,
       "routeTitle": "★ 시즌13 방수아 ★",
       "routeAuthor": "민트별",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1822,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2422,
       "routeSource": "dak.gg"
     },
     "里昂|Glove": {
@@ -1438,11 +1436,11 @@
         "secondarySub2": "7110601"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 110,
-      "routeTitle": "전시즌 루트 1등 엑셀 2루트",
-      "routeAuthor": "알만딘",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2198,
+      "routeId": 6018,
+      "routeTitle": "고창 레온 설명있음",
+      "routeAuthor": "암컷타락펜리르",
+      "gameVersion": "13.2.0",
+      "routeLikes": 856,
       "routeSource": "dak.gg"
     },
     "里昂|Tonfa": {
@@ -1468,8 +1466,8 @@
       "routeId": 9569,
       "routeTitle": "극딜번개파도",
       "routeAuthor": "젤리켓",
-      "gameVersion": "13.1.0",
-      "routeLikes": 133,
+      "gameVersion": "13.2.0",
+      "routeLikes": 235,
       "routeSource": "dak.gg"
     },
     "Eleven|Hammer": {
@@ -1492,11 +1490,11 @@
         "secondarySub2": "7011201"
       },
       "tacticalSkill": "震裂",
-      "routeId": 1740,
-      "routeTitle": "햄버거",
-      "routeAuthor": "레몬부거",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1756,
+      "routeId": 2022,
+      "routeTitle": "11 my wife",
+      "routeAuthor": "TwitchNunuzz",
+      "gameVersion": "13.2.0",
+      "routeLikes": 2975,
       "routeSource": "dak.gg"
     },
     "莉央|Bow": {
@@ -1522,8 +1520,8 @@
       "routeId": 9411,
       "routeTitle": "321",
       "routeAuthor": "페이블",
-      "gameVersion": "13.1.0",
-      "routeLikes": 4137,
+      "gameVersion": "13.2.0",
+      "routeLikes": 6379,
       "routeSource": "dak.gg"
     },
     "威廉|HighAngleFire": {
@@ -1550,7 +1548,7 @@
       "routeTitle": "갤스",
       "routeAuthor": "StandByYou",
       "gameVersion": "13.2.0",
-      "routeLikes": 325,
+      "routeLikes": 811,
       "routeSource": "dak.gg"
     },
     "妮琪|Glove": {
@@ -1558,36 +1556,36 @@
       "weaponTypeRaw": "Glove",
       "gear": {
         "武器": "雷霆之握",
-        "衣服": "能量战衣",
-        "头部": "赛车头盔",
+        "衣服": "幽冥战甲",
+        "头部": "战术护目镜",
         "手部": "邀明月",
-        "鞋子": "秘银靴"
+        "鞋子": "星际战靴"
       },
       "traitSelection": {
-        "group": "Support",
-        "core": "7200501",
-        "sub1": "7210101",
-        "sub2": "7210801",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7110701",
-        "secondarySub2": "7110601"
+        "group": "Fortification",
+        "core": "7100101",
+        "sub1": "7110701",
+        "sub2": "7111201",
+        "secondaryGroup": "Support",
+        "secondarySub1": "7211401",
+        "secondarySub2": "7210801"
       },
       "tacticalSkill": "斥力弹",
-      "routeId": 6211,
-      "routeTitle": "평?니끼",
-      "routeAuthor": "I호타루I",
+      "routeId": 4537,
+      "routeTitle": "레버넌트 니키",
+      "routeAuthor": "Eilundrol",
       "gameVersion": "13.2.0",
-      "routeLikes": 13,
+      "routeLikes": 3639,
       "routeSource": "dak.gg"
     },
     "纳塔朋|Camera": {
       "hero": "纳塔朋",
       "weaponTypeRaw": "Camera",
       "gear": {
-        "武器": "三重聚焦相机",
+        "武器": "超感相机",
         "衣服": "神职法衣",
         "头部": "瘟疫使者",
-        "手部": "芭蕉扇",
+        "手部": "鬼灵之爪",
         "鞋子": "万年冰鞋"
       },
       "traitSelection": {
@@ -1600,11 +1598,11 @@
         "secondarySub2": "7211101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 8982,
-      "routeTitle": "엄빠야 이 루트 써줘",
-      "routeAuthor": "추억을사진에담아",
+      "routeId": 3367,
+      "routeTitle": "병묘의 정석(다른루트 설명에)",
+      "routeAuthor": "useless0man",
       "gameVersion": "13.2.0",
-      "routeLikes": 65,
+      "routeLikes": 1358,
       "routeSource": "dak.gg"
     },
     "扬|Glove": {
@@ -1612,10 +1610,10 @@
       "weaponTypeRaw": "Glove",
       "gear": {
         "武器": "天蚕手套",
-        "衣服": "缄默法则",
+        "衣服": "赛车服",
         "头部": "帝王头盔",
-        "手部": "秘银箭筒",
-        "鞋子": "幻影行者"
+        "手部": "秘银盾",
+        "鞋子": "银河战靴"
       },
       "traitSelection": {
         "group": "Fortification",
@@ -1627,11 +1625,11 @@
         "secondarySub2": "7011301"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 1481,
-      "routeTitle": "국밥 2루트 / 설명 o",
-      "routeAuthor": "헤이스트",
-      "gameVersion": "13.1.0",
-      "routeLikes": 201,
+      "routeId": 48,
+      "routeTitle": "제왕은 스캠이다",
+      "routeAuthor": "슈퍼헥토파스칼킥",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1223,
       "routeSource": "dak.gg"
     },
     "扬|Tonfa": {
@@ -1639,26 +1637,26 @@
       "weaponTypeRaw": "Tonfa",
       "gear": {
         "武器": "风行者",
-        "衣服": "私人定制",
-        "头部": "战术护目镜",
-        "手部": "秘银盾",
-        "鞋子": "赫尔墨斯之靴"
+        "衣服": "能量战衣",
+        "头部": "En Garde",
+        "手部": "银河腕表",
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
         "group": "Chaos",
         "core": "7300101",
-        "sub1": "7310201",
+        "sub1": "7310401",
         "sub2": "7310701",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7111001",
-        "secondarySub2": "7111201"
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011501",
+        "secondarySub2": "7011301"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 6422,
-      "routeTitle": "이터니티 얀 ",
-      "routeAuthor": "Kayoko68",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1176,
+      "routeId": 2457,
+      "routeTitle": "신템 한번 써보자",
+      "routeAuthor": "KCW",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1745,
       "routeSource": "dak.gg"
     },
     "伊娃|HighAngleFire": {
@@ -1684,15 +1682,15 @@
       "routeId": 1416,
       "routeTitle": "이바",
       "routeAuthor": "Stormchaser",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1424,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2214,
       "routeSource": "dak.gg"
     },
     "丹尼尔|OneHandSword": {
       "hero": "丹尼尔",
       "weaponTypeRaw": "OneHandSword",
       "gear": {
-        "武器": "噬灵短剑",
+        "武器": "绯色短剑",
         "衣服": "魅影",
         "头部": "暮光头饰",
         "手部": "蓝纹臂章",
@@ -1709,17 +1707,17 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 2881,
-      "routeTitle": "나는겜안분",
+      "routeTitle": "난겜안분이다",
       "routeAuthor": "현지원주민",
-      "gameVersion": "13.1.0",
-      "routeLikes": 654,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1086,
       "routeSource": "dak.gg"
     },
     "珍妮|Pistol": {
       "hero": "珍妮",
       "weaponTypeRaw": "Pistol",
       "gear": {
-        "武器": "正午",
+        "武器": "正午 - 晓色",
         "衣服": "能量战衣",
         "头部": "赛车头盔",
         "手部": "银河腕表",
@@ -1738,35 +1736,35 @@
       "routeId": 467,
       "routeTitle": "내가쓰는루트",
       "routeAuthor": "Hasuki",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1330,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1812,
       "routeSource": "dak.gg"
     },
     "卡米洛|DualSword": {
       "hero": "卡米洛",
       "weaponTypeRaw": "DualSword",
       "gear": {
-        "武器": "阴阳双刃",
+        "武器": "雌雄双股剑",
         "衣服": "奥黛",
-        "头部": "圣光冠冕",
-        "手部": "雷达",
-        "鞋子": "亚历山大"
+        "头部": "雷加图斯",
+        "手部": "蓝纹臂章",
+        "鞋子": "象牙之履"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000401",
-        "sub1": "7011501",
+        "sub1": "7010901",
         "sub2": "7011301",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310701"
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7110101",
+        "secondarySub2": "7111201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 395,
-      "routeTitle": "흠냐흠냐",
-      "routeAuthor": "귤귤귤귤귤귤귤귤",
-      "gameVersion": "13.1.0",
-      "routeLikes": 924,
+      "routeId": 158,
+      "routeTitle": "그냥자웅너무좋아청년",
+      "routeAuthor": "약수터",
+      "gameVersion": "13.2.0",
+      "routeLikes": 338,
       "routeSource": "dak.gg"
     },
     "卡米洛|Rapier": {
@@ -1775,25 +1773,25 @@
       "gear": {
         "武器": "咎瓦尤斯",
         "衣服": "奥黛",
-        "头部": "火花护盾",
+        "头部": "圣光冠冕",
         "手部": "蓝纹臂章",
-        "鞋子": "象牙之履"
+        "鞋子": "赫尔墨斯之靴"
       },
       "traitSelection": {
         "group": "Fortification",
         "core": "7100201",
         "sub1": "7110101",
-        "sub2": "7111201",
-        "secondaryGroup": "Havoc",
-        "secondarySub1": "7010901",
-        "secondarySub2": "7011301"
+        "sub2": "7110201",
+        "secondaryGroup": "Chaos",
+        "secondarySub1": "7310201",
+        "secondarySub2": "7310701"
       },
-      "tacticalSkill": "阔步者",
-      "routeId": 7677,
-      "routeTitle": "먹던거",
-      "routeAuthor": "메가톤박치기",
-      "gameVersion": "13.1.0",
-      "routeLikes": 400,
+      "tacticalSkill": "光之翼",
+      "routeId": 1347,
+      "routeTitle": "속도는세다율에게맡겨뒀다",
+      "routeAuthor": "PositiveGamer",
+      "gameVersion": "13.2.0",
+      "routeLikes": 62,
       "routeSource": "dak.gg"
     },
     "克洛伊|DirectFire": {
@@ -1820,7 +1818,7 @@
       "routeTitle": "성공",
       "routeAuthor": "자래",
       "gameVersion": "13.2.0",
-      "routeLikes": 960,
+      "routeLikes": 1389,
       "routeSource": "dak.gg"
     },
     "约翰|Arcana": {
@@ -1831,23 +1829,23 @@
         "衣服": "精灵舞裙",
         "头部": "白夜王冠",
         "手部": "克拉达戒指",
-        "鞋子": "荒野行者"
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
         "group": "Support",
         "core": "7200301",
-        "sub1": "7210101",
-        "sub2": "7210401",
+        "sub1": "7200101",
+        "sub2": "7110801",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310201",
         "secondarySub2": "7310301"
       },
-      "tacticalSkill": "羁绊者",
-      "routeId": 1553,
-      "routeTitle": "나 마스터즈3등요한이야",
-      "routeAuthor": "전요한",
-      "gameVersion": "13.1.0",
-      "routeLikes": 419,
+      "tacticalSkill": "违规者",
+      "routeId": 3555,
+      "routeTitle": "캠가프콜 버프활용",
+      "routeAuthor": "Priest",
+      "gameVersion": "13.2.0",
+      "routeLikes": 168,
       "routeSource": "dak.gg"
     },
     "比安卡|Arcana": {
@@ -1874,7 +1872,7 @@
       "routeTitle": "youtube빈혈비앙카/설명",
       "routeAuthor": "빈혈비앙카",
       "gameVersion": "13.2.0",
-      "routeLikes": 2191,
+      "routeLikes": 3117,
       "routeSource": "dak.gg"
     },
     "席琳|HighAngleFire": {
@@ -1897,18 +1895,18 @@
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 3094,
-      "routeTitle": "13.1 요얀 고숲 or 고모 ",
-      "routeAuthor": "요얀",
-      "gameVersion": "13.1.0",
-      "routeLikes": 346,
+      "routeId": 1208,
+      "routeTitle": "2루트 먹던거",
+      "routeAuthor": "乙女星Punch",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1570,
       "routeSource": "dak.gg"
     },
     "厄喀翁|VFArm": {
       "hero": "厄喀翁",
       "weaponTypeRaw": "VFArm",
       "gear": {
-        "武器": "女王蛇 FC",
+        "武器": "帝王黑曼巴蛇 TL",
         "衣服": "秘银吊带",
         "头部": "荒野之饥",
         "手部": "图腾",
@@ -1924,11 +1922,11 @@
         "secondarySub2": "7011201"
       },
       "tacticalSkill": "超越",
-      "routeId": 2766,
-      "routeTitle": "탱애더/탱맘바",
-      "routeAuthor": "유체",
-      "gameVersion": "13.1.0",
-      "routeLikes": 394,
+      "routeId": 1584,
+      "routeTitle": "먹던맛 그대로 블맘(설명있)",
+      "routeAuthor": "안농",
+      "gameVersion": "13.2.0",
+      "routeLikes": 639,
       "routeSource": "dak.gg"
     },
     "梅|Whip": {
@@ -1954,8 +1952,8 @@
       "routeId": 600,
       "routeTitle": "딴딴한 마이",
       "routeAuthor": "R3ady",
-      "gameVersion": "13.1.0",
-      "routeLikes": 855,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1439,
       "routeSource": "dak.gg"
     },
     "艾登|TwoHandSword": {
@@ -1963,7 +1961,7 @@
       "weaponTypeRaw": "TwoHandSword",
       "gear": {
         "武器": "极光长剑",
-        "衣服": "战术重甲",
+        "衣服": "摇滚外套",
         "头部": "天使光环",
         "手部": "秘银箭筒",
         "鞋子": "秘银靴"
@@ -1975,14 +1973,14 @@
         "sub2": "7110601",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
-        "secondarySub2": "7011201"
+        "secondarySub2": "7011301"
       },
       "tacticalSkill": "斥力弹",
       "routeId": 1969,
       "routeTitle": "정석든(설명 O)",
       "routeAuthor": "날개여다시돋아라",
       "gameVersion": "13.2.0",
-      "routeLikes": 925,
+      "routeLikes": 1709,
       "routeSource": "dak.gg"
     },
     "劳拉|Whip": {
@@ -2008,8 +2006,8 @@
       "routeId": 246,
       "routeTitle": "정석 라우라",
       "routeAuthor": "캐리해줄게",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1346,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2027,
       "routeSource": "dak.gg"
     },
     "蒂娅|Bat": {
@@ -2019,24 +2017,24 @@
         "武器": "棒棒糖",
         "衣服": "血色斗篷",
         "头部": "幽灵面具",
-        "手部": "龙鳞",
-        "鞋子": "锋利长靴"
+        "手部": "鬼灵之爪",
+        "鞋子": "万年冰鞋"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000401",
-        "sub1": "7011001",
-        "sub2": "7011101",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310101"
+        "group": "Fortification",
+        "core": "7100401",
+        "sub1": "7110701",
+        "sub2": "7111201",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011501",
+        "secondarySub2": "7011201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 13365,
-      "routeTitle": "king is back",
-      "routeAuthor": "Sayaaa",
+      "routeId": 6719,
+      "routeTitle": "빛수단",
+      "routeAuthor": "쯔느",
       "gameVersion": "13.2.0",
-      "routeLikes": 6,
+      "routeLikes": 184,
       "routeSource": "dak.gg"
     },
     "费利克斯|Spear": {
@@ -2044,10 +2042,10 @@
       "weaponTypeRaw": "Spear",
       "gear": {
         "武器": "涯角枪",
-        "衣服": "泰坦盔甲",
-        "头部": "雷加图斯",
+        "衣服": "火灵装",
+        "头部": "荒野之星",
         "手部": "雷达",
-        "鞋子": "亚历山大"
+        "鞋子": "秘银靴"
       },
       "traitSelection": {
         "group": "Havoc",
@@ -2062,8 +2060,8 @@
       "routeId": 9263,
       "routeTitle": "우냐야하",
       "routeAuthor": "성현23",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1040,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2033,
       "routeSource": "dak.gg"
     },
     "埃琳娜|Rapier": {
@@ -2089,8 +2087,8 @@
       "routeId": 3069,
       "routeTitle": "김연아",
       "routeAuthor": "moonho06",
-      "gameVersion": "13.1.0",
-      "routeLikes": 886,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1597,
       "routeSource": "dak.gg"
     },
     "普里亚|Guitar": {
@@ -2116,8 +2114,8 @@
       "routeId": 2036,
       "routeTitle": "프리야를 위대하게 (캠가)",
       "routeAuthor": "hungran",
-      "gameVersion": "13.1.0",
-      "routeLikes": 397,
+      "gameVersion": "13.2.0",
+      "routeLikes": 548,
       "routeSource": "dak.gg"
     },
     "阿迪娜|Arcana": {
@@ -2137,14 +2135,14 @@
         "sub2": "7310301",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
-        "secondarySub2": "7011201"
+        "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 4843,
-      "routeTitle": "아디나",
-      "routeAuthor": "운명을이어볼까요",
+      "routeId": 279,
+      "routeTitle": "어떤 별이 빛날까요?",
+      "routeAuthor": "AD1NA",
       "gameVersion": "13.2.0",
-      "routeLikes": 44,
+      "routeLikes": 783,
       "routeSource": "dak.gg"
     },
     "马库斯|Axe": {
@@ -2161,7 +2159,7 @@
         "group": "Fortification",
         "core": "7100501",
         "sub1": "7111001",
-        "sub2": "7111201",
+        "sub2": "7110201",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7011501",
         "secondarySub2": "7011201"
@@ -2170,8 +2168,8 @@
       "routeId": 2275,
       "routeTitle": "시작하면 체육관쪽으로 뛰세요",
       "routeAuthor": "앙카루치아닷지침",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1468,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2526,
       "routeSource": "dak.gg"
     },
     "马库斯|Hammer": {
@@ -2179,10 +2177,10 @@
       "weaponTypeRaw": "Hammer",
       "gear": {
         "武器": "天星锤",
-        "衣服": "骑士战甲",
-        "头部": "圣骑士头盔",
-        "手部": "图腾",
-        "鞋子": "EOD防爆靴"
+        "衣服": "秘银链甲",
+        "头部": "荒野之饥",
+        "手部": "蜈蚣护肩",
+        "鞋子": "星际战靴"
       },
       "traitSelection": {
         "group": "Fortification",
@@ -2194,11 +2192,11 @@
         "secondarySub2": "7011201"
       },
       "tacticalSkill": "超越",
-      "routeId": 8266,
-      "routeTitle": "성뚝의 시대",
-      "routeAuthor": "일광욕하는치킨",
-      "gameVersion": "13.1.0",
-      "routeLikes": 115,
+      "routeId": 5198,
+      "routeTitle": "사실 파쇄타...구린거아니야?",
+      "routeAuthor": "김강냉333",
+      "gameVersion": "13.2.0",
+      "routeLikes": 454,
       "routeSource": "dak.gg"
     },
     "卡拉|CrossBow": {
@@ -2224,8 +2222,8 @@
       "routeId": 8222,
       "routeTitle": "한동루트 8607",
       "routeAuthor": "자민",
-      "gameVersion": "13.1.0",
-      "routeLikes": 284,
+      "gameVersion": "13.2.0",
+      "routeLikes": 530,
       "routeSource": "dak.gg"
     },
     "艾丝蒂尔|Axe": {
@@ -2245,14 +2243,14 @@
         "sub2": "7211101",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7111001",
-        "secondarySub2": "7110601"
+        "secondarySub2": "7111201"
       },
       "tacticalSkill": "实刃",
       "routeId": 4578,
       "routeTitle": "2루트 탱 / 설명 주저리",
       "routeAuthor": "수누",
       "gameVersion": "13.2.0",
-      "routeLikes": 1356,
+      "routeLikes": 2326,
       "routeSource": "dak.gg"
     },
     "皮奥洛|Nunchaku": {
@@ -2262,7 +2260,7 @@
         "武器": "革律翁",
         "衣服": "神职法衣",
         "头部": "赛博追踪者",
-        "手部": "芭蕉扇",
+        "手部": "翡翠石板",
         "鞋子": "荒野行者"
       },
       "traitSelection": {
@@ -2274,12 +2272,12 @@
         "secondarySub1": "7310201",
         "secondarySub2": "7310301"
       },
-      "tacticalSkill": "等离子冲击",
-      "routeId": 226,
-      "routeTitle": "메릿치 노주문 2루트",
-      "routeAuthor": "먹어버릴거야",
-      "gameVersion": "13.1.0",
-      "routeLikes": 669,
+      "tacticalSkill": "斥力弹",
+      "routeId": 14077,
+      "routeTitle": "ㅇㅇ",
+      "routeAuthor": "왕초",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1317,
       "routeSource": "dak.gg"
     },
     "玛蒂娜|Camera": {
@@ -2305,8 +2303,8 @@
       "routeId": 294,
       "routeTitle": "치명",
       "routeAuthor": "유니짜장귀신",
-      "gameVersion": "13.1.0",
-      "routeLikes": 515,
+      "gameVersion": "13.2.0",
+      "routeLikes": 756,
       "routeSource": "dak.gg"
     },
     "海因茨|AssaultRifle": {
@@ -2329,11 +2327,11 @@
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 475,
-      "routeTitle": "몽이즈",
-      "routeAuthor": "몽몽글",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1518,
+      "routeId": 7232,
+      "routeTitle": "헤이즈1",
+      "routeAuthor": "RIOORI",
+      "gameVersion": "13.2.0",
+      "routeLikes": 3966,
       "routeSource": "dak.gg"
     },
     "伊萨克|Tonfa": {
@@ -2359,8 +2357,8 @@
       "routeId": 9957,
       "routeTitle": "제뚝 못씀",
       "routeAuthor": "사색",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2317,
+      "gameVersion": "13.2.0",
+      "routeLikes": 4283,
       "routeSource": "dak.gg"
     },
     "塔齐娅|DirectFire": {
@@ -2386,8 +2384,8 @@
       "routeId": 2364,
       "routeTitle": "131",
       "routeAuthor": "소에",
-      "gameVersion": "13.1.0",
-      "routeLikes": 691,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1106,
       "routeSource": "dak.gg"
     },
     "爱琳|HighAngleFire": {
@@ -2396,13 +2394,13 @@
       "gear": {
         "武器": "火球",
         "衣服": "神职法衣",
-        "头部": "先知头巾",
-        "手部": "翡翠石板",
-        "鞋子": "万年冰鞋"
+        "头部": "En Garde",
+        "手部": "荷鲁斯之眼",
+        "鞋子": "锋利长靴"
       },
       "traitSelection": {
         "group": "Chaos",
-        "core": "7000501",
+        "core": "7300101",
         "sub1": "7310201",
         "sub2": "7310301",
         "secondaryGroup": "Fortification",
@@ -2410,11 +2408,11 @@
         "secondarySub2": "7110201"
       },
       "tacticalSkill": "斥力弹",
-      "routeId": 3077,
-      "routeTitle": "쾌적",
-      "routeAuthor": "만두찢고나온남자",
+      "routeId": 12631,
+      "routeTitle": "[ManDu] 승률 짱 높네",
+      "routeAuthor": "만두만만세",
       "gameVersion": "13.2.0",
-      "routeLikes": 31,
+      "routeLikes": 1066,
       "routeSource": "dak.gg"
     },
     "西奥多|SniperRifle": {
@@ -2441,7 +2439,7 @@
       "routeTitle": "\"버프 없음\"",
       "routeAuthor": "히메카와",
       "gameVersion": "13.2.0",
-      "routeLikes": 1242,
+      "routeLikes": 1620,
       "routeSource": "dak.gg"
     },
     "伊安|OneHandSword": {
@@ -2467,8 +2465,8 @@
       "routeId": 743,
       "routeTitle": "이터니티 이안 (설명)",
       "routeAuthor": "예성",
-      "gameVersion": "13.1.0",
-      "routeLikes": 897,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1490,
       "routeSource": "dak.gg"
     },
     "万尼亚|Arcana": {
@@ -2477,8 +2475,8 @@
       "gear": {
         "武器": "女帝",
         "衣服": "神职法衣",
-        "头部": "太空头盔",
-        "手部": "鬼灵之爪",
+        "头部": "En Garde",
+        "手部": "廷达罗斯君主",
         "鞋子": "万年冰鞋"
       },
       "traitSelection": {
@@ -2486,43 +2484,43 @@
         "core": "7000401",
         "sub1": "7011501",
         "sub2": "7011101",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7110101",
-        "secondarySub2": "7111201"
+        "secondaryGroup": "Chaos",
+        "secondarySub1": "7310201",
+        "secondarySub2": "7310701"
       },
-      "tacticalSkill": "极光陀螺",
-      "routeId": 4207,
-      "routeTitle": "흡마 ( 설명있음 1.1V )",
-      "routeAuthor": "I초월냥I",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1388,
+      "tacticalSkill": "斥力弹",
+      "routeId": 360,
+      "routeTitle": "늘먹던맛",
+      "routeAuthor": "바냐의꽃망울",
+      "gameVersion": "13.2.0",
+      "routeLikes": 3914,
       "routeSource": "dak.gg"
     },
     "黛比&玛莲|TwoHandSword": {
       "hero": "黛比&玛莲",
       "weaponTypeRaw": "TwoHandSword",
       "gear": {
-        "武器": "破灭之枝",
-        "衣服": "泰坦盔甲",
-        "头部": "荒野之饥",
-        "手部": "图腾",
-        "鞋子": "秘银靴"
+        "武器": "均衡之刃",
+        "衣服": "幽灵夹克",
+        "头部": "天使光环",
+        "手部": "秘银盾",
+        "鞋子": "赫尔墨斯之靴"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000401",
         "sub1": "7011501",
-        "sub2": "7011201",
+        "sub2": "7011401",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310201",
-        "secondarySub2": "7310101"
+        "secondarySub2": "7310701"
       },
-      "tacticalSkill": "超越",
-      "routeId": 12,
-      "routeTitle": "허기 토템 탱 뎁마 (서브 딜러) ",
-      "routeAuthor": "국대",
+      "tacticalSkill": "斥力弹",
+      "routeId": 221,
+      "routeTitle": "오메르타ㄴㄴ",
+      "routeAuthor": "初恋が終わる時",
       "gameVersion": "13.2.0",
-      "routeLikes": 41,
+      "routeLikes": 5984,
       "routeSource": "dak.gg"
     },
     "阿尔达|Arcana": {
@@ -2546,10 +2544,10 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 869,
-      "routeTitle": "벽력을다시위대하게",
+      "routeTitle": "신속좋아요/첫운석 아흐라만",
       "routeAuthor": "침대",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1054,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1603,
       "routeSource": "dak.gg"
     },
     "艾比盖尔|Axe": {
@@ -2569,14 +2567,14 @@
         "sub2": "7310701",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7110101",
-        "secondarySub2": "7111201"
+        "secondarySub2": "7110601"
       },
       "tacticalSkill": "实刃",
       "routeId": 10001,
       "routeTitle": "앙가르드",
-      "routeAuthor": "oracle1",
-      "gameVersion": "13.1.0",
-      "routeLikes": 5733,
+      "routeAuthor": "청가면",
+      "gameVersion": "13.2.0",
+      "routeLikes": 9890,
       "routeSource": "dak.gg"
     },
     "阿隆索|Glove": {
@@ -2602,8 +2600,8 @@
       "routeId": 3829,
       "routeTitle": "알론소의 우람한 성......뚝",
       "routeAuthor": "밥버거맛사탕",
-      "gameVersion": "13.1.0",
-      "routeLikes": 582,
+      "gameVersion": "13.2.0",
+      "routeLikes": 1202,
       "routeSource": "dak.gg"
     },
     "雷妮|Pistol": {
@@ -2629,8 +2627,8 @@
       "routeId": 15,
       "routeTitle": "일단 국밥 ",
       "routeAuthor": "tlasi",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1884,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2842,
       "routeSource": "dak.gg"
     },
     "燕翼|DirectFire": {
@@ -2638,9 +2636,9 @@
       "weaponTypeRaw": "DirectFire",
       "gear": {
         "武器": "满天花雨",
-        "衣服": "仙女服",
+        "衣服": "魅影",
         "头部": "雷加图斯",
-        "手部": "蓝纹臂章",
+        "手部": "秘银箭筒",
         "鞋子": "亚历山大"
       },
       "traitSelection": {
@@ -2653,11 +2651,11 @@
         "secondarySub2": "7110201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 1471,
-      "routeTitle": "미완선강",
+      "routeId": 11255,
+      "routeTitle": "고스트살라딘or퀴버",
       "routeAuthor": "인세인",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2352,
+      "gameVersion": "13.2.0",
+      "routeLikes": 473,
       "routeSource": "dak.gg"
     },
     "肯尼思|Axe": {
@@ -2665,26 +2663,26 @@
       "weaponTypeRaw": "Axe",
       "gear": {
         "武器": "盘古斧",
-        "衣服": "赛车服",
+        "衣服": "幽灵夹克",
         "头部": "帝王头盔",
         "手部": "召唤手表",
-        "鞋子": "战术鞋"
+        "鞋子": "银河战靴"
       },
       "traitSelection": {
         "group": "Fortification",
         "core": "7100101",
-        "sub1": "7111101",
+        "sub1": "7110101",
         "sub2": "7111201",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310701"
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7011501",
+        "secondarySub2": "7011201"
       },
       "tacticalSkill": "闪灵",
       "routeId": 4231,
       "routeTitle": "큐브워치",
       "routeAuthor": "Rokuon",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2133,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3174,
       "routeSource": "dak.gg"
     },
     "卡缇娅|SniperRifle": {
@@ -2710,8 +2708,8 @@
       "routeId": 745,
       "routeTitle": "현통(선강)",
       "routeAuthor": "인세인",
-      "gameVersion": "13.1.0",
-      "routeLikes": 6386,
+      "gameVersion": "13.2.0",
+      "routeLikes": 9254,
       "routeSource": "dak.gg"
     },
     "夏洛特|Arcana": {
@@ -2730,15 +2728,15 @@
         "sub1": "7200101",
         "sub2": "7110801",
         "secondaryGroup": "Fortification",
-        "secondarySub1": "7110101",
+        "secondarySub1": "7111101",
         "secondarySub2": "7111201"
       },
       "tacticalSkill": "治愈之风",
-      "routeId": 8568,
-      "routeTitle": "쮸비냥의 샬럿",
-      "routeAuthor": "쮸비냥",
-      "gameVersion": "13.1.0",
-      "routeLikes": 166,
+      "routeId": 4136,
+      "routeTitle": "샬럿공주 2루트",
+      "routeAuthor": "샬럿공주",
+      "gameVersion": "13.2.0",
+      "routeLikes": 1917,
       "routeSource": "dak.gg"
     },
     "达尔科|Bat": {
@@ -2762,10 +2760,10 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 257,
-      "routeTitle": "다르코 왜함?",
-      "routeAuthor": "shuukin",
+      "routeTitle": "큡치 가지말아주세요",
+      "routeAuthor": "Kokuryu",
       "gameVersion": "13.2.0",
-      "routeLikes": 3625,
+      "routeLikes": 5535,
       "routeSource": "dak.gg"
     },
     "莉诺尔|Guitar": {
@@ -2774,7 +2772,7 @@
       "gear": {
         "武器": "天堂之门",
         "衣服": "血色斗篷",
-        "头部": "瘟疫使者",
+        "头部": "幽灵面具",
         "手部": "龙鳞",
         "鞋子": "锋利长靴"
       },
@@ -2788,11 +2786,11 @@
         "secondarySub2": "7011101"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 772,
-      "routeTitle": "르노어1",
-      "routeAuthor": "우화",
+      "routeId": 2114,
+      "routeTitle": "신속르노어",
+      "routeAuthor": "오이와요",
       "gameVersion": "13.2.0",
-      "routeLikes": 565,
+      "routeLikes": 4420,
       "routeSource": "dak.gg"
     },
     "盖瑞特|Bat": {
@@ -2818,8 +2816,8 @@
       "routeId": 1088,
       "routeTitle": "1루트 가붕이",
       "routeAuthor": "사무실카누도둑",
-      "gameVersion": "13.1.0",
-      "routeLikes": 3450,
+      "gameVersion": "13.2.0",
+      "routeLikes": 5592,
       "routeSource": "dak.gg"
     },
     "俞岷|Arcana": {
@@ -2827,10 +2825,10 @@
       "weaponTypeRaw": "Arcana",
       "gear": {
         "武器": "倒吊人",
-        "衣服": "私人定制",
+        "衣服": "血色斗篷",
         "头部": "幽灵面具",
-        "手部": "鬼灵之爪",
-        "鞋子": "恨天高"
+        "手部": "龙鳞",
+        "鞋子": "锋利长靴"
       },
       "traitSelection": {
         "group": "Chaos",
@@ -2843,10 +2841,10 @@
       },
       "tacticalSkill": "斥力弹",
       "routeId": 1616,
-      "routeTitle": "New 도깨비불 유민",
+      "routeTitle": "도불 유민은 EW 많이 쓰세요",
       "routeAuthor": "선령비주",
-      "gameVersion": "13.1.0",
-      "routeLikes": 1245,
+      "gameVersion": "13.2.0",
+      "routeLikes": 2505,
       "routeSource": "dak.gg"
     },
     "翡翠|TwoHandSword": {
@@ -2856,24 +2854,24 @@
         "武器": "均衡之刃",
         "衣服": "奥黛",
         "头部": "天使光环",
-        "手部": "荆刺护手",
-        "鞋子": "银河战靴"
+        "手部": "自动臂",
+        "鞋子": "刀片靴"
       },
       "traitSelection": {
         "group": "Havoc",
         "core": "7000401",
         "sub1": "7010901",
         "sub2": "7011201",
-        "secondaryGroup": "Fortification",
-        "secondarySub1": "7111101",
-        "secondarySub2": "7110201"
+        "secondaryGroup": "Chaos",
+        "secondarySub1": "7310201",
+        "secondarySub2": "7310701"
       },
       "tacticalSkill": "等离子冲击",
-      "routeId": 712,
-      "routeTitle": "TCD - 3 (설명 참조)",
-      "routeAuthor": "초운",
+      "routeId": 197,
+      "routeTitle": "ㅎㅇ",
+      "routeAuthor": "kjp3986",
       "gameVersion": "13.2.0",
-      "routeLikes": 3061,
+      "routeLikes": 6267,
       "routeSource": "dak.gg"
     },
     "尤斯蒂娜|CrossBow": {
@@ -2899,35 +2897,35 @@
       "routeId": 7011,
       "routeTitle": "유스1",
       "routeAuthor": "RIOORI",
-      "gameVersion": "13.1.0",
-      "routeLikes": 3227,
+      "gameVersion": "13.2.0",
+      "routeLikes": 4391,
       "routeSource": "dak.gg"
     },
     "伊舒特|Spear": {
       "hero": "伊舒特",
       "weaponTypeRaw": "Spear",
       "gear": {
-        "武器": "涯角枪",
-        "衣服": "奥黛",
-        "头部": "战术面罩",
-        "手部": "皎月吊坠",
-        "鞋子": "战术鞋"
+        "武器": "朗基努斯之枪",
+        "衣服": "摇滚外套",
+        "头部": "月桂冠",
+        "手部": "普赛克之刃",
+        "鞋子": "剑齿虎"
       },
       "traitSelection": {
-        "group": "Chaos",
-        "core": "7300301",
-        "sub1": "7310201",
-        "sub2": "7310301",
-        "secondaryGroup": "Support",
-        "secondarySub1": "7211001",
-        "secondarySub2": "7210801"
+        "group": "Support",
+        "core": "7200201",
+        "sub1": "7211401",
+        "sub2": "7211101",
+        "secondaryGroup": "Chaos",
+        "secondarySub1": "7310401",
+        "secondarySub2": "7310501"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 2153,
-      "routeTitle": "팀의 1선을 책임진다",
-      "routeAuthor": "밤구름사탕",
+      "routeId": 9478,
+      "routeTitle": "들박 최적화",
+      "routeAuthor": "포항참치",
       "gameVersion": "13.2.0",
-      "routeLikes": 8,
+      "routeLikes": 2840,
       "routeSource": "dak.gg"
     },
     "妮娅|Pistol": {
@@ -2951,10 +2949,10 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 323,
-      "routeTitle": "Youtube 진이",
+      "routeTitle": "쿠튀 천잠",
       "routeAuthor": "Jinyee",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2875,
+      "gameVersion": "13.2.0",
+      "routeLikes": 4178,
       "routeSource": "dak.gg"
     },
     "雪琳|Rapier": {
@@ -2974,14 +2972,14 @@
         "sub2": "7011401",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7110101",
-        "secondarySub2": "7111201"
+        "secondarySub2": "7110201"
       },
       "tacticalSkill": "闪灵",
       "routeId": 3405,
       "routeTitle": "공격력 450 슈린",
       "routeAuthor": "혜안",
-      "gameVersion": "13.1.0",
-      "routeLikes": 3269,
+      "gameVersion": "13.2.0",
+      "routeLikes": 4727,
       "routeSource": "dak.gg"
     },
     "亨利|DirectFire": {
@@ -3005,10 +3003,10 @@
       },
       "tacticalSkill": "闪灵",
       "routeId": 1362,
-      "routeTitle": "쿨감헨리의 철학",
+      "routeTitle": "헌신 쿨감 헨리",
       "routeAuthor": "효민",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2182,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3301,
       "routeSource": "dak.gg"
     },
     "布莱尔|DualSword": {
@@ -3017,7 +3015,7 @@
       "gear": {
         "武器": "阴阳双刃",
         "衣服": "奥黛",
-        "头部": "暮光头饰",
+        "头部": "天使光环",
         "手部": "自动臂",
         "鞋子": "银河战靴"
       },
@@ -3026,16 +3024,16 @@
         "core": "7000401",
         "sub1": "7010901",
         "sub2": "7011301",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310201",
-        "secondarySub2": "7310701"
+        "secondaryGroup": "Fortification",
+        "secondarySub1": "7110101",
+        "secondarySub2": "7110201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 97,
-      "routeTitle": "님블이밉다 (설명O)",
-      "routeAuthor": "바니제비",
+      "routeId": 2158,
+      "routeTitle": "피할수없는블레어    ",
+      "routeAuthor": "피할수없는노현준",
       "gameVersion": "13.2.0",
-      "routeLikes": 733,
+      "routeLikes": 2928,
       "routeSource": "dak.gg"
     },
     "米尔卡|Hammer": {
@@ -3052,17 +3050,17 @@
         "group": "Support",
         "core": "7200301",
         "sub1": "7200101",
-        "sub2": "7210801",
+        "sub2": "7110801",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7110101",
-        "secondarySub2": "7110201"
+        "secondarySub2": "7111201"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 487,
-      "routeTitle": "시즌 3호째 내 아내임",
-      "routeAuthor": "장시흔",
+      "routeId": 7148,
+      "routeTitle": "★ 시즌13 미르카 ★",
+      "routeAuthor": "민트별",
       "gameVersion": "13.2.0",
-      "routeLikes": 342,
+      "routeLikes": 1640,
       "routeSource": "dak.gg"
     },
     "芬里尔|Glove": {
@@ -3088,8 +3086,8 @@
       "routeId": 6498,
       "routeTitle": "극딜 펜리르",
       "routeAuthor": "구룬",
-      "gameVersion": "13.1.0",
-      "routeLikes": 2392,
+      "gameVersion": "13.2.0",
+      "routeLikes": 3961,
       "routeSource": "dak.gg"
     },
     "卡洛琳|Arcana": {
@@ -3106,17 +3104,17 @@
         "group": "Chaos",
         "core": "7300201",
         "sub1": "7010701",
-        "sub2": "7310301",
+        "sub2": "7310101",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7010501",
         "secondarySub2": "7011101"
       },
-      "tacticalSkill": "闪灵",
-      "routeId": 4635,
-      "routeTitle": "Blink",
-      "routeAuthor": "a9x436",
+      "tacticalSkill": "斥力弹",
+      "routeId": 2517,
+      "routeTitle": "코렐1",
+      "routeAuthor": "RIOORI",
       "gameVersion": "13.2.0",
-      "routeLikes": 52,
+      "routeLikes": 9664,
       "routeSource": "dak.gg"
     },
     "鼻荆|Bat": {
@@ -3142,15 +3140,15 @@
       "routeId": 821,
       "routeTitle": "산책비형",
       "routeAuthor": "로그인중이네",
-      "gameVersion": "13.1.0",
-      "routeLikes": 3784,
+      "gameVersion": "13.2.0",
+      "routeLikes": 5886,
       "routeSource": "dak.gg"
     },
     "克雷弗|Pistol": {
       "hero": "克雷弗",
       "weaponTypeRaw": "Pistol",
       "gear": {
-        "武器": "牵牛星",
+        "武器": "魔弹射手",
         "衣服": "能量战衣",
         "头部": "En Garde",
         "手部": "龙鳞",
@@ -3159,18 +3157,18 @@
       "traitSelection": {
         "group": "Havoc",
         "core": "7000401",
-        "sub1": "7011501",
+        "sub1": "7010901",
         "sub2": "7011101",
         "secondaryGroup": "Chaos",
         "secondarySub1": "7310201",
-        "secondarySub2": "7310301"
+        "secondarySub2": "7310701"
       },
       "tacticalSkill": "闪灵",
-      "routeId": 1580,
-      "routeTitle": "2루트 노배달",
-      "routeAuthor": "긔믐달",
+      "routeId": 3009,
+      "routeTitle": "고주가 화학품 삭제 루트변경",
+      "routeAuthor": "Twitch로링티나",
       "gameVersion": "13.2.0",
-      "routeLikes": 458,
+      "routeLikes": 2446,
       "routeSource": "dak.gg"
     },
     "露西娅|SniperRifle": {
@@ -3186,7 +3184,7 @@
       "traitSelection": {
         "group": "Chaos",
         "core": "7000501",
-        "sub1": "7310201",
+        "sub1": "7010701",
         "sub2": "7310301",
         "secondaryGroup": "Havoc",
         "secondarySub1": "7010501",
@@ -3196,8 +3194,8 @@
       "routeId": 1729,
       "routeTitle": "★ 루치아데스와 ★",
       "routeAuthor": "민트별",
-      "gameVersion": "13.1.0",
-      "routeLikes": 5895,
+      "gameVersion": "13.2.0",
+      "routeLikes": 8624,
       "routeSource": "dak.gg"
     },
     "塞莉丝|TwoHandSword": {
@@ -3206,25 +3204,25 @@
       "gear": {
         "武器": "极冰之剑",
         "衣服": "骑士战甲",
-        "头部": "圣骑士头盔",
-        "手部": "蜈蚣护肩",
-        "鞋子": "星际战靴"
+        "头部": "魔兔帽",
+        "手部": "魔法神灯",
+        "鞋子": "EOD防爆靴"
       },
       "traitSelection": {
         "group": "Support",
-        "core": "7211301",
+        "core": "7200301",
         "sub1": "7210101",
-        "sub2": "7210801",
+        "sub2": "7110801",
         "secondaryGroup": "Fortification",
         "secondarySub1": "7111001",
         "secondarySub2": "7110601"
       },
       "tacticalSkill": "羁绊者",
-      "routeId": 2999,
-      "routeTitle": "폭선의철학",
-      "routeAuthor": "CRAZYVOODOOGUY",
+      "routeId": 5141,
+      "routeTitle": "히히 원더레빗 세레스",
+      "routeAuthor": "뽀짝곤듀상하기",
       "gameVersion": "13.2.0",
-      "routeLikes": 724,
+      "routeLikes": 3549,
       "routeSource": "dak.gg"
     },
     "弥莎|Bow": {
@@ -3232,26 +3230,26 @@
       "weaponTypeRaw": "Bow",
       "gear": {
         "武器": "猎鹰",
-        "衣服": "魅影",
-        "头部": "圣光冠冕",
-        "手部": "召唤手表",
-        "鞋子": "银河战靴"
+        "衣服": "摇滚外套",
+        "头部": "暮光头饰",
+        "手部": "普赛克之刃",
+        "鞋子": "幻影行者"
       },
       "traitSelection": {
-        "group": "Havoc",
-        "core": "7000201",
-        "sub1": "7011501",
-        "sub2": "7011301",
-        "secondaryGroup": "Chaos",
-        "secondarySub1": "7310601",
-        "secondarySub2": "7310501"
+        "group": "Chaos",
+        "core": "7000501",
+        "sub1": "7310401",
+        "sub2": "7310301",
+        "secondaryGroup": "Havoc",
+        "secondarySub1": "7010501",
+        "secondarySub2": "7011101"
       },
       "tacticalSkill": "斥力弹",
-      "routeId": 28096,
-      "routeTitle": "Ezzzz",
-      "routeAuthor": "枫叶鸽鸽",
+      "routeId": 28006,
+      "routeTitle": "스가65이상혈샤드",
+      "routeAuthor": "인세인",
       "gameVersion": "13.2.0",
-      "routeLikes": 2,
+      "routeLikes": 10298,
       "routeSource": "dak.gg"
     }
   }

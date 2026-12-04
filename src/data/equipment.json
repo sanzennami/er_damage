@@ -1,7 +1,7 @@
 {
   "_comment": "装备总表：属性定义 + 全部装备。与英雄技能分开存储。",
   "_usage": "改官方装备数值直接改这里；新增自定义装备追加一条，name 不要与官方重名。",
-  "generatedAt": "2026-11-26T07:28:04.191Z",
+  "generatedAt": "2026-12-04T14:53:31.721Z",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
   "counts": {
     "items": 666,
