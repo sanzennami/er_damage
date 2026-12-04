@@ -2,7 +2,7 @@
   "sourcePage": "https://dak.gg/er/routes/simulator/YuMin",
   "apiBase": "https://er.dakgg.io/api/v1/data",
   "locale": "zh-CN",
-  "generatedAt": "2026-12-04T14:53:38.874Z",
+  "generatedAt": "2026-12-04T14:55:55.713Z",
   "naming": {
     "traitGroups": "assets/loadout/trait-groups/group-{groupKey}.png",
     "traits": "assets/loadout/traits/trait-{id}-{groupKey}-{type}.png",

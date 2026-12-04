@@ -2,13 +2,13 @@
   "_comment": "官方补丁变更日志。每条记录的是「该补丁之后应该是什么值」（目标态），不是增量。",
   "_usage": "新版本上线：在 patches 末尾追加一段，然后跑 node scripts/apply-patch-log.mjs。脚本幂等，重跑只会跳过已达标的条目，不需要还原任何数据。",
   "gameVersion": {
-    "label": "13.2",
-    "date": "2026-11-26",
-    "url": "https://playeternalreturn.com/posts/news/3982?hl=zh-CN",
-    "note": "已核对至 S13 正式赛季 13.2 更新日志（含新实验体弥莎及 27 名实验体、装备、潜能、战术/武器技能调整）。",
-    "lastDataChange": "13.2"
+    "label": "13.2d",
+    "date": "2026-12-02",
+    "url": "https://playeternalreturn.com/posts/news/3998?hl=zh-CN",
+    "note": "已核对至 13.2d 不停机维护，已同步弥莎基础攻击力、Q/W/R 伤害与潜能「霹雳」的额外攻击力倍率。",
+    "lastDataChange": "13.2d"
   },
-  "updatedAt": "2026-11-25T08:43:27.908Z",
+  "updatedAt": "2026-12-04T15:08:42.984Z",
   "patches": [
     {
       "version": "sweep-2023-07-19",
@@ -15303,6 +15303,76 @@
           "stat": "SkillAmpRatio",
           "was": 0.043,
           "value": 0.042
+        }
+      ]
+    },
+    {
+      "version": "13.2c",
+      "label": "13.2c",
+      "order": 20261201,
+      "date": "2026-12-01",
+      "title": "13.2c 不停机维护",
+      "url": "https://playeternalreturn.com/posts/news/3996?hl=zh-CN",
+      "note": "潜能「霹雳」的额外攻击力倍率由 65% 调整为 50%，技能增幅倍率为 26%。计算与说明由 App.jsx 和 traitEffects.json 同步。",
+      "characters": [
+        {
+          "hero": "弥莎",
+          "path": "base.attackPower",
+          "was": 34,
+          "value": 31
+        }
+      ],
+      "skills": [
+        {
+          "id": "patch-132-meissa-w-arrows",
+          "hero": "弥莎",
+          "formula": "base + attack * 0.15",
+          "was": {
+            "formula": "base + attack * 0.18"
+          },
+          "coefficientText": "每支 16/20/24/28/32(+攻击力的15%)，共发射 6 支",
+          "note": "Q 命中或 E 突进结束引爆能量痕迹，额外箭矢不受能量调律的技能增伤影响。"
+        }
+      ]
+    },
+    {
+      "version": "13.2d",
+      "label": "13.2d",
+      "order": 20261202,
+      "date": "2026-12-02",
+      "title": "13.2d 不停机维护",
+      "url": "https://playeternalreturn.com/posts/news/3998?hl=zh-CN",
+      "skills": [
+        {
+          "id": "patch-132-meissa-q-damage",
+          "hero": "弥莎",
+          "formula": "base + attack * [1.1,1.15,1.2,1.25,1.3][level - 1]",
+          "was": {
+            "formula": "base + attack * [1.2,1.25,1.3,1.35,1.4][level - 1]"
+          },
+          "coefficientText": "20/30/40/50/60(+攻击力的110/115/120/125/130%) * (普攻增幅) 普攻伤害",
+          "note": "对首个命中敌人造成普攻伤害并缩减技能冷却 1.5 秒，适用普攻及普攻命中效果。"
+        },
+        {
+          "id": "patch-132-meissa-r-first",
+          "hero": "弥莎",
+          "formula": "base + attack * 0.3 + targetCurrentHp * 0.04",
+          "was": {
+            "formula": "base + attack * 0.35 + targetCurrentHp * 0.05"
+          },
+          "coefficientText": "每支 50/67/84(+攻击力的30%)(+目标当前体力的4%)，共 2 支",
+          "note": "发射 2 支探测箭矢并施加能量痕迹。"
+        },
+        {
+          "id": "patch-132-meissa-r-second",
+          "hero": "弥莎",
+          "bases": "100,200,300",
+          "formula": "base + attack * 1.2 + targetLostHp * 0.1",
+          "was": {
+            "bases": "150,250,350",
+            "formula": "base + attack * 1.2 + targetLostHp * 0.12"
+          },
+          "coefficientText": "100/200/300(+攻击力的120%)(+目标已损失体力的10%)"
         }
       ]
     }

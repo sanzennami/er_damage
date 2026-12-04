@@ -63,7 +63,7 @@ import {
   statConversionFor
 } from './lib/specialRules.js';
 
-const APP_VERSION = 'v0.2.097';
+const APP_VERSION = 'v0.2.098';
 
 const EXPORTED_LOCAL_CONFIG_MODULES = import.meta.glob('./data/localConfig.export.json', {
   eager: true,
@@ -1922,7 +1922,7 @@ function calc({
   const curse = 50 + ap * 0.15;
   const scarBase = 10 + mastery + target.hp * 0.03;
   const tearBase = 10 + mastery * 2 + target.hp * 0.08;
-  const thunderFormula = adaptiveOffenseFormula({ base: 30 + mastery * 2, extraAttack: extraAttackPower, attackRatio: 0.45, ap, apRatio: 0.26 });
+  const thunderFormula = adaptiveOffenseFormula({ base: 30 + mastery * 2, extraAttack: extraAttackPower, attackRatio: 0.5, ap, apRatio: 0.26 });
   const vortexFormula = adaptiveOffenseFormula({ base: mastery * 5, extraAttack: extraAttackPower, attackRatio: 0.8, ap, apRatio: 0.4 });
   // 12.0：爆炸仙人掌 10~150(+体力上限5%) -> 8~160(+体力上限4%)，并转为核心潜能
   // 12.2：体力上限系数 4% -> 5%（基础的 8~160 没动）
@@ -1937,7 +1937,7 @@ function calc({
       ? { title: '星尘蓄势(真伤)', raw: damageFloor(30 + mastery * 3), value: damageFloor(30 + mastery * 3), note: '13.2加强：对实验体/召唤物造成 30+等级*3（33~90）真实伤害。' }
       : null,
     activeTraitEffectIds.has('thunder')
-      ? { title: '霹雳(技)', raw: damageFloor(thunderFormula.value), value: damageFloor(damageFloor(thunderFormula.value) * finalMod), note: `30+等级*2+额外攻击力45%或技能增幅26%；当前按${thunderFormula.route}计算；5m外+20%未默认计入。` }
+      ? { title: '霹雳(技)', raw: damageFloor(thunderFormula.value), value: damageFloor(damageFloor(thunderFormula.value) * finalMod), note: `30+等级*2+额外攻击力50%或技能增幅26%；当前按${thunderFormula.route}计算；5m外+20%未默认计入。` }
       : null,
     activeTraitEffectIds.has('vortex')
       ? { title: '涡流(技)', raw: damageFloor(vortexFormula.value), value: damageFloor(damageFloor(vortexFormula.value) * finalMod), note: `等级*5+额外攻击力80%或技能增幅40%；当前按${vortexFormula.route}计算。` }

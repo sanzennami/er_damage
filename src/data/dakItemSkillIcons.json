@@ -4,7 +4,7 @@
   "sourcePage": "https://dak.gg/er/routes/simulator/YuMin",
   "apiBase": "https://er.dakgg.io/api/v1/data",
   "locale": "zh-CN",
-  "generatedAt": "2026-12-04T14:53:37.464Z",
+  "generatedAt": "2026-12-04T14:55:54.119Z",
   "naming": {
     "equipment": "assets/game-icons/equipment/{type}/equipment-{id}-{type}-{subType}.png",
     "items": "assets/game-icons/items/{type}/item-{id}-{type}-{subType}.png",

@@ -1,7 +1,7 @@
 {
   "code": 200,
   "message": "Success",
-  "generatedAt": "2026-12-04T14:53:55.534Z",
+  "generatedAt": "2026-12-04T14:56:31.418Z",
   "source": "dak.gg routes API (zh-CN) + pypy-vrc/er-gamedata WeaponRoute.json fallback",
   "counts": {
     "totalPairs": 120,
@@ -2599,7 +2599,7 @@
         "paths": "[40,80]",
         "version": "13.2.0",
         "teamMode": 0,
-        "v2Like": 8624,
+        "v2Like": 8628,
         "v2WinRate": 13.58,
         "updateDtm": 1796174462000,
         "routeSource": "dak.gg"
@@ -2621,7 +2621,7 @@
         "paths": "[170,190]",
         "version": "13.2.0",
         "teamMode": 0,
-        "v2Like": 3549,
+        "v2Like": 3554,
         "v2WinRate": 16.08,
         "updateDtm": 1796115738000,
         "routeSource": "dak.gg"
@@ -2643,7 +2643,7 @@
         "paths": "[110,180]",
         "version": "13.2.0",
         "teamMode": 0,
-        "v2Like": 10298,
+        "v2Like": 10320,
         "v2WinRate": 13.26,
         "updateDtm": 1796233922000,
         "routeSource": "dak.gg"

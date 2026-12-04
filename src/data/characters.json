@@ -1,7 +1,7 @@
 {
   "_comment": "实验体总表：基础属性、每级成长、武器、技能组索引。",
   "_usage": "基础/成长数值随官方公告更新；技能伤害不放这里，见 heroSkills.json。",
-  "generatedAt": "2026-12-04T14:53:31.730Z",
+  "generatedAt": "2026-12-04T14:55:51.600Z",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
   "counts": {
     "characters": 92,

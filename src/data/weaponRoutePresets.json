@@ -1,7 +1,7 @@
 {
   "_comment": "推荐武器路线导出的装备预设，键是「实验体名|武器类型」。由 scripts/sync-weapon-routes.mjs 与 scripts/build-weapon-route-presets.mjs 生成，不要手改。",
   "_usage": "切换实验体或武器类型时，若用户没有自己改过这个组合的配装，就套用这里的预设；用户改过则以用户的为准（存在浏览器缓存里）。",
-  "generatedAt": "2026-12-04T14:53:55.634Z",
+  "generatedAt": "2026-12-04T14:56:31.516Z",
   "source": "dak.gg routes API (zh-CN) + pypy-vrc/er-gamedata WeaponRoute.json fallback",
   "counts": {
     "routes": 120,
@@ -3195,7 +3195,7 @@
       "routeTitle": "★ 루치아데스와 ★",
       "routeAuthor": "민트별",
       "gameVersion": "13.2.0",
-      "routeLikes": 8624,
+      "routeLikes": 8628,
       "routeSource": "dak.gg"
     },
     "塞莉丝|TwoHandSword": {
@@ -3222,7 +3222,7 @@
       "routeTitle": "히히 원더레빗 세레스",
       "routeAuthor": "뽀짝곤듀상하기",
       "gameVersion": "13.2.0",
-      "routeLikes": 3549,
+      "routeLikes": 3554,
       "routeSource": "dak.gg"
     },
     "弥莎|Bow": {
@@ -3249,7 +3249,7 @@
       "routeTitle": "스가65이상혈샤드",
       "routeAuthor": "인세인",
       "gameVersion": "13.2.0",
-      "routeLikes": 10298,
+      "routeLikes": 10320,
       "routeSource": "dak.gg"
     }
   }
