@@ -63,7 +63,7 @@ import {
   statConversionFor
 } from './lib/specialRules.js';
 
-const APP_VERSION = 'v0.2.099';
+const APP_VERSION = 'v0.2.100';
 
 const EXPORTED_LOCAL_CONFIG_MODULES = import.meta.glob('./data/localConfig.export.json', {
   eager: true,
@@ -476,6 +476,7 @@ const BUFF_KEY_LABELS = {
   attackPower: '攻击力',
   attackPowerPct: '攻击力百分比',
   maxHp: '额外体力',
+  targetDefensePct: '目标防御降低',
   healShieldAmp: '恢复与护盾效果'
 };
 // 大部分增益条目的 bases 写的是百分点（5 = 5%），但「技能增幅 +10」这种是实打实的点数，
@@ -497,6 +498,12 @@ function buffValueAtLevel(skill, level) {
  */
 function buffStackStateKey(skill) {
   return skill?.stackGroup ? `${skill.stackGroup}-buffStacks` : `${skill.id}-buffStacks`;
+}
+
+function selectedSkillHits(skill, counts, defaultHits = skill.defaultHits) {
+  const maxHits = Math.max(1, getNumber(skill.maxHits));
+  const stored = getNumber(counts[`${skill.id}-hits`]);
+  return Math.max(1, Math.min(maxHits, stored > 0 ? stored : getNumber(defaultHits) || 1));
 }
 
 function buffStackCount(skill, stackCounts = {}) {
@@ -1806,6 +1813,7 @@ function calc({
   const finalDefense = target.defense
     * (1 - target.defenseReduction)
     * (1 - effectMods.targetDefensePct)
+    * (1 - getNumber(buffs.targetDefensePct))
     * (1 - passiveTargetDefenseShred)
     * (1 - hammerWeaponShred)
     * (1 - penPct - effectMods.penPct) - pen - effectMods.pen;
@@ -1840,6 +1848,7 @@ function calc({
     ...target,
     defense: target.defense
       * (1 - effectMods.targetDefensePct)
+      * (1 - getNumber(buffs.targetDefensePct))
       * (1 - passiveTargetDefenseShred)
       * (1 - hammerWeaponShred)
   };
@@ -1911,6 +1920,18 @@ function calc({
     ));
   // 恢复与护盾单独汇总，供技能面板下方的「预计恢复 / 护盾」一栏使用
   const supportSkills = heroSkills.filter((skill) => skill.kind === 'heal' || skill.kind === 'shield');
+  for (const skill of heroSkills.filter((entry) => entry.healRatio > 0)) {
+    const hits = selectedSkillHits(skill, skillTargetCounts);
+    const healPerHit = damageFloor(Math.max(0, skill.damage) * skill.healRatio * (1 + buffs.healShieldAmp));
+    supportSkills.push({
+      id: `${skill.id}-heal`,
+      title: `${skill.title}带来的恢复`,
+      kind: 'heal',
+      level: skill.level,
+      rawDamage: healPerHit * hits,
+      coefficientText: `按结算后的额外技能伤害 × ${pct(skill.healRatio)}，共 ${hits} 次命中`
+    });
+  }
   const healTotal = supportSkills.filter((skill) => skill.kind === 'heal')
     .reduce((sum, skill) => sum + getNumber(skill.rawDamage), 0);
   const shieldTotal = supportSkills.filter((skill) => skill.kind === 'shield')
@@ -6274,13 +6295,12 @@ export default function App() {
    */
   function renderMultiHitSkillDamage(skill, label, maxHits) {
     const hitKey = `${skill.id}-hits`;
-    const stored = getNumber(skillTargetCounts[hitKey]);
     const dynHits = skillDisplayRule(selectedHero, skill.id)?.dynamicHitsByBonusAs;
     const computedDefault = dynHits
       ? Math.min(getNumber(dynHits.max) || maxHits, getNumber(dynHits.base) + Math.floor((result.totalBonusAttackSpeed + 1e-6) / (getNumber(dynHits.step) || 0.2)))
       : (getNumber(skill.defaultHits) || 1);
     const defaultHits = Math.max(1, Math.min(maxHits, computedDefault));
-    const hits = stored > 0 ? Math.min(maxHits, stored) : defaultHits;
+    const hits = selectedSkillHits(skill, skillTargetCounts, defaultHits);
     const single = scaledSkillDamage(skill, result.finalMod, { context: result.formulaContext });
     const picked = scaledSkillDamage(skill, result.finalMod, { hits, context: result.formulaContext });
     const sourceMeta = skillSourceMeta(skill);
@@ -8309,7 +8329,7 @@ export default function App() {
           {result.healShieldAmp ? <span className="pill">恢复与护盾效果 +{pct(result.healShieldAmp)}</span> : null}
         </div>
         <p className="note">
-          恢复量与护盾量都不吃防御和减伤，这里按当前面板属性算出各技能的给予量。
+          按当前面板计算各技能的恢复与护盾。若恢复量取决于已造成的伤害，会先结算目标防御与减伤。
         </p>
         <div className="damageRowList">
           {result.supportSkills.map((skill) => {
@@ -8318,7 +8338,7 @@ export default function App() {
               <div className="damageRow compactDamageRow" key={`support-${skill.id}`}>
                 <div>
                   <strong>{skill.title}<span className="nonDamageBadge">{skill.kind === 'heal' ? '治疗' : '护盾'}</span></strong>
-                  <span>{skillFormulaDescription(skill, level).split('\n')[0]}{skill.coefficientText ? ` ｜ ${skill.coefficientText}` : ''}</span>
+                  <span>{[skill.formula && skillFormulaDescription(skill, level).split('\n')[0], skill.coefficientText].filter(Boolean).join(' ｜ ')}</span>
                 </div>
                 <DamageValue raw={skill.rawDamage} final={skill.rawDamage} />
               </div>

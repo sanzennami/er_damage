@@ -8,7 +8,7 @@
     "note": "已核对 13.3 官方更新日志。同步实验体、装备、战术技能与鞭子 D 的可计算数值。",
     "lastDataChange": "13.3"
   },
-  "updatedAt": "2026-12-10T12:36:24.774Z",
+  "updatedAt": "2026-12-10T15:20:19.093Z",
   "patches": [
     {
       "version": "sweep-2023-07-19",
@@ -15576,6 +15576,49 @@
           "defaultStacks": 0,
           "stackLabel": "鬼怪假面已激活",
           "coefficientText": "激活后额外体力增加200/375/550"
+        },
+        {
+          "id": "external-markus-q-1053200-damage-stat1",
+          "hero": "马库斯",
+          "healRatio": 1.3,
+          "coefficientText": "10/20/30/40/50(+额外体力18%)",
+          "note": "接下来 3 次普攻各附带一段额外技能伤害，每次按该段实际伤害的 130% 恢复体力。"
+        },
+        {
+          "create": true,
+          "id": "patch-133-camilo-r-heal",
+          "hero": "卡米洛",
+          "slot": "R",
+          "title": "R 舞者魅力 体力恢复",
+          "group": 1039500,
+          "skillId": "CamiloActive4_1",
+          "dataKey": "Healing",
+          "kind": "heal",
+          "bases": "80,120,160",
+          "formula": "base + [20,30,40][level - 1] * Math.min(4, stacks)",
+          "maxStacks": 4,
+          "stackLabel": "R 与敌人碰撞次数",
+          "coefficientText": "基础 80/120/160；每次碰撞额外 +20/30/40，最多计 4 次",
+          "note": "每次施放单独计算；碰撞加成沿用 10.0 Part.2 公告。"
+        },
+        {
+          "create": true,
+          "id": "patch-133-adriana-p-defense-shred",
+          "hero": "阿德瑞娜",
+          "slot": "P",
+          "title": "P 纵火狂 目标减防",
+          "group": 1017100,
+          "skillId": "AdrianaPassive",
+          "dataKey": "DefenseReduction",
+          "kind": "buff",
+          "buffKey": "targetDefensePct",
+          "bases": "6,9,12",
+          "formula": "base",
+          "maxStacks": 1,
+          "defaultStacks": 0,
+          "stackLabel": "目标已烧伤",
+          "coefficientText": "目标烧伤期间防御力降低 6/9/12%",
+          "note": "仅在目标已处于纵火狂烧伤期间生效，包括此时命中的 R。"
         }
       ],
       "equipment": [
@@ -15658,7 +15701,7 @@
           "value": 0.044
         }
       ],
-      "note": "控制时长、部分技能冷却、阿德瑞娜 R 的 6/9/12% 减防、厄喀翁 VF 值、卡米洛 R 碰撞回血、马库斯 Q 的伤害联动回血和储金袋荣誉值换算尚未自动计入。惩恶护盾已记录在装备效果说明。"
+      "note": "控制时长、部分技能冷却、厄喀翁 VF 值和储金袋荣誉值换算尚未自动计入。惩恶护盾已记录在装备效果说明。"
     }
   ]
 }
