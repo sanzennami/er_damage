@@ -1613,7 +1613,7 @@
       },
       {
         "stat": "IncreaseBasicAttackDamageRatio",
-        "value": 0.015
+        "value": 0.013
       }
     ]
   },
@@ -1683,7 +1683,7 @@
       },
       {
         "stat": "SkillAmpRatio",
-        "value": 0.042
+        "value": 0.044
       }
     ]
   },

@@ -63,7 +63,7 @@ import {
   statConversionFor
 } from './lib/specialRules.js';
 
-const APP_VERSION = 'v0.2.098';
+const APP_VERSION = 'v0.2.099';
 
 const EXPORTED_LOCAL_CONFIG_MODULES = import.meta.glob('./data/localConfig.export.json', {
   eager: true,
@@ -474,11 +474,13 @@ const BUFF_KEY_LABELS = {
   attackSpeedRatio: '额外攻击速度',
   ap: '技能增幅',
   attackPower: '攻击力',
+  attackPowerPct: '攻击力百分比',
+  maxHp: '额外体力',
   healShieldAmp: '恢复与护盾效果'
 };
 // 大部分增益条目的 bases 写的是百分点（5 = 5%），但「技能增幅 +10」这种是实打实的点数，
 // 不能再除以 100。这里列出按原值取的 buffKey。
-const BUFF_FLAT_KEYS = new Set(['ap', 'attackPower']);
+const BUFF_FLAT_KEYS = new Set(['ap', 'attackPower', 'maxHp']);
 
 function buffValueAtLevel(skill, level) {
   const values = String(skill?.bases || '').split(',').map((value) => getNumber(value));
@@ -1567,8 +1569,8 @@ function calculateTacticalSkillEffect({ name, upgraded, level, extraHp, targetHp
     }
     case '斥力弹': {
       const missiles = isUpgraded ? 8 : 5;
-      const perMissile = 10 + heroLevel + targetMaxHp * 0.006;
-      return tacticalDamageResult('斥力弹F', perMissile * missiles, finalMod, `${missiles}枚导弹，每枚10 + 等级*1 + 目标体力上限0.6%`, 'true');
+      const perMissile = 10 + heroLevel + targetMaxHp * 0.005;
+      return tacticalDamageResult('斥力弹F', perMissile * missiles, finalMod, `${missiles}枚导弹，每枚10 + 等级*1 + 目标体力上限0.5%`, 'true');
     }
     case '阔步者': {
       const raw = isUpgraded ? 150 + heroLevel * 10 : 100 + heroLevel * 5;
@@ -1755,7 +1757,7 @@ function calc({
   const dynamicTraitDefense = activeTraitEffectIds.has('diamondShard') ? 20 + mastery * 5 : 0;
   const talentBonusDefense = getNumber(traitBonuses.defense) + dynamicTraitDefense + celestial.defense;
   const equipDefense = (statValue(equipmentStats, 'defense') || selected.reduce((sum, item) => sum + getNumber(item.defense), 0)) + talentBonusDefense;
-  const extraHp = statValue(equipmentStats, 'maxHp') + getNumber(traitBonuses.maxHp) + celestial.maxHp;
+  const extraHp = statValue(equipmentStats, 'maxHp') + getNumber(traitBonuses.maxHp) + celestial.maxHp + getNumber(buffs.maxHp);
   const normalApPct = statValue(equipmentStats, 'skillAmpRatio');
   const uniqueApPct = Math.max(statValue(equipmentStats, 'uniqueSkillAmpRatio'), ...selected.filter((item) => item.uniqueApPct).map((item) => getNumber(item.apPct)));
   const equipDamageBonus = selected.reduce((sum, item) => (
@@ -1776,7 +1778,7 @@ function calc({
     ? Math.max(0, Math.floor((effectiveBonusAsForAttackPct + 1e-6) * 100)) * getNumber(asRule.convertPer1PctBonusAsToAttackPct)
     : 0;
   // 攻击力百分比加成（神速、双重假面、玛蒂娜 P）作用在总攻击力上
-  const totalAttackPowerPct = getNumber(effectMods.attackPowerPct) + convertedAttackPowerPct;
+  const totalAttackPowerPct = getNumber(effectMods.attackPowerPct) + convertedAttackPowerPct + getNumber(buffs.attackPowerPct);
   const attackPower = (baseAttackPower + extraAttackPower) * (1 + totalAttackPowerPct);
   const totalApPct = normalApPct + uniqueApPct + masteryApPct + effectMods.apPct + heroModifiers.apPct + buffs.apPct;
   const totalBaseAp = equipAp + talentAp + talentBonusAp + stackAp + convertedAp + buffs.ap;
@@ -7721,7 +7723,7 @@ export default function App() {
             <div>
               <span>血量上限</span>
               <strong>{round(result.characterMaxHp, 1)}</strong>
-              <small>等级成长 {round(result.baseMaxHp, 1)} + 装备与潜能 {round(result.extraHp, 1)}</small>
+              <small>等级成长 {round(result.baseMaxHp, 1)} + 额外体力 {round(result.extraHp, 1)}</small>
             </div>
             <div>
               <span>每发平A预估</span>

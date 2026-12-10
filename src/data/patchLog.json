@@ -2,13 +2,13 @@
   "_comment": "官方补丁变更日志。每条记录的是「该补丁之后应该是什么值」（目标态），不是增量。",
   "_usage": "新版本上线：在 patches 末尾追加一段，然后跑 node scripts/apply-patch-log.mjs。脚本幂等，重跑只会跳过已达标的条目，不需要还原任何数据。",
   "gameVersion": {
-    "label": "13.2d",
-    "date": "2026-12-02",
-    "url": "https://playeternalreturn.com/posts/news/3998?hl=zh-CN",
-    "note": "已核对至 13.2d 不停机维护，已同步弥莎基础攻击力、Q/W/R 伤害与潜能「霹雳」的额外攻击力倍率。",
-    "lastDataChange": "13.2d"
+    "label": "13.3",
+    "date": "2026-12-10",
+    "url": "https://playeternalreturn.com/posts/news/4006?hl=zh-CN",
+    "note": "已核对 13.3 官方更新日志。同步实验体、装备、战术技能与鞭子 D 的可计算数值。",
+    "lastDataChange": "13.3"
   },
-  "updatedAt": "2026-12-04T15:08:42.984Z",
+  "updatedAt": "2026-12-10T12:36:24.774Z",
   "patches": [
     {
       "version": "sweep-2023-07-19",
@@ -15375,6 +15375,290 @@
           "coefficientText": "100/200/300(+攻击力的120%)(+目标已损失体力的10%)"
         }
       ]
+    },
+    {
+      "version": "13.3",
+      "label": "13.3",
+      "order": 20261210,
+      "date": "2026-12-10",
+      "title": "2026.12.10 - 13.3 更新日志",
+      "url": "https://playeternalreturn.com/posts/news/4006?hl=zh-CN",
+      "skills": [
+        {
+          "id": "006-nadine-r-1006500-damage-by-level",
+          "hero": "娜町",
+          "formula": "base + extraAttack * 0.85 + ap * 0.8 + stacks",
+          "coefficientText": "100/150/200(+额外攻击力85%)(+技能增幅80%)(+野性叠层伤害)"
+        },
+        {
+          "id": "external-debimarlene-p-1065100-damage-stat1",
+          "hero": "黛比&玛莲",
+          "bases": "10,15,20",
+          "formula": "base + extraAttack * 0.8 + critChance * 50",
+          "coefficientText": "10/15/20(+额外攻击力80%)(+暴击率50%)"
+        },
+        {
+          "id": "ingame-021-rozzi-p-1021100-first-shot",
+          "hero": "洛兹",
+          "formula": "attack * 0.65",
+          "coefficientText": "攻击力的65%"
+        },
+        {
+          "id": "external-markus-e-1053400-damage-stat1",
+          "hero": "马库斯",
+          "formula": "base + attack * 0.85",
+          "coefficientText": "60/105/150/195/240(+攻击力85%)"
+        },
+        {
+          "id": "patch-132-meissa-p-as-buff",
+          "hero": "弥莎",
+          "bases": "4,6,8",
+          "coefficientText": "每层攻击速度 +4/6/8%（上限 4 层）",
+          "note": "技能命中后获得持续 5 秒的攻速叠层。"
+        },
+        {
+          "id": "patch-132-meissa-r-first",
+          "hero": "弥莎",
+          "formula": "base + attack * 0.25 + targetCurrentHp * 0.04",
+          "coefficientText": "每支 50/67/84(+攻击力25%)(+目标当前体力4%)，共 2 支",
+          "note": "发射 2 支探测箭矢并施加能量痕迹。"
+        },
+        {
+          "id": "patch-132-meissa-r-second",
+          "hero": "弥莎",
+          "formula": "base + attack * 1.1 + targetLostHp * 0.1",
+          "coefficientText": "100/200/300(+攻击力110%)(+目标已损失体力10%)"
+        },
+        {
+          "id": "release-88-r-01",
+          "hero": "鼻荆",
+          "bases": "170,320,470",
+          "formula": "base + extraAttack * 1.7 + targetHp * 0.1",
+          "coefficientText": "170/320/470(+额外攻击力170%)(+目标体力上限10%)",
+          "note": "施放后体力上限额外增加 200/375/550，此处为命中伤害。"
+        },
+        {
+          "id": "patch-125-seres-q2-pierce",
+          "hero": "塞莉丝",
+          "bases": "60,100,140,180,220",
+          "formula": "base + ap * 0.6 + maxHp * 0.12",
+          "coefficientText": "60/100/140/180/220(+技能增幅60%)(+自身体力上限12%)"
+        },
+        {
+          "id": "ingame-013-xiukai-w-1013300-heal",
+          "hero": "修凯",
+          "formula": "base + maxHp * 0.05 + stacks",
+          "coefficientText": "40/60/80/100/120(+自身体力上限5%)(+料理师的热情叠层)"
+        },
+        {
+          "id": "yumin-r1",
+          "hero": "俞岷",
+          "bases": "50,110,170",
+          "coefficientText": "50/110/170(+技能增幅45%)"
+        },
+        {
+          "id": "yumin-r2",
+          "hero": "俞岷",
+          "bases": "100,220,340",
+          "coefficientText": "100/220/340(+技能增幅70%)"
+        },
+        {
+          "id": "yumin-r2-hp",
+          "hero": "俞岷",
+          "bases": "100,220,340",
+          "coefficientText": "100/220/340(+技能增幅70%)(+目标体力上限10%)"
+        },
+        {
+          "id": "calib-karla-q-1054200-damage",
+          "hero": "卡拉",
+          "formula": "attack * [1.23,1.31,1.39,1.47,1.55][level - 1]",
+          "coefficientText": "攻击力的123/131/139/147/155%"
+        },
+        {
+          "id": "ingame-023-cathy-q-1023200-passive-basic-attack",
+          "hero": "凯希",
+          "formula": "ap * 0.45",
+          "coefficientText": "技能增幅的45%"
+        },
+        {
+          "id": "patch-117-fenrir-1086500-damage",
+          "hero": "芬里尔",
+          "formula": "base + attack",
+          "coefficientText": "150/225/300(+攻击力100%)"
+        },
+        {
+          "id": "ingame-025-bernice-w-1025300-bleed-damage",
+          "hero": "伯尼斯",
+          "coefficientText": "40/70/100/130/160(+攻击力60%) 真实伤害",
+          "damageType": "true",
+          "note": "踩中陷阱后 3 秒的持续真实伤害总量。"
+        },
+        {
+          "create": true,
+          "id": "patch-133-yumin-p-shield",
+          "hero": "俞岷",
+          "slot": "P",
+          "title": "P 道行 护盾",
+          "group": 1077100,
+          "skillId": "YuMinPassive",
+          "dataKey": "Shield",
+          "bases": "40,70,100",
+          "formula": "base + ap * 0.3",
+          "coefficientText": "40/70/100(+技能增幅30%)",
+          "kind": "shield",
+          "note": "在风之领域内施放风行诀或风刃，消耗领域并获得护盾。"
+        },
+        {
+          "create": true,
+          "id": "patch-133-fenrir-r-shield",
+          "hero": "芬里尔",
+          "slot": "R",
+          "title": "R 绝息一击 护盾",
+          "group": 1086500,
+          "skillId": "FenrirActive4",
+          "dataKey": "Shield",
+          "bases": "150,200,250",
+          "formula": "base + attack * 0.9",
+          "coefficientText": "150/200/250(+攻击力90%)",
+          "kind": "shield",
+          "note": "进入攻击准备时获得护盾。"
+        },
+        {
+          "create": true,
+          "id": "patch-133-jackie-r-as",
+          "hero": "杰琪",
+          "slot": "R",
+          "title": "R 电锯杀人狂 攻速",
+          "group": 1001500,
+          "skillId": "JackieActive4",
+          "dataKey": "AttackSpeedBuff",
+          "bases": "20,30,40",
+          "formula": "base",
+          "coefficientText": "激活时攻击速度增加20/30/40%",
+          "kind": "buff",
+          "buffKey": "attackSpeedRatio",
+          "maxStacks": 1,
+          "defaultStacks": 0,
+          "stackLabel": "电锯激活"
+        },
+        {
+          "create": true,
+          "id": "patch-133-alex-q-attack-buff",
+          "hero": "亚历克斯",
+          "slot": "Q",
+          "title": "Q 【近战】突袭 攻击力加成",
+          "group": 1027600,
+          "skillId": "AlexActive1",
+          "dataKey": "AttackPowerBuff",
+          "bases": "6,6,6,6,6",
+          "formula": "base",
+          "kind": "buff",
+          "buffKey": "attackPowerPct",
+          "maxStacks": 1,
+          "defaultStacks": 0,
+          "stackLabel": "突袭已命中",
+          "coefficientText": "命中后攻击力增加6%"
+        },
+        {
+          "create": true,
+          "id": "patch-133-bihyung-r-extra-hp",
+          "hero": "鼻荆",
+          "slot": "R",
+          "title": "R 闹个痛快吧！ 额外体力",
+          "group": 1088500,
+          "skillId": "BihyungActive4",
+          "dataKey": "ExtraHp",
+          "bases": "200,375,550",
+          "formula": "base",
+          "kind": "buff",
+          "buffKey": "maxHp",
+          "maxStacks": 1,
+          "defaultStacks": 0,
+          "stackLabel": "鬼怪假面已激活",
+          "coefficientText": "激活后额外体力增加200/375/550"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "双子杀",
+          "stat": "attackPower",
+          "was": 65,
+          "value": 63
+        },
+        {
+          "name": "能量战衣",
+          "stat": "skillAmp",
+          "was": 10,
+          "value": 15
+        },
+        {
+          "name": "酒红色西装",
+          "stat": "defense",
+          "was": 18,
+          "value": 20
+        },
+        {
+          "name": "骑士信条",
+          "stat": "attackPower",
+          "was": 22,
+          "value": 23
+        },
+        {
+          "name": "星之碎片",
+          "stat": "maxHp",
+          "was": 230,
+          "value": 250
+        },
+        {
+          "name": "查理曼大盾",
+          "stat": "maxHp",
+          "was": 200,
+          "value": 220
+        },
+        {
+          "name": "幻影行者",
+          "stat": "attackPower",
+          "was": 25,
+          "value": 24
+        }
+      ],
+      "characters": [
+        {
+          "hero": "梅",
+          "path": "base.defense",
+          "was": 50,
+          "value": 52
+        },
+        {
+          "hero": "万尼亚",
+          "path": "base.defense",
+          "was": 52,
+          "value": 54
+        },
+        {
+          "hero": "雪琳",
+          "path": "growth.maxHp",
+          "was": 88,
+          "value": 91
+        }
+      ],
+      "mastery": [
+        {
+          "hero": "布莱尔",
+          "type": "DualSword",
+          "stat": "IncreaseBasicAttackDamageRatio",
+          "was": 0.015,
+          "value": 0.013
+        },
+        {
+          "hero": "克雷弗",
+          "type": "Pistol",
+          "stat": "SkillAmpRatio",
+          "was": 0.042,
+          "value": 0.044
+        }
+      ],
+      "note": "控制时长、部分技能冷却、阿德瑞娜 R 的 6/9/12% 减防、厄喀翁 VF 值、卡米洛 R 碰撞回血、马库斯 Q 的伤害联动回血和储金袋荣誉值换算尚未自动计入。惩恶护盾已记录在装备效果说明。"
     }
   ]
 }

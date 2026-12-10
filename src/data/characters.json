@@ -1,7 +1,7 @@
 {
   "_comment": "实验体总表：基础属性、每级成长、武器、技能组索引。",
   "_usage": "基础/成长数值随官方公告更新；技能伤害不放这里，见 heroSkills.json。",
-  "generatedAt": "2026-12-04T14:55:51.600Z",
+  "generatedAt": "2026-12-10T12:33:21.876Z",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
   "counts": {
     "characters": 92,
@@ -2820,7 +2820,7 @@
       "base": {
         "hp": 980,
         "attackPower": 30,
-        "defense": 50,
+        "defense": 52,
         "skillAmp": 0,
         "moveSpeed": 3.55,
         "attackSpeed": 0.13
@@ -3909,7 +3909,7 @@
       "base": {
         "hp": 930,
         "attackPower": 30,
-        "defense": 52,
+        "defense": 54,
         "skillAmp": 0,
         "moveSpeed": 3.5,
         "attackSpeed": 0.12
@@ -4940,7 +4940,7 @@
       "growth": {
         "code": 82,
         "name": "Xuelin",
-        "maxHp": 88,
+        "maxHp": 91,
         "maxVp": 0,
         "attackPower": 4.6,
         "defense": 3,
@@ -7021,8 +7021,8 @@
       "skillId": "BerniceActive2",
       "passiveSkillId": "None",
       "name": "捕兽夹",
-      "description": "伯尼斯安装一个持续{0}秒的捕兽夹，踩中的敌人{1}秒间承受{2}的持续伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{4}个，一次可以设置{5}个。",
-      "coefficientText": "伯尼斯安装一个持续{4}秒的捕兽夹，踩中的敌人{0}秒间承受{1}(+攻击力的{2})的持续伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{5}个，一次可以设置{6}个。",
+      "description": "伯尼斯安装一个持续{0}秒的捕兽夹，踩中的敌人{1}秒间承受{2}的真实伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{4}个，一次可以设置{5}个。",
+      "coefficientText": "伯尼斯安装一个持续{4}秒的捕兽夹，踩中的敌人{0}秒间承受{1}(+攻击力的{2})的真实伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{5}个，一次可以设置{6}个。",
       "extensionName": ""
     },
     {

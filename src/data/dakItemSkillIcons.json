@@ -4,7 +4,7 @@
   "sourcePage": "https://dak.gg/er/routes/simulator/YuMin",
   "apiBase": "https://er.dakgg.io/api/v1/data",
   "locale": "zh-CN",
-  "generatedAt": "2026-12-04T14:55:54.119Z",
+  "generatedAt": "2026-12-10T12:33:24.570Z",
   "naming": {
     "equipment": "assets/game-icons/equipment/{type}/equipment-{id}-{type}-{subType}.png",
     "items": "assets/game-icons/items/{type}/item-{id}-{type}-{subType}.png",
@@ -3685,7 +3685,7 @@
     {
       "id": 111504,
       "name": "螳螂旋棍",
-      "tooltip": "传说 / 旋棍\n\n攻击力 +63\n防御力 +8\n攻击速度 +30%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>40</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 5)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力55%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
+      "tooltip": "传说 / 旋棍\n\n攻击力 +63\n防御力 +8\n攻击速度 +30%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>20</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 3)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力60%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
       "type": "Weapon",
       "subType": "Tonfa",
       "grade": "Legend",
@@ -3704,7 +3704,7 @@
     {
       "id": 111701,
       "name": "刀刃旋棍 - 绯红",
-      "tooltip": "超凡 / 旋棍\n\n攻击力 +74\n防御力 +8\n攻击速度 +35%\n防御穿透 +7%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>40</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 5)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力55%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
+      "tooltip": "超凡 / 旋棍\n\n攻击力 +74\n防御力 +8\n攻击速度 +35%\n防御穿透 +7%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>20</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 3)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力60%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
       "type": "Weapon",
       "subType": "Tonfa",
       "grade": "Mythic",
@@ -4955,7 +4955,7 @@
     {
       "id": 114405,
       "name": "双子杀",
-      "tooltip": "英雄 / 弓\n\n攻击力 +65\n攻击速度 +20%\n冷却缩减 +10\n吸血 +8%\n\n一把经过改良，只要交叉弓弦就能射出更强力弓箭的弓。",
+      "tooltip": "英雄 / 弓\n\n攻击力 +63\n攻击速度 +20%\n冷却缩减 +10\n吸血 +8%\n\n一把经过改良，只要交叉弓弦就能射出更强力弓箭的弓。",
       "type": "Weapon",
       "subType": "Bow",
       "grade": "Epic",
@@ -9871,7 +9871,7 @@
     {
       "id": 201522,
       "name": "指挥官",
-      "tooltip": "传说 / 头部\n\n防御力 +10\n每级别体力上限 +15~300\n冷却缩减 +15\n\n<b><color=yellow>精准锁定</color></b>\n使敌人实验体陷入移动受损效果时，将赋予敌人持续5秒的[标识]。盟友使用独立伤害命中目标时，将造成<color=white>10</color><color=green>(+实验体等级*2)</color>的额外技能伤害，发起攻击的盟友恢复<color=white>15</color><color=green>(+实验体等级*1)</color>体力。 冷却 : 13秒",
+      "tooltip": "传说 / 头部\n\n防御力 +10\n每级别体力上限 +15~300\n冷却缩减 +15\n\n<b><color=yellow>精准锁定</color></b>\n使敌人实验体陷入移动受损效果时，将赋予敌人持续5秒的[标识]。盟友使用独立伤害命中目标时，将造成<color=white>10</color><color=green>(+实验体等级*2)</color>的额外技能伤害，发起攻击的盟友恢复<color=white>15</color><color=green>(+实验体等级*1)</color>体力。 冷却 : 10秒",
       "type": "Armor",
       "subType": "Head",
       "grade": "Legend",
@@ -11120,7 +11120,7 @@
     {
       "id": 202504,
       "name": "酒红色西装",
-      "tooltip": "超凡 / 胸部\n\n攻击力 +13\n每级别攻击力 +3~60\n防御力 +18\n攻击速度 +20%\n吸血 - 所有伤害 +8%\n\n<b><color=yellow>逆流 - 血之契约</color></b>\n当体力低于40%的情况下承受来自敌方实验体的伤害时，2.5秒间获得<color=white>200</color><color=#008000>(+实验体级别 * 15)</color>的护盾和<color=white>50%</color>负面效果抵御。同时8秒间增加<color=#FFD775>15攻击力</color>或者<color=#DDA0DD>30技能增幅</color>。所受恢复量增加<color=white>10%</color>。(冷却 : 40秒)\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>30%</color>。",
+      "tooltip": "超凡 / 胸部\n\n攻击力 +13\n每级别攻击力 +3~60\n防御力 +20\n攻击速度 +20%\n吸血 - 所有伤害 +8%\n\n<b><color=yellow>逆流 - 血之契约</color></b>\n当体力低于40%的情况下承受来自敌方实验体的伤害时，2.5秒间获得<color=white>200</color><color=#008000>(+实验体级别 * 15)</color>的护盾和<color=white>50%</color>负面效果抵御。同时8秒间增加<color=#FFD775>15攻击力</color>或者<color=#DDA0DD>30技能增幅</color>。所受恢复量增加<color=white>10%</color>。(冷却 : 40秒)\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>30%</color>。",
       "type": "Armor",
       "subType": "Chest",
       "grade": "Mythic",
@@ -11238,7 +11238,7 @@
     {
       "id": 202510,
       "name": "魅影",
-      "tooltip": "传说 / 胸部\n\n攻击力 +10\n每级别攻击力 +3~60\n防御力 +18\n暴击率 +34%\n\n<b><color=yellow>锁定</color></b>\n每10秒，下一次普攻命中时，造成<color=white>10</color><color=#FFD775>(+攻击力10%)</color>伤害，并对目标施加持续5秒的标记。使用独立技能对被标记的目标造成伤害时，将移除标记并造成<color=white>20</color><color=#FFD775>(+攻击力25%)</color><color=#FF6171>(+暴击率50%)</color>的额外技能伤害，移动速度增加<color=white>8%</color>，持续2秒。\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。\n\n不仅能造成视觉上的欺骗性，甚至还可以欺骗听觉、嗅觉的万能套装。 但是触感是无法掩盖的，如果有讨厌的人，就狠狠地捶打他吧。",
+      "tooltip": "传说 / 胸部\n\n攻击力 +10\n每级别攻击力 +3~60\n防御力 +18\n暴击率 +34%\n\n<b><color=yellow>锁定</color></b>\n每10秒，下一次普攻命中时，造成<color=white>10</color><color=#FFD775>(+攻击力10%)</color>伤害，并对目标施加持续5秒的标记。使用独立技能对被标记的目标造成伤害时，将移除标记并造成<color=white>10</color><color=#FFD775>(+攻击力20%)</color><color=#FF6171>(+暴击率50%)</color>的额外技能伤害，移动速度增加<color=white>10%</color>，持续2秒。\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。\n\n不仅能造成视觉上的欺骗性，甚至还可以欺骗听觉、嗅觉的万能套装。 但是触感是无法掩盖的，如果有讨厌的人，就狠狠地捶打他吧。",
       "type": "Armor",
       "subType": "Chest",
       "grade": "Legend",
@@ -11297,7 +11297,7 @@
     {
       "id": 202513,
       "name": "摇滚外套",
-      "tooltip": "传说 / 胸部\n\n攻击力 +10\n每级别攻击力 +3~60\n防御力 +20\n冷却缩减 +10\n防御穿透 +10\n\n<b><color=yellow>刺伤</color></b>\n在5秒内，对同一敌方实验体普攻命中或使用独立技能造成伤害共3次时，使其进入持续4秒的刺伤状态，每秒受到<color=white>10</color><color=#FF6171>(+防御穿透50%)</color><color=#FFD775>(+额外攻击力10%)</color>的真实伤害。朝处于刺伤状态的敌方实验体移动时，移动速度增加<color=white>8%</color>。（冷却时间：12秒）\n\n传奇摇滚明星外套。 在灯光的照耀下，夹克上的金属配件如流星雨般闪闪发光。",
+      "tooltip": "传说 / 胸部\n\n攻击力 +10\n每级别攻击力 +3~60\n防御力 +20\n冷却缩减 +10\n防御穿透 +10\n\n<b><color=yellow>刺伤</color></b>\n在5秒内，对同一敌方实验体普攻命中或使用独立技能造成伤害共3次时，使其进入持续4秒的刺伤状态，每秒受到<color=white>5</color><color=#FF6171>(+防御穿透50%)</color><color=#FFD775>(+额外攻击力8%)</color>的真实伤害。朝处于刺伤状态的敌方实验体移动时，移动速度增加<color=white>8%</color>。（冷却时间：12秒）\n\n传奇摇滚明星外套。 在灯光的照耀下，夹克上的金属配件如流星雨般闪闪发光。",
       "type": "Armor",
       "subType": "Chest",
       "grade": "Legend",
@@ -11976,7 +11976,7 @@
     {
       "id": 203406,
       "name": "骑士信条",
-      "tooltip": "英雄 / 手臂/装饰\n\n攻击力 +22\n体力上限 +150\n冷却缩减 +15\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。\n\n护盾不仅仅是一个骑士必须掌握的技能，而且也是骑士信条保护弱者的象征。",
+      "tooltip": "英雄 / 手臂/装饰\n\n攻击力 +23\n体力上限 +150\n冷却缩减 +15\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。\n\n护盾不仅仅是一个骑士必须掌握的技能，而且也是骑士信条保护弱者的象征。",
       "type": "Armor",
       "subType": "Arm",
       "grade": "Epic",
@@ -12341,7 +12341,7 @@
     {
       "id": 203508,
       "name": "查理曼大盾",
-      "tooltip": "传说 / 手臂/装饰\n\n攻击力 +22\n体力上限 +200\n冷却缩减 +20\n\n<b><color=yellow>沉势</color></b>\n获得额外体力<color=#688A08>2%</color>的攻击力。\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。",
+      "tooltip": "传说 / 手臂/装饰\n\n攻击力 +22\n体力上限 +220\n冷却缩减 +20\n\n<b><color=yellow>沉势</color></b>\n获得额外体力<color=#688A08>2%</color>的攻击力。\n\n<b><color=yellow>减少治愈</color></b>\n对目标造成伤害时，目标4秒内减少治愈效果<color=white>20%</color>。",
       "type": "Armor",
       "subType": "Arm",
       "grade": "Legend",
@@ -13290,7 +13290,7 @@
     {
       "id": 204508,
       "name": "幻影行者",
-      "tooltip": "传说 / 腿部\n\n攻击力 +25\n移动速度 +0.25\n冷却缩减 +10\n\n<b><color=yellow>磨砺</color></b>\n冷却缩减增加<color=#FFD775>额外攻击力5%</color>。",
+      "tooltip": "传说 / 腿部\n\n攻击力 +24\n移动速度 +0.25\n冷却缩减 +10\n\n<b><color=yellow>磨砺</color></b>\n冷却缩减增加<color=#FFD775>额外攻击力5%</color>。",
       "type": "Armor",
       "subType": "Leg",
       "grade": "Legend",
@@ -13601,7 +13601,7 @@
     {
       "id": 205306,
       "name": "海盗印记",
-      "tooltip": "传说 / 手臂/装饰\n\n攻击力 +28\n体力上限 +220\n攻击速度 +30%\n\n<b><color=yellow>储金袋</color></b>\n自身周围18米范围内，自己或队友击杀野生动物时，将获得「金币」叠层。参与击杀敌方实验体时，将获得等同于当前「金币」叠层的荣誉值，并消耗所有叠层。每通过「金币」累计获得15点荣誉值时，可获得<color=#FFD775>1</color>攻击力。 熊：<color=white>5</color> 狼：<color=white>3</color> 野狗、野猪和乌鸦：<color=white>2</color> 鸡和蝙蝠：<color=white>1</color>\n\n海盗一党的标志 佩戴它的都是你的好伙伴。",
+      "tooltip": "传说 / 手臂/装饰\n\n攻击力 +28\n体力上限 +220\n攻击速度 +30%\n\n<b><color=yellow>储金袋</color></b>\n自身周围18米范围内，自己或队友击杀野生动物时，将获得「金币」叠层。参与击杀敌方实验体时，将获得等同于当前「金币」叠层的荣誉值，并消耗所有叠层。每通过「金币」累计获得10点荣誉值时，可获得<color=#FFD775>1</color>攻击力。 熊：<color=white>5</color> 狼：<color=white>3</color> 野狗、野猪和乌鸦：<color=white>2</color> 鸡和蝙蝠：<color=white>1</color>\n\n海盗一党的标志 佩戴它的都是你的好伙伴。",
       "type": "Armor",
       "subType": "Arm",
       "grade": "Legend",
@@ -13944,7 +13944,7 @@
     {
       "id": 205504,
       "name": "极光陀螺",
-      "tooltip": "传说 / 手臂/装饰\n\n技能增幅 +84\n\n<b><color=yellow>魔力种子</color></b>\n根据「魔力」叠层数，每层获得<color=#DDA0DD>1</color>技能增幅。每15秒使用独立技能对敌人实验体造成伤害时，可以获得3个「魔力」叠层。昼夜交替时，获得5个叠层。最多可以叠加至20层。达到叠层上限时，冷却缩减增加<color=white>20</color>。",
+      "tooltip": "传说 / 手臂/装饰\n\n技能增幅 +84\n\n<b><color=yellow>魔力种子</color></b>\n根据「魔力」叠层数，每层获得<color=#DDA0DD>1</color>技能增幅。每12秒使用独立技能对敌人实验体造成伤害时，可以获得3个「魔力」叠层。昼夜交替时，获得5个叠层。最多可以叠加至25层。达到叠层上限时，冷却缩减增加<color=white>20</color>。",
       "type": "Armor",
       "subType": "Arm",
       "grade": "Legend",
@@ -14736,7 +14736,7 @@
     {
       "id": 705619,
       "name": "星之碎片",
-      "tooltip": "传说 / 手臂/装饰\n\n防御力 +10\n技能增幅 +77\n体力上限 +230\n冷却缩减 +15",
+      "tooltip": "传说 / 手臂/装饰\n\n防御力 +10\n技能增幅 +77\n体力上限 +250\n冷却缩减 +15",
       "type": "Armor",
       "subType": "Trinket",
       "grade": "Mythic",
@@ -14799,7 +14799,7 @@
     {
       "id": 102504,
       "name": "均衡之刃",
-      "tooltip": "传说 / 双手剑\n\n攻击力 +64\n体力上限 +150\n攻击速度 +30%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>40</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 5)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力55%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
+      "tooltip": "传说 / 双手剑\n\n攻击力 +64\n体力上限 +150\n攻击速度 +30%\n\n<b><color=yellow>惩恶</color></b>\n4秒内，对同一敌人普攻命中或使用独立技能造成伤害共3次时，将对目标造成<color=white>20</color><color=#FFD775>(+额外攻击力50%)</color><color=green>(+实验体等级 * 3)</color>的技能伤害，并获得<color=white>100</color><color=#FFD775>(+攻击力60%)</color><color=green>(+实验体等级 * 5)</color>的护盾、持续2.5秒。（冷却：12秒） 造成持续伤害的独立技能每1秒适用一次判定。",
       "imageUrl": "https://cdn.dak.gg/assets/er/game-assets/13.1.0/ItemIcon_102504.png",
       "image": "/assets/game-icons/equipment/weapon/equipment-102504-weapon-two-hand-sword.png",
       "imageAvailable": true
@@ -14897,7 +14897,7 @@
     {
       "id": 202532,
       "name": "能量战衣",
-      "tooltip": "传说 / 胸部\n\n防御力 +25\n技能增幅 +10\n每级别技能增幅 +5~100\n攻击速度 +20%\n\n<b><color=yellow>全速运转</color></b>\n使用独立技能对敌方实验体造成伤害时，获得持续5秒的叠层，每层使攻击速度增加<color=white>5%</color>。（叠层上限：4） 使用普攻命中敌方实验体时，获得持续5秒的叠层，每层使技能增幅增加<color=#DDA0DD>2.5%</color>。（叠层上限：4） 当两种效果均达到叠层上限时，移动速度增加<color=white>6%</color>。",
+      "tooltip": "传说 / 胸部\n\n防御力 +25\n技能增幅 +15\n每级别技能增幅 +5~100\n攻击速度 +20%\n\n<b><color=yellow>全速运转</color></b>\n使用独立技能对敌方实验体造成伤害时，获得持续5秒的叠层，每层使攻击速度增加<color=white>5%</color>。（叠层上限：4） 使用普攻命中敌方实验体时，获得持续5秒的叠层，每层使技能增幅增加<color=#DDA0DD>2.5%</color>。（叠层上限：4） 当两种效果均达到叠层上限时，移动速度增加<color=white>6%</color>。",
       "imageUrl": "https://cdn.dak.gg/assets/er/game-assets/13.1.0/ItemIcon_202532.png",
       "image": "/assets/game-icons/equipment/armor/equipment-202532-armor-chest.png",
       "imageAvailable": true
@@ -23830,7 +23830,7 @@
     {
       "id": 1030400,
       "name": "汉堡骑越",
-      "tooltip": "无消耗 / 冷却16秒\n\nEleven蓄力后乘着汉堡叉，跳到指定位置给周围的敌人造成伤害并推开敌人。根据蓄力时间增加跳跃距离和伤害量。",
+      "tooltip": "无消耗 / 冷却17秒\n\nEleven蓄力后乘着汉堡叉，跳到指定位置给周围的敌人造成伤害并推开敌人。根据蓄力时间增加跳跃距离和伤害量。",
       "slot": "E",
       "maxLevel": 5,
       "characterId": 30,
@@ -28375,7 +28375,7 @@
     {
       "id": 1087200,
       "name": "断罪之光",
-      "tooltip": "无消耗 / 冷却8秒\n\n卡洛琳向指定方向发射光弹。光弹在命中敌人时产生爆炸，对范围内敌人造成技能伤害。 光弹触碰到镜子时，效果将得到强化。 白镜：镜子向其面对的方向发射强化光弹，对范围内敌人造成基于目标当前体力的百分比伤害，并使其减速。 黑镜：镜子向其面对的方向发射强化光弹，对范围内敌人造成基于目标失去体力的百分比伤害，并使其减速。",
+      "tooltip": "无消耗 / 冷却7.5秒\n\n卡洛琳向指定方向发射光弹。光弹在命中敌人时产生爆炸，对范围内敌人造成技能伤害。 光弹触碰到镜子时，效果将得到强化。 白镜：镜子向其面对的方向发射强化光弹，对范围内敌人造成基于目标当前体力的百分比伤害，并使其减速。 黑镜：镜子向其面对的方向发射强化光弹，对范围内敌人造成基于目标失去体力的百分比伤害，并使其减速。",
       "slot": "Q",
       "maxLevel": 5,
       "characterId": 87,

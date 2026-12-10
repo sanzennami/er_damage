@@ -1,7 +1,7 @@
 {
   "_comment": "全 23 类武器技能（D 键）配置表。随武器熟练度 Lv.5 / Lv.10 / Lv.15 自动对应 1 / 2 / 3 级（界面亦支持手动切换预览等级）。冷却固定不受冷却缩减影响。",
-  "source": "永恒轮回 12.0 Part.2 ~ 13.1 官方简中更新公告 + er-gamedata SkillGroup/ChineseSimplified",
-  "version": "13.1",
+  "source": "永恒轮回 12.0 Part.2 ~ 13.1 官方简中更新公告 + er-gamedata SkillGroup/ChineseSimplified；13.3 官网公告 #4006",
+  "version": "13.3",
   "weaponSkills": {
     "Glove": {
       "group": 3001000,
@@ -82,10 +82,10 @@
         {
           "id": "ws-whip-hit1",
           "title": "D 风斩-1段挥击",
-          "bases": "40,70,100",
+          "bases": "60,90,120",
           "maxLevel": 3,
-          "formula": "base + extraAttack * 0.4 + ap * 0.2 + targetCurrentHp * 0.12",
-          "coefficientText": "40/70/100(+额外攻击力40%)(+技能增幅20%)(+目标当前体力12%)"
+          "formula": "base + extraAttack * 0.4 + ap * 0.25 + targetCurrentHp * 0.12",
+          "coefficientText": "60/90/120(+额外攻击力40%)(+技能增幅25%)(+目标当前体力12%)"
         },
         {
           "id": "ws-whip-hit2",

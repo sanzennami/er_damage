@@ -1,7 +1,7 @@
 {
   "_comment": "装备总表：属性定义 + 全部装备。与英雄技能分开存储。",
   "_usage": "改官方装备数值直接改这里；新增自定义装备追加一条，name 不要与官方重名。",
-  "generatedAt": "2026-12-04T14:55:51.591Z",
+  "generatedAt": "2026-12-10T12:33:21.867Z",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
   "counts": {
     "items": 666,
@@ -7575,13 +7575,13 @@
       "makeMaterial2": 401123,
       "effect": "",
       "stats": {
-        "attackPower": 65,
+        "attackPower": 63,
         "attackSpeedRatio": 0.2,
         "cooldownReduction": 10,
         "normalLifeSteal": 0.08
       },
       "ap": 0,
-      "attackPower": 65,
+      "attackPower": 63,
       "cd": 10,
       "pen": 0,
       "penPct": 0,
@@ -17021,7 +17021,7 @@
       "stats": {
         "attackPower": 13,
         "attackPowerByLv": 3,
-        "defense": 18,
+        "defense": 20,
         "attackSpeedRatio": 0.2,
         "lifeSteal": 0.08
       },
@@ -17031,7 +17031,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 18,
+      "defense": 20,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -17869,11 +17869,11 @@
       "effect": "",
       "stats": {
         "defense": 25,
-        "skillAmp": 10,
+        "skillAmp": 15,
         "skillAmpByLevel": 5,
         "attackSpeedRatio": 0.2
       },
-      "ap": 10,
+      "ap": 15,
       "attackPower": 0,
       "cd": 0,
       "pen": 0,
@@ -18388,12 +18388,12 @@
       "makeMaterial2": 401218,
       "effect": "",
       "stats": {
-        "attackPower": 22,
+        "attackPower": 23,
         "maxHp": 150,
         "cooldownReduction": 15
       },
       "ap": 0,
-      "attackPower": 22,
+      "attackPower": 23,
       "cd": 15,
       "pen": 0,
       "penPct": 0,
@@ -18928,7 +18928,7 @@
       "effect": "",
       "stats": {
         "attackPower": 22,
-        "maxHp": 200,
+        "maxHp": 220,
         "cooldownReduction": 20
       },
       "ap": 0,
@@ -18938,7 +18938,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 200,
+      "maxHp": 220,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -20418,12 +20418,12 @@
       "makeMaterial2": 401209,
       "effect": "",
       "stats": {
-        "attackPower": 25,
+        "attackPower": 24,
         "cooldownReduction": 10,
         "moveSpeed": 0.25
       },
       "ap": 0,
-      "attackPower": 25,
+      "attackPower": 24,
       "cd": 10,
       "pen": 0,
       "penPct": 0,
@@ -21536,7 +21536,7 @@
       "stats": {
         "defense": 10,
         "skillAmp": 77,
-        "maxHp": 230,
+        "maxHp": 250,
         "cooldownReduction": 15
       },
       "ap": 77,
@@ -21546,7 +21546,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 10,
-      "maxHp": 230,
+      "maxHp": 250,
       "sightRange": 0,
       "dmgAmp": 0
     },

@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
-  "generatedAt": "2026-12-04T14:55:51.525Z",
+  "generatedAt": "2026-12-10T12:33:21.775Z",
   "counts": {
     "characters": 92,
     "rawSkillGroups": 455,
@@ -2792,7 +2792,7 @@
       "base": {
         "hp": 980,
         "attackPower": 30,
-        "defense": 50,
+        "defense": 52,
         "skillAmp": 0,
         "moveSpeed": 3.55,
         "attackSpeed": 0.13
@@ -3873,7 +3873,7 @@
       "base": {
         "hp": 930,
         "attackPower": 30,
-        "defense": 52,
+        "defense": 54,
         "skillAmp": 0,
         "moveSpeed": 3.5,
         "attackSpeed": 0.12
@@ -4892,7 +4892,7 @@
       "growth": {
         "code": 82,
         "name": "Xuelin",
-        "maxHp": 88,
+        "maxHp": 91,
         "maxVp": 0,
         "attackPower": 4.6,
         "defense": 3,
@@ -6961,8 +6961,8 @@
       "skillId": "BerniceActive2",
       "passiveSkillId": "None",
       "name": "捕兽夹",
-      "description": "伯尼斯安装一个持续{0}秒的捕兽夹，踩中的敌人{1}秒间承受{2}的持续伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{4}个，一次可以设置{5}个。",
-      "coefficientText": "伯尼斯安装一个持续{4}秒的捕兽夹，踩中的敌人{0}秒间承受{1}(+攻击力的{2})的持续伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{5}个，一次可以设置{6}个。",
+      "description": "伯尼斯安装一个持续{0}秒的捕兽夹，踩中的敌人{1}秒间承受{2}的真实伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{4}个，一次可以设置{5}个。",
+      "coefficientText": "伯尼斯安装一个持续{4}秒的捕兽夹，踩中的敌人{0}秒间承受{1}(+攻击力的{2})的真实伤害，并在{3}秒内陷入束缚。 捕兽夹最多持有数为{5}个，一次可以设置{6}个。",
       "extensionName": ""
     },
     {
@@ -25715,13 +25715,13 @@
       "makeMaterial2": 401123,
       "effect": "",
       "stats": {
-        "attackPower": 65,
+        "attackPower": 63,
         "attackSpeedRatio": 0.2,
         "cooldownReduction": 10,
         "normalLifeSteal": 0.08
       },
       "ap": 0,
-      "attackPower": 65,
+      "attackPower": 63,
       "cd": 10,
       "pen": 0,
       "penPct": 0,
@@ -35161,7 +35161,7 @@
       "stats": {
         "attackPower": 13,
         "attackPowerByLv": 3,
-        "defense": 18,
+        "defense": 20,
         "attackSpeedRatio": 0.2,
         "lifeSteal": 0.08
       },
@@ -35171,7 +35171,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 18,
+      "defense": 20,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -36009,11 +36009,11 @@
       "effect": "",
       "stats": {
         "defense": 25,
-        "skillAmp": 10,
+        "skillAmp": 15,
         "skillAmpByLevel": 5,
         "attackSpeedRatio": 0.2
       },
-      "ap": 10,
+      "ap": 15,
       "attackPower": 0,
       "cd": 0,
       "pen": 0,
@@ -36528,12 +36528,12 @@
       "makeMaterial2": 401218,
       "effect": "",
       "stats": {
-        "attackPower": 22,
+        "attackPower": 23,
         "maxHp": 150,
         "cooldownReduction": 15
       },
       "ap": 0,
-      "attackPower": 22,
+      "attackPower": 23,
       "cd": 15,
       "pen": 0,
       "penPct": 0,
@@ -37068,7 +37068,7 @@
       "effect": "",
       "stats": {
         "attackPower": 22,
-        "maxHp": 200,
+        "maxHp": 220,
         "cooldownReduction": 20
       },
       "ap": 0,
@@ -37078,7 +37078,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 200,
+      "maxHp": 220,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -38558,12 +38558,12 @@
       "makeMaterial2": 401209,
       "effect": "",
       "stats": {
-        "attackPower": 25,
+        "attackPower": 24,
         "cooldownReduction": 10,
         "moveSpeed": 0.25
       },
       "ap": 0,
-      "attackPower": 25,
+      "attackPower": 24,
       "cd": 10,
       "pen": 0,
       "penPct": 0,
@@ -39676,7 +39676,7 @@
       "stats": {
         "defense": 10,
         "skillAmp": 77,
-        "maxHp": 230,
+        "maxHp": 250,
         "cooldownReduction": 15
       },
       "ap": 77,
@@ -39686,7 +39686,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 10,
-      "maxHp": 230,
+      "maxHp": 250,
       "sightRange": 0,
       "dmgAmp": 0
     },

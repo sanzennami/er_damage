@@ -1,7 +1,7 @@
 {
   "_comment": "武器类型基础攻速与基础射程表（源自 pypy-vrc/er-gamedata data/WeaponTypeInfo.json）。实验体面板基础攻速 = characters.json base.attackSpeed（角色修正值） + weaponTypes[weapon].attackSpeed。",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
-  "updatedAt": "2026-12-04T14:55:51.544Z",
+  "updatedAt": "2026-12-10T12:33:21.812Z",
   "count": 23,
   "weaponTypes": {
     "Glove": {
