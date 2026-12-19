@@ -99,11 +99,17 @@ function damageRowTitle(row) {
 
 // --- 归一化 ---------------------------------------------------------------
 
+const MECHANICS = [
+  'weaponFormulas', 'weaponCoefficientText', 'healRatio', 'selfAmp', 'damageRange',
+  'onlyAtMaxStacks', 'stackMode', 'stackGroup', 'ignoreSkillDamageBonus',
+  'progressiveDamage', 'maxStacks', 'stackStep', 'defaultStacks', 'form', 'slot', 'levelSlot',
+  'maxHits', 'defaultHits', 'kind', 'buffKey', 'damageType'
+];
+const CALIBRATION_FIELDS = ['bases', 'formula', 'maxLevel', ...MECHANICS];
 const KEEP_FIELDS = [
-  'heroKey', 'slot', 'group', 'skillId', 'dataKey', 'coefKey',
+  ...MECHANICS, 'stackLabel', 'hitLabel', 'hitNote',
+  'heroKey', 'group', 'skillId', 'dataKey', 'coefKey',
   'description', 'coefficientText', 'scalingText', 'cooldown',
-  'progressiveDamage', 'maxStacks', 'stackLabel', 'stackStep', 'defaultStacks', 'form', 'slot', 'levelSlot',
-  'maxHits', 'defaultHits', 'hitLabel', 'hitNote', 'kind', 'buffKey', 'damageType',
   'sourceUrl', 'sourceTitle', 'sourceNote', 'sourceLabel', 'sourceVersion',
   'patchVersion', 'patchOrder'
 ];
@@ -157,15 +163,11 @@ async function main() {
     }
   }
 
-  // 1. heroSkills.json 里已有的人工条目（重跑保留）
-  //    包含 manual 与 special-skill-rule 两类，即权威值 >= 90 的全部人工数据。
-  //    公式搬进 heroSkills.json 之后，这条路径就是它们唯一的存活方式。
+  // 正式表参与择优，包含未标记 manual / patchVersion 的历史校准。
+  const existing = new Map();
   for (const skill of previousSkills.skills || []) {
-    // 人工数据（>=90）永远保留；由 patchLog 建条的官方公告数据（带 patchVersion，
-    // 源文件里并不存在）也要保留，否则整合会把新实验体的技能整批丢掉。
-    if (authorityOf(skill) >= AUTHORITY.manual || skill.patchVersion) {
-      candidates.push(normalize(skill, 'heroSkills.json'));
-    }
+    existing.set(identityKey(skill), skill);
+    candidates.push(normalize(skill, 'heroSkills.json'));
   }
 
   // 1b. localConfig.json 里与生成数据不一致的条目 —— 视为人工手改，按 manual 保留
@@ -242,9 +244,9 @@ async function main() {
     }, 'erSkillDamageTable.json'));
   }
 
-  // 剔除「系数表被当成伤害行」的垃圾条目：dataKey 形如 A1ApDamage / *Coef，
+  // 剔除导入源中的系数行，保留正式表的校准记录。
   // 且 bases 全是小于 1 的小数（那是系数，不是伤害值）。
-  const isCoefRow = (entry) => /ApDamage|Coef/i.test(entry.dataKey || '')
+  const isCoefRow = (entry) => entry.sourceFile !== 'heroSkills.json' && /ApDamage|Coef/i.test(entry.dataKey || '')
     && String(entry.bases || '').split(',').every((v) => Number(v) > 0 && Number(v) < 1);
   const junkCount = candidates.filter(isCoefRow).length;
   for (let i = candidates.length - 1; i >= 0; i -= 1) {
@@ -263,8 +265,14 @@ async function main() {
   const skills = [];
   const conflicts = [];
   for (const [key, group] of groups) {
-    group.sort((a, b) => (b.authority - a.authority) || (versionTime(b) - versionTime(a)));
-    const [winner, ...losers] = group;
+    const prior = existing.get(key);
+    group.sort((a, b) => (b.authority - a.authority) || (versionTime(b) - versionTime(a))
+      || Number(b.sourceFile === 'heroSkills.json') - Number(a.sourceFile === 'heroSkills.json'));
+    // 旧公告即使来源等级更高，也不能回滚较新的实测。人工锁定仅由正式表维护。
+    const winner = group.find(entry => !prior || entry.sourceFile === 'heroSkills.json'
+      || (!prior.manual && entry.authority >= authorityOf(prior)
+        && versionTime(entry) >= versionTime(prior)));
+    const losers = group.filter(entry => entry !== winner);
     const alternatives = losers
       .filter((entry) => entry.bases !== winner.bases || entry.formula !== winner.formula)
       .map((entry) => ({
@@ -276,6 +284,14 @@ async function main() {
         updatedAt: entry.updatedAt || undefined
       }));
     const record = { ...winner };
+    if (prior) {
+      record.id = prior.id;
+      for (const field of CALIBRATION_FIELDS) {
+        if ((record[field] == null || record[field] === '') && prior[field] !== undefined) {
+          record[field] = prior[field];
+        }
+      }
+    }
     delete record.sourceFile;
     if (alternatives.length) {
       record.alternatives = alternatives;
@@ -328,6 +344,18 @@ async function main() {
     skillGroups: gameData.rawSkillGroups || []
   };
 
+  const byId = new Map(skills.map(skill => [skill.id, skill]));
+  if (byId.size !== skills.length) throw new Error('整合后存在重复技能 ID');
+  const changes = [];
+  for (const old of previousSkills.skills || []) {
+    const next = byId.get(old.id);
+    if (!next) throw new Error(`整合后缺少技能 ${old.id}`);
+    const fields = CALIBRATION_FIELDS.filter(k => JSON.stringify(old[k]) !== JSON.stringify(next[k]));
+    if (fields.length) changes.push(`${old.id}: ${fields.join(', ')}`);
+  }
+  console.log(`已有 ${previousSkills.skills.length} 条，候选 ${skills.length} 条，校准字段变化 ${changes.length} 条`);
+  if (changes.length) console.log(changes.join('\n'));
+  if (process.argv.includes('--dry-run')) return;
   await mkdir(dataDir, { recursive: true });
   await writeJson(path.join(dataDir, 'heroSkills.json'), heroSkills);
   await writeJson(path.join(dataDir, 'equipment.json'), equipment);

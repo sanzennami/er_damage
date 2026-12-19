@@ -6,21 +6,90 @@
 // critChance / stacks / level / heroLevel。
 
 export function getNumber(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return 0;
   const next = Number(value);
   return Number.isFinite(next) ? next : 0;
 }
 
+export function ratio(value) {
+  return Math.min(1, Math.max(0, getNumber(value)));
+}
+
+export function effectiveDefense(defense, flatPen, ...reductions) {
+  const reduced = reductions.reduce((value, rate) => value * (1 - ratio(rate)), Math.max(0, getNumber(defense)));
+  return Math.max(0, reduced - Math.max(0, getNumber(flatPen)));
+}
+
+export function damageMultiplier(bonus, ...reductions) {
+  const total = reductions.reduce((sum, rate) => sum + ratio(rate), 0);
+  // 例如 0.366 + (0.57 + 0.064) 的浮点结果略小于 1。
+  return total >= 1 - Number.EPSILON ? 0 : Math.max(0, 1 + getNumber(bonus) - total);
+}
+
 export function pct(value) {
-  return `${Math.round(value * 1000) / 10}%`;
+  return `${getNumber(Math.round(getNumber(value) * 1000) / 10)}%`;
 }
 
 export function round(value, digits = 1) {
   const base = 10 ** digits;
-  return Math.round(value * base) / base;
+  const number = getNumber(value);
+  const rounded = Math.round(number * base) / base;
+  return Number.isFinite(rounded) ? rounded : number;
 }
 
 export function damageFloor(value) {
   return Math.floor(getNumber(value) + 1e-9);
+}
+
+/**
+ * 普攻伤害。官方 Wiki 给的顺序是：
+ *   ((攻击力 × 100/(100+防御) × 暴击修正) + 普攻额外伤害 − 目标承受普攻伤害减少)
+ *     × (1 + 普攻增幅% − 目标普攻减伤%)
+ * 关键点有两条：
+ *   1. 「普攻额外伤害」是防御之后才加的固定值，不吃防御，也不吃暴击；
+ *   2. 「普攻增幅%」是最后一道乘区，跟技能增幅% 是两个互不相干的桶。
+ */
+export function calculateBasicAttackDamage({
+  attackPower,
+  finalDefense: defense,
+  flatBonus: flat,
+  damageIncreaseRatio: bonus,
+  targetDamageReductionRatio: reduction,
+  criticalStrikeChance,
+  criticalStrikeDamage: critDamage,
+  critScaledBasicAttack = null
+}) {
+  const finalDefense = Math.max(0, getNumber(defense));
+  const flatBonus = getNumber(flat);
+  const damageIncreaseRatio = getNumber(bonus);
+  const targetDamageReductionRatio = ratio(reduction);
+  const criticalStrikeDamage = getNumber(critDamage);
+  const defenseMod = 100 / (100 + finalDefense);
+  const damageMod = damageMultiplier(damageIncreaseRatio, targetDamageReductionRatio);
+  const afterDefense = Math.max(0, getNumber(attackPower)) * defenseMod;
+  const chance = ratio(criticalStrikeChance);
+  // 莉央 P 将暴击率转为普攻倍率，不能再暴击。
+  const criticalMultiplier = critScaledBasicAttack
+    ? getNumber(getNumber(critScaledBasicAttack.baseScale) + chance * (getNumber(critScaledBasicAttack.critDamageBase) + criticalStrikeDamage))
+    : 1.75 + criticalStrikeDamage;
+  // 固定值不参与暴击倍率，所以暴击不能直接拿 normal 乘
+  const hit = (scale) => Math.max(0, damageFloor((afterDefense * scale + flatBonus) * damageMod));
+  const critical = hit(criticalMultiplier);
+
+  return {
+    finalDefense,
+    defenseMod,
+    damageMod,
+    flatBonus,
+    normal: critScaledBasicAttack ? critical : hit(1),
+    critical,
+    criticalMultiplier,
+    cannotCrit: Boolean(critScaledBasicAttack),
+    criticalStrikeChance: chance,
+    criticalStrikeDamage,
+    damageIncreaseRatio,
+    targetDamageReductionRatio
+  };
 }
 
 export function clone(value) {
@@ -28,9 +97,13 @@ export function clone(value) {
 }
 
 export function finiteDamageValue(value) {
-  if (value === '' || value === null || value === undefined) return null;
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
   const next = Number(value);
   return Number.isFinite(next) ? next : null;
+}
+
+export function clampMastery(value, fallback = 1) {
+  return Math.max(1, Math.min(20, Math.floor(finiteDamageValue(value) ?? getNumber(fallback))));
 }
 
 /** 适性伤害：额外攻击力路线和技能增幅路线取高者。 */
@@ -39,10 +112,10 @@ export function adaptiveOffenseFormula({ base = 0, extraAttack = 0, attackRatio 
   const apPart = getNumber(ap) * getNumber(apRatio);
   const useAttack = attackPart > apPart;
   return {
-    value: getNumber(base) + (useAttack ? attackPart : apPart),
+    value: getNumber(getNumber(base) + (useAttack ? attackPart : apPart)),
     route: useAttack ? '额外攻击力' : '技能增幅',
-    routeValue: useAttack ? extraAttack : ap,
-    ratio: useAttack ? attackRatio : apRatio
+    routeValue: getNumber(useAttack ? extraAttack : ap),
+    ratio: getNumber(useAttack ? attackRatio : apRatio)
   };
 }
 
@@ -58,17 +131,17 @@ export function basesFor(skill) {
 
 export function skillBaseAtLevel(skill, level) {
   const bases = basesFor(skill);
-  const index = Math.max(0, Math.min(getNumber(level) - 1, bases.length - 1));
+  const index = Math.max(0, Math.min(Math.floor(getNumber(level)) - 1, bases.length - 1));
   return bases[index] ?? 0;
 }
 
 export function clampLevel(skill, level) {
-  return Math.max(1, Math.min(getNumber(skill.maxLevel) || basesFor(skill).length || 1, getNumber(level) || 1));
+  return Math.max(1, Math.floor(Math.min(getNumber(skill.maxLevel) || basesFor(skill).length, getNumber(level))));
 }
 
 /**
  * 公式求值。只允许数字、英文变量名、四则运算、括号、逗号和数组下标；
- * 含中文、百分号或函数名的表达式会被白名单拦下并返回 0。
+ * 支持 Math.min / Math.max。界面求值失败时返回 0，严格模式抛出原始错误。
  *
  * 可用变量：
  *   base        当前技能等级的基础值
@@ -96,14 +169,31 @@ const FORMULA_VARIABLES = [
   'basicAttackAmp', 'accumulatedDamage', 'stacks', 'level', 'passiveLevel', 'heroLevel'
 ];
 
-export function evaluateFormula(formula, context) {
-  const expression = String(formula || '').trim();
-  if (!/^[\d\s+\-*/().,_A-Za-z[\]]+$/.test(expression)) return 0;
+const formulaCache = new Map();
+const MAX_CACHED_FORMULAS = 1024;
 
+export function evaluateFormula(formula, context, { strict = false } = {}) {
+  const expression = String(formula || '').trim();
   try {
-    const calculate = Function(...FORMULA_VARIABLES, `"use strict"; return (${expression});`);
-    return getNumber(calculate(...FORMULA_VARIABLES.map((name) => context[name])));
-  } catch {
+    let calculate = formulaCache.get(expression);
+    if (!calculate) {
+      if (!/^[\d\s+\-*/().,_A-Za-z[\]]+$/.test(expression)) throw new SyntaxError('公式为空或包含非法字符');
+      // 在缓存之前验证标识符，避免把拼写错误当成全局变量。
+      const tokens = expression.replace(/\bMath\.(?:min|max)\b/g, ' ')
+        .replace(/\b\d+(?:\.\d*)?[eE][+-]?\d+\b/g, ' ')
+        .match(/[A-Za-z_]\w*/g) || [];
+      for (const name of tokens) {
+        if (!FORMULA_VARIABLES.includes(name)) throw new ReferenceError(`未知变量 ${name}`);
+      }
+      calculate = Function(...FORMULA_VARIABLES, `"use strict"; return (${expression});`);
+      if (formulaCache.size >= MAX_CACHED_FORMULAS) formulaCache.delete(formulaCache.keys().next().value);
+      formulaCache.set(expression, calculate);
+    }
+    const value = calculate(...FORMULA_VARIABLES.map(name => context[name]));
+    if (!Number.isFinite(value)) throw new RangeError(`公式结果不是有限数值 (${value})`);
+    return value;
+  } catch (error) {
+    if (strict) throw error;
     return 0;
   }
 }
@@ -267,31 +357,35 @@ export function skillFormulaDescription(skill, level) {
  *                               而不是技能增幅那条线（李黛琳醉仙2段、莉央替弓、艾登 Q）
  *   其余                       → 常规技能伤害
  */
-export function skillFinalMod(skill, context) {
+export function skillFinalMod(skill, context, { strict = false } = {}) {
+  let mod = context?.finalMod;
   if (skill?.damageType === 'basicAttack') {
-    return getNumber(context?.basicAttackFinalMod ?? context?.finalMod);
+    mod = context?.basicAttackFinalMod ?? mod;
+  } else if (skill?.ignoreSkillDamageBonus && context?.noSkillBuffFinalMod !== undefined) {
+    mod = context.noSkillBuffFinalMod;
   }
-  if (skill?.ignoreSkillDamageBonus && context?.noSkillBuffFinalMod !== undefined) {
-    return getNumber(context.noSkillBuffFinalMod);
+  if (strict && mod !== undefined && finiteDamageValue(mod) === null) {
+    throw new RangeError('技能结算倍率不是有限数值');
   }
-  return getNumber(context?.finalMod);
+  return Math.max(0, getNumber(mod));
 }
 
-export function calculateSkill(skill, level, context) {
+export function calculateSkill(skill, level, context, options) {
   const nextLevel = clampLevel(skill, level);
   const base = skillBaseAtLevel(skill, nextLevel);
   const formulaContext = { ...context, base, level: nextLevel };
-  const rawDamage = damageFloor(evaluateFormula(skill.formula, formulaContext));
+  const rawDamage = Math.max(0, damageFloor(evaluateFormula(skill.formula, formulaContext, options)));
   // 真实伤害不吃防御与减伤，最终值就是原始值
-  const damage = skill.damageType === 'true'
+  const adjusted = skill.damageType === 'true'
     ? rawDamage
-    : damageFloor(rawDamage * skillFinalMod(skill, context));
+    : rawDamage * skillFinalMod(skill, context, options);
+  if (options?.strict && !Number.isFinite(adjusted)) throw new RangeError('技能结算结果溢出');
   return {
     ...skill,
     level: nextLevel,
     base,
     rawDamage,
-    damage
+    damage: damageFloor(adjusted)
   };
 }
 
@@ -300,15 +394,16 @@ export function calculateSkill(skill, level, context) {
  * 普攻类伤害段要用普攻那条修正，所以允许传 context 覆盖默认的 finalMod。
  */
 export function scaledSkillDamage(skill, finalMod, { scale = 1, hits = 1, context } = {}) {
-  const singleRaw = damageFloor(getNumber(skill.rawDamage) * scale);
+  const singleRaw = damageFloor(Math.max(0, getNumber(skill.rawDamage)) * Math.max(0, getNumber(scale)));
+  const count = Math.max(0, getNumber(hits));
   const mod = context && (skill?.damageType === 'basicAttack' || skill?.ignoreSkillDamageBonus)
     ? skillFinalMod(skill, context)
     : finalMod;
   // 真实伤害不吃防御与减伤，和 calculateSkill 保持一致
-  const singleFinal = skill?.damageType === 'true' ? singleRaw : damageFloor(singleRaw * mod);
+  const singleFinal = skill?.damageType === 'true' ? singleRaw : damageFloor(singleRaw * Math.max(0, getNumber(mod)));
   return {
-    raw: singleRaw * hits,
-    final: singleFinal * hits
+    raw: getNumber(singleRaw * count),
+    final: getNumber(singleFinal * count)
   };
 }
 
@@ -332,7 +427,7 @@ export function progressiveDamageBounds(rule) {
 }
 
 export function progressiveLinearValue(from, to, progress) {
-  return getNumber(from) + (getNumber(to) - getNumber(from)) * progress;
+  return getNumber(getNumber(from) + (getNumber(to) - getNumber(from)) * ratio(progress));
 }
 
 export function progressiveDamageValue(skill, context, stepValue) {
@@ -364,8 +459,8 @@ export function progressiveDamageValue(skill, context, stepValue) {
     );
     return { variable: item.variable || 'ap', coefficient: value };
   });
-  const scaled = parts.reduce((sum, item) => sum + getNumber(context[item.variable]) * item.coefficient, 0);
-  const raw = damageFloor(baseAtStep + scaled);
+  const scaled = parts.reduce((sum, item) => sum + getNumber(context?.[item.variable]) * item.coefficient, 0);
+  const raw = Math.max(0, damageFloor(baseAtStep + scaled));
 
   const final = skill?.damageType === 'true'
     ? raw

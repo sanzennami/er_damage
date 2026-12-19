@@ -166,9 +166,41 @@ function helpNotesEditorPlugin() {
   };
 }
 
+// Project large offline datasets before Vite turns JSON into JavaScript.
+function runtimeDataPlugin() {
+  return {
+    name: 'runtime-data',
+    enforce: 'pre',
+    transform(code, id) {
+      if (id.endsWith('/patchLog.json?runtime')) {
+        return JSON.stringify({ gameVersion: JSON.parse(code).gameVersion });
+      }
+      if (id.endsWith('/dakItemSkillIcons.json?runtime')) {
+        const { equipment } = JSON.parse(code);
+        // The picker falls back to name and imageUrl when a local icon is missing.
+        return JSON.stringify({
+          equipment: equipment.map(({ id, name, imageUrl, tooltip }) => ({ id, name, imageUrl, tooltip }))
+        });
+      }
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), helpNotesEditorPlugin()],
+  plugins: [runtimeDataPlugin(), react(), helpNotesEditorPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.endsWith('/dakItemSkillIcons.json?runtime')) return 'tooltips';
+          if (id.endsWith('/heroSkills.json')) return 'skills';
+          if (id.endsWith('/equipment.json')) return 'equipment';
+          if (id.endsWith('/characters.json')) return 'characters';
+        }
+      }
+    }
+  },
   // 端口交给 PORT 环境变量（预览服务器会分配一个空闲端口）；没设时仍是 Vite 默认的 5173。
   server: { port: Number(process.env.PORT) || 5173 }
 });

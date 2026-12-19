@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import DAK_ITEM_SKILL_ICONS from '../data/dakItemSkillIcons.json';
+import DAK_ITEM_SKILL_ICONS from '../data/dakItemSkillIcons.json?runtime';
+import { equipmentByName } from '../lib/equipmentLookup.js';
 import { getNumber, pct, round } from '../lib/formula.js';
 
 const LOCAL_EQUIP_ICONS = import.meta.glob('../../assets/game-icons/equipment/**/*.png', {
@@ -30,6 +31,10 @@ const { DAK_BY_CODE, DAK_BY_NAME } = (() => {
   }
   return { DAK_BY_CODE: byCode, DAK_BY_NAME: byName };
 })();
+
+export function itemTooltip(item) {
+  return DAK_BY_CODE.get(String(item?.code))?.tooltip || '';
+}
 
 // 永恒轮回常用中韩简称/黑话搜索别名映射
 const ITEM_SEARCH_ALIASES = {
@@ -220,7 +225,7 @@ export default function VisualGearBar({
   const [chainMode, setChainMode] = useState(false);
   const searchInputRef = useRef(null);
 
-  const findItem = (name) => (name ? equipment.find((x) => x.name === name) : null);
+  const findItem = (name) => (name ? equipmentByName(equipment, name) : null);
 
   useEffect(() => {
     if (!openSlot) return undefined;

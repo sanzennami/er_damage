@@ -139,13 +139,23 @@ const sampleCtx = {
   basicAttackFinalMod: 0.58
 };
 
+function checkFormula(skill, level, variant = '') {
+  try {
+    return calculateSkill(skill, level, sampleCtx, { strict: true });
+  } catch (error) {
+    errors.push(`公式错误 ${skill.hero || '武器'} ${skill.id} ${variant} Lv.${level} [${skill.formula}] ${error.message}`);
+    return null;
+  }
+}
+const formulaErrorStart = errors.length;
 const weaponSkills = readJson('src/data/weaponSkills.json').weaponSkills || {};
 for (const wKey of Object.keys(weaponTypeInfo)) {
   const ws = weaponSkills[wKey];
   if (!ws) { errors.push(`weaponSkills.json 缺失武器技能：${wKey}`); continue; }
   for (const seg of ws.segments || []) {
     for (let lv = 1; lv <= 3; lv += 1) {
-      const r = calculateSkill(seg, lv, sampleCtx);
+      const r = checkFormula(seg, lv, wKey);
+      if (!r) continue;
       if (!Number.isFinite(r.rawDamage) || !Number.isFinite(r.damage)) {
         errors.push(`武器技能求值 NaN：${seg.id} Lv.${lv}`);
       }
@@ -157,13 +167,14 @@ const skillIdSet = new Set(heroSkills.map((s) => s.id));
 let progressiveCount = 0;
 
 for (const s of heroSkills) {
-  const expr = String(s.formula || '').trim();
-  if (!/^[\d\s+\-*/().,_A-Za-z[\]]+$/.test(expr)) {
-    errors.push(`技能公式含非法字符被白名单拦截 ${s.id} (${s.hero}): ${expr}`);
-  }
+
   const maxLv = Math.max(1, Number(s.maxLevel) || 5);
   for (let lv = 1; lv <= maxLv; lv += 1) {
-    const res = calculateSkill(s, lv, sampleCtx);
+    const res = checkFormula(s, lv);
+    for (const [weapon, formula] of Object.entries(s.weaponFormulas || {})) {
+      checkFormula({ ...s, formula }, lv, weapon);
+    }
+    if (!res) continue;
     if (!Number.isFinite(res.rawDamage) || !Number.isFinite(res.damage)) {
       errors.push(`技能求值出现 NaN ${s.id} Lv.${lv}`);
     }
@@ -180,7 +191,9 @@ for (const s of heroSkills) {
     }
   }
 }
-console.log(`[4/5] 技能公式求值检查通过（共 ${heroSkills.length} 条技能，含 ${progressiveCount} 条渐进蓄力技能）`);
+if (errors.length === formulaErrorStart) {
+  console.log(`[4/5] 技能公式求值检查通过（共 ${heroSkills.length} 条技能，含 ${progressiveCount} 条渐进蓄力技能）`);
+}
 
 // 4. specialSkillRules 与攻速转化抽样核验
 for (const [hero, rule] of Object.entries(specialRules)) {

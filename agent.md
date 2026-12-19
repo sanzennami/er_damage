@@ -1,15 +1,37 @@
 # Agent Guide
 
+## Codex 会话维护规范（优先于下文历史流程）
+
+1. 开始先看 `git status --short` 和相关 diff，保留已有改动及未跟踪文件。未经用户明确授权禁止暂存、commit、push、发布或运行联网更新脚本（包括 update、sync、抓取、push.cmd 及其包装命令）。下文联网流程仅供授权后参考。
+2. 中文源码、JSON 和文档必须保持 UTF-8。禁止用 PowerShell 默认编码、`Get-Content | Set-Content`、重定向或 shell heredoc 整文件回写。用局部补丁，读取时显式指定 UTF-8，复查 diff 中的中文、反斜杠和控制字符。
+3. 改数据前先读两份 README。技能整合先运行 `node scripts/consolidate-hero-skills.mjs --dry-run`，核对条数和校准字段。预演不会写入，也不会列出所有元数据变化。另查来源、手工锁和保护条目，发现意外差异就停止写入。正式整合会覆盖技能、装备、角色和冲突报告，仅在明确授权并核对预演后执行。常规补丁仍走下文幂等流程。
+4. 公式变更用 `calculateSkill(skill, level, context, { strict: true })` 校验。语法错误、未知变量和非有限结果必须失败，不能把运行时兜底 0 当作验证成功。对照可靠来源手算代表值，补充正常值、边界与回归测试。数据变动后在页面核对结果并检查缓存覆盖。
+5. 交付前依次运行以下命令，逐项确认退出码，报告失败和构建警告。性能变动同时比较入口与首屏所有 JS 的原始和 gzip 体积。
+
+```bash
+npm run self-check
+node --test scripts/calculation.test.mjs
+npm run build
+git diff --check
+```
+
+### 常见计算坑点
+
+- 技能与普攻共用 effectiveDefense。各减防比例限于 [0,1]，先乘比例再扣固定穿透，最终防御最低 0。负减伤不产生易伤，适用减伤合计达到 100% 时倍率归零，其余按下文加减法结算。
+- 区分普攻、技能、真伤、治疗和护盾。普攻固定值在防御和暴击之后加，普攻增幅与成长属性不可重复计算。唯一属性取最大值。
+- 区分自身与目标体力、角色等级与技能等级、百分数与小数。检查零分母、溢出、合法 0 档、互斥段和满层阈值。先取整单段再乘命中数。
+- 装备按数组引用缓存名称索引，编辑时替换数组。主页面和装备选择器共用 `equipmentByName`，同名取第一件。
+- Vite 的 `?runtime` 保留补丁日志的 `gameVersion` 及装备的 `id/name/imageUrl/tooltip`。新增读取字段须同步更新 `vite.config.mjs`，避免再导入完整清单。静态分包仍参与首屏加载，核查 `dist/index.html` 和实际请求。
+- 本地设置按键防抖，隐藏或离开页面时写入待保存值。验证连续修改、刷新、禁用存储及配额不足，保留公告已读标记的纯字符串格式。
+
 ## Project Summary
 
 React + Vite damage calculator for Eternal Return. It started as a port of the Excel workbook
-`伤害计算器改版.xlsx` (kept in the repo as reference) and now covers 91 characters (90 with skill
-data, 59 of them damage-verified against the game client), 661 equipment items, traits/augments,
+`伤害计算器改版.xlsx` (kept in the repo as reference) and now covers characters, equipment, traits/augments,
 tactical skills, mastery scaling, basic-attack damage, heal/shield projection, equipment-effect
 damage, combos, and a multi-loadout comparison page with charts.
 
-Current data volume: 693 skill segments across 90 characters — 357 read off the game client,
-223 from official patch notes, 79 from the wiki, 20 from the datamined table, 14 hand-calibrated.
+Use `npm run self-check` and the current JSON files for counts and `heroStatus.json` for verification status.
 
 UI language is Simplified Chinese. `README.md` and `src/data/README.md` are the authoritative,
 detailed docs — **read them before changing data**. This file is the short version for agents.
@@ -60,9 +82,10 @@ Three layers — keep them separated:
 
 ## Rules that matter most
 
-**1. Never touch the hand-calibrated formulas.** 俞岷 (Yumin) and 奇娅拉 (Chiara) have 16 manually
-verified formulas in `heroSkills.json`, stored with `source: "special-skill-rule"` (authority 100).
-Consolidation preserves them verbatim. Do not modify, re-derive, or "improve" them, and never let a
+**1. Never touch the hand-calibrated formulas.** Protect the 16 historically calibrated entries
+with ID prefixes `yumin-` and `nun-` for 俞岷 (Yumin) and 奇娅拉 (Chiara). Identify them by ID
+even when the current source is an official patch and `manual` is false.
+Do not modify, re-derive, or "improve" them, and never let a
 generator or migration script write to them. Their display/aggregation behaviour lives in
 `specialSkillRules.json` — add hero-specific behaviour there, never as `selectedHero === 'xxx'`
 branches in `App.jsx`.
@@ -85,11 +108,11 @@ Priority is decided by data authority, not by which file an entry lives in
 | 20 | `er-skill-damage-table` |
 | 10 | `er-gamedata` |
 
-Ties break on `updatedAt`, then position. Example: a segment with manual + patch + wiki + client
-data keeps the manual one; the other three are archived in its `alternatives`.
+Consolidation checks authority and timestamp against the existing row. A tie favors the
+existing row. Check the candidate changes even when the source has higher authority.
 
-**`manual: true` is reserved for 俞岷 and 奇娅拉 (16 entries).** It is a permanent authority-90 lock,
-not a "somebody edited this" marker, and it makes `apply-patch-log` refuse to update the entry.
+**Do not add or restore `manual: true` in shipped data on your own.** This historical lock
+has authority 90. The patch applier holds locked records unless explicitly overridden.
 `consolidate-hero-skills.mjs:186` used to stamp it onto any entry diverging from `localConfig`,
 which left 22 bogus locks behind; those were reset in Aug 2026 by filing each entry under its real
 source instead. If you hand-correct a value, set `source` to where the value actually came from
@@ -101,7 +124,7 @@ Losing sources are archived on the entry as `alternatives` (reference only, not 
 Hand-written entries may carry an arbitrary `formula`; datamined rows can only express
 `base + coefficient * variable`. To make an edit stick, go through `patchLog.json` and set `source`
 to where the value came from — **not** `manual`, which is reserved (see above).
-Never hand-edit anything under `src/data/sources/`; re-run the consolidation instead.
+Never hand-edit anything under `src/data/sources/`. For consolidation follow the dry-run rule above.
 
 **4. Fetch patch notes with `hl=zh-CN`.** The English and Chinese posts are not the same content:
 English 12.0 only has Part.1, while the hero/item balance is a separate Part.2 in the Chinese list.
@@ -113,8 +136,10 @@ List: `https://playeternalreturn.com/posts/news?categoryPath=patchnote&hl=zh-CN`
 fields fall back to `hero | title`. Equipment and characters are stored separately from skills
 (`equipment.json` / `characters.json`) — never mix them back into one file.
 
-**6. `localStorage` outranks shipped data for values.** The app persists config under
-`er-damage-config-v1`. When data edits appear to have no effect, that cache is the usual cause.
+**6. Check both saved and shipped values.** The app persists config under
+`er-damage-config-v1`. Untouched generated skills follow the shipped data. For user edits
+check authority and timestamps in `mergeSkills`. Official equipment fields take precedence
+in `mergeEquipment`, which retains custom items and nonempty saved effect text.
 Renames are migrated automatically (`src/data/dataMigrations.json` for skill titles; unknown hero
 names resolve to the canonical one); numbers are not.
 
@@ -145,16 +170,17 @@ skill damage in `calculateTacticalSkillEffect` — changing those requires touch
 
 ```text
 final AP        = floor((equip AP + talent AP + trait AP + stack AP) * (1 + normal AP% + unique AP% + mastery AP%))
-final defense   = target defense * (1 - defense reduction) * (1 - pen%) - flat pen
+final defense   = max(0, max(0, target defense) * product(1 - each defense reduction) * (1 - pen%) - max(0, flat pen))
 defense mod     = 100 / (100 + final defense)
-damage mod      = 1 + self bonus + equipment amp + trait amp - target reduction - skill reduction
+mult(bonus, reduction) = 0 if reduction >= 1, else max(0, 1 + bonus - reduction)
+damage mod      = mult(self bonus + equipment amp + trait amp, target reduction + skill reduction)
 final mod       = defense mod * damage mod
 skill damage    = floor(floor(formula) * final mod)
 
 basic attacks use a SEPARATE multiplier chain (official wiki wording):
 basic attack amp = equipment + mastery + effect "IncreaseBasicAttackDamageRatio"
 basic attack     = floor((attack * defense mod * crit mult + flat BA damage)
-                         * (1 + self bonus + BA amp - target BA reduction))
+                         * mult(self bonus + BA amp, target BA reduction))
                    crit mult = 1.75 + crit damage; the flat term is added AFTER defense and crit
 ```
 
@@ -186,8 +212,8 @@ Formula variables — `base`, `ap`, `attack`, `extraAttack`, `stacks`, `level` (
 When a patch note says 「体力上限X%」 without 「目标」, it means **your own** max HP → `maxHp`.
 Only 「目标体力上限」 is `targetHp`. They often appear in the same sentence.
 
-`evaluateFormula` whitelists the expression; anything containing Chinese, `%`, or function names
-silently evaluates to `0`. `Math.min` / `Math.max` are the only allowed calls (used for caps).
+`evaluateFormula` checks the character and variable allowlists. Use only `Math.min` and
+`Math.max` for calls. Invalid expressions return zero in the UI and throw in strict mode.
 
 ## Modeling primitives (added after the 12.0b/12.1 client-capture pass)
 
@@ -342,7 +368,7 @@ hero. The pipeline is always the same.
 7. `npm run audit:skill-scaling`, then `npm run build`.
 8. **Open the hero in the browser and read the rendered numbers.** Reload first — Vite will not
    always re-import changed JSON, and the page may be showing the pre-edit data.
-9. Bump `APP_VERSION`, then `git add -A`. Do not commit.
+9. Bump `APP_VERSION` and review the diff. Follow the authorization rules above.
 
 Recurring judgement calls, already settled:
 
@@ -373,8 +399,8 @@ Recurring judgement calls, already settled:
   wrong earlier. This caught four Sua coefficients I had misread off screenshots by +5 points each.
   It only warns, never blocks.
 - After a data change: `node scripts/export-hero-caveats.mjs` regenerates `docs/hero-caveats.md`
-  (never hand-edit that file), then `npm run build`, then bump `APP_VERSION`.
-- **Only `git add` — do not commit.** The user pushes manually, and `push.cmd` ships the whole
+  (never hand-edit that file), then bump `APP_VERSION` before the final checks above.
+- Leave changes unstaged unless explicitly authorized. The user pushes manually, and `push.cmd` ships the whole
   working tree, so never leave scratch data under `src/data/`.
 
 ## Git Notes
@@ -407,7 +433,7 @@ npm run audit:character-drift
 npm run build:weapon-presets
 ```
 
-生成 `src/data/weaponRoutePresets.json`，键是「实验体名|武器类型」，54 份、覆盖 51 名实验体。
+生成 `src/data/weaponRoutePresets.json`，键是「实验体名|武器类型」，覆盖情况以本地自检为准。
 一条路线里 `weaponCodes` 是英雄级过渡装、`lateGameItemCodes["0"]` 是成型装——取成型装，缺槽用过渡装补。
 （`lateGameItemCodes` 的 "2"/"3" 在源数据里本身就不完整，会出现两件头部、没有武器，别用。）
 

@@ -2,13 +2,13 @@
   "_comment": "官方补丁变更日志。每条记录的是「该补丁之后应该是什么值」（目标态），不是增量。",
   "_usage": "新版本上线：在 patches 末尾追加一段，然后跑 node scripts/apply-patch-log.mjs。脚本幂等，重跑只会跳过已达标的条目，不需要还原任何数据。",
   "gameVersion": {
-    "label": "13.3",
-    "date": "2026-12-10",
-    "url": "https://playeternalreturn.com/posts/news/4006?hl=zh-CN",
-    "note": "已核对 13.3 官方更新日志。同步实验体、装备、战术技能与鞭子 D 的可计算数值。",
+    "label": "13.3a",
+    "date": "2026-12-11",
+    "url": "https://playeternalreturn.com/posts/news/4014?hl=zh-CN",
+    "note": "已核对 13.3a 不停机维护。本次修复弥莎音效与特效显示、钴协议统计查看问题，计算数值沿用 13.3。",
     "lastDataChange": "13.3"
   },
-  "updatedAt": "2026-12-10T15:20:19.093Z",
+  "updatedAt": "2026-12-19T17:59:05.662Z",
   "patches": [
     {
       "version": "sweep-2023-07-19",

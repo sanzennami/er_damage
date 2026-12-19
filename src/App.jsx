@@ -1,3 +1,5 @@
+import { equipmentByName as byName } from './lib/equipmentLookup.js';
+import { encodeCombat, restoreCombat } from './lib/shareCombat.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import EQUIPMENT_DATA from './data/equipment.json';
@@ -11,25 +13,29 @@ import ITEM_EFFECT_MODIFIERS from './data/itemEffectModifiers.json';
 import HERO_STATUS from './data/heroStatus.json';
 import DAK_LOADOUT_ASSETS from './data/dakLoadoutAssets.json';
 import TRAIT_EFFECTS_DATA from './data/traitEffects.json';
-import DAK_ITEM_SKILL_ICONS from './data/dakItemSkillIcons.json';
 import WEAPON_ROUTE_PRESETS from './data/weaponRoutePresets.json';
 import WEAPON_TYPE_INFO from './data/weaponTypeInfo.json';
 import WEAPON_SKILLS_DATA from './data/weaponSkills.json';
 import VisualGearBar, {
   EquipmentSlotIcon,
+  itemTooltip,
   QUALITY_SHORT_LABELS,
   QUALITY_TIER_KEY,
   summarizeItemStats
 } from './components/VisualGearPicker.jsx';
-import PATCH_LOG from './data/patchLog.json';
+import PATCH_LOG from './data/patchLog.json?runtime';
 import { CHARACTERS, findCharacterByName, masteryStatFor } from './lib/characterStats.js';
 import {
   adaptiveOffenseFormula,
   basesFor,
+  calculateBasicAttackDamage,
   calculateSkill,
   clampLevel,
+  clampMastery,
   clone,
   damageFloor,
+  damageMultiplier,
+  effectiveDefense,
   evaluateFormula,
   formulaUsesVariable,
   getNumber,
@@ -37,8 +43,10 @@ import {
   progressiveDamageBounds,
   progressiveDamageRule,
   progressiveDamageValue,
+  ratio,
   round,
   scaledSkillDamage,
+  skillBaseAtLevel,
   skillFormulaDescription
 } from './lib/formula.js';
 import {
@@ -63,7 +71,39 @@ import {
   statConversionFor
 } from './lib/specialRules.js';
 
-const APP_VERSION = 'v0.2.100';
+const APP_VERSION = 'v0.2.103';
+
+const pendingWrites = new Map();
+
+function saveLater(key, value, serialize = JSON.stringify) {
+  clearTimeout(pendingWrites.get(key)?.timer);
+  function flush() {
+    clearTimeout(pendingWrites.get(key)?.timer);
+    pendingWrites.delete(key);
+    try {
+      window.localStorage.setItem(key, serialize(value));
+    } catch (error) {
+      console.warn('无法保存本地设置', key, error);
+    }
+  }
+  pendingWrites.set(key, { timer: setTimeout(flush, 300), flush });
+}
+
+function flushWrites() {
+  for (const write of pendingWrites.values()) write.flush();
+}
+
+function flushWhenHidden() {
+  if (document.visibilityState === 'hidden') flushWrites();
+}
+
+document.addEventListener('visibilitychange', flushWhenHidden);
+window.addEventListener('pagehide', flushWrites);
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  document.removeEventListener('visibilitychange', flushWhenHidden);
+  window.removeEventListener('pagehide', flushWrites);
+  flushWrites();
+});
 
 const EXPORTED_LOCAL_CONFIG_MODULES = import.meta.glob('./data/localConfig.export.json', {
   eager: true,
@@ -189,7 +229,6 @@ const VAMPIRE_STACK_TRAIT_ID = '7000401';
 // 哪些装备特效需要开关，现在由 itemEffectDamage.json / itemEffectModifiers.json 的 toggle 声明，
 // 不再在这里硬编码效果名（原来的 BLAZING_SKILL_AMP_EFFECTS 把三种不同的炽燃混成了一个开关）。
 const CONDITIONAL_DAMAGE_AMP_EFFECTS = new Set(['光辉']);
-const DAK_ITEM_TOOLTIP_BY_CODE = new Map((DAK_ITEM_SKILL_ICONS.equipment || []).map((item) => [String(item.id), item.tooltip || '']));
 const DEFAULT_TRAIT_SELECTION = {
   group: 'Havoc',
   core: '',
@@ -332,9 +371,10 @@ const SLOTS = ['武器', '衣服', '头部', '手部', '鞋子'];
 const EMPTY_GEAR_VALUE = '';
 const EMPTY_GEAR_LABEL = '（空）';
 const isEmptyGear = (name) => !String(name ?? '').trim();
+
 function defaultItemName(slot, preferred) {
   const preferredNames = Array.isArray(preferred) ? preferred : [preferred];
-  return preferredNames.map((name) => INITIAL_EQUIPMENT.find((item) => item.type === slot && item.name === name)?.name).find(Boolean)
+  return preferredNames.find((name) => byName(INITIAL_EQUIPMENT, name)?.type === slot)
     || INITIAL_EQUIPMENT.find((item) => item.type === slot && item.isCompletedItem)?.name
     || INITIAL_EQUIPMENT.find((item) => item.type === slot)?.name
     || '';
@@ -419,10 +459,6 @@ function escapeRegExp(value) {
   return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function itemTooltip(item) {
-  return DAK_ITEM_TOOLTIP_BY_CODE.get(String(item?.code)) || '';
-}
-
 function effectTooltipForItem(item, effect) {
   const tooltip = itemTooltip(item);
   if (!tooltip) return '';
@@ -484,11 +520,8 @@ const BUFF_KEY_LABELS = {
 const BUFF_FLAT_KEYS = new Set(['ap', 'attackPower', 'maxHp']);
 
 function buffValueAtLevel(skill, level) {
-  const values = String(skill?.bases || '').split(',').map((value) => getNumber(value));
-  if (!values.length) return 0;
-  const index = Math.max(0, Math.min(values.length - 1, getNumber(level) - 1));
-  if (BUFF_FLAT_KEYS.has(skill?.buffKey)) return values[index];
-  return values[index] / 100;
+  const value = skillBaseAtLevel(skill, level);
+  return BUFF_FLAT_KEYS.has(skill.buffKey) ? value : value / 100;
 }
 
 /** 当前英雄的增益条目按「所在技能等级 × 已选层数」汇总成各个桶的加成。 */
@@ -725,8 +758,8 @@ function equipmentEffectDamages(items, context, effectToggles = {}, { realisticE
       return {
         id: stableId,
         title: `${effect.label || effect.name}${suffix}${hitTitleSuffix}`,
-        raw: raw * hits,
-        value: single * hits,
+        raw: getNumber(raw * hits),
+        value: getNumber(single * hits),
         // 护盾不是伤害，不进「特效小计」
         excludeFromSubtotal: effect.damageType === 'shield',
         note: [effect.coefficientText, hitNoteText, effect.note, from ? `来自 ${from}` : '']
@@ -935,7 +968,7 @@ function parseSharedBuildFromUrl() {
       if (token === 0 || token === '' || token === null || token === undefined) {
         gear[slot] = '';
       } else {
-        const matched = itemByCode.get(String(token)) || INITIAL_EQUIPMENT.find((it) => it.name === String(token));
+        const matched = itemByCode.get(String(token)) || byName(INITIAL_EQUIPMENT, String(token));
         gear[slot] = matched ? matched.name : String(token);
       }
     });
@@ -969,7 +1002,7 @@ function parseSharedBuildFromUrl() {
       defenseReduction: getNumber(tgArr[3]),
       reduction: getNumber(tgArr[4])
     };
-    const targetMastery = Math.max(1, Math.min(20, getNumber(tgArr[5]) || 1));
+    const targetMastery = clampMastery(tgArr[5]);
     const targetHpPct = tgArr[6] !== undefined ? Math.max(0, Math.min(100, getNumber(tgArr[6]))) : 100;
     const selfHpPct = tgArr[7] !== undefined ? Math.max(0, Math.min(100, getNumber(tgArr[7]))) : 100;
     const autoSyncSelfHp = tgArr[8] === undefined ? true : Boolean(tgArr[8]);
@@ -996,7 +1029,7 @@ function parseSharedBuildFromUrl() {
     return {
       activePage: 'calculator',
       selectedHero,
-      mastery: Math.max(1, Math.min(20, getNumber(data.m) || 20)),
+      mastery: clampMastery(data.m, 20),
       weaponRaw,
       weaponTypeFilter,
       gear,
@@ -1013,7 +1046,7 @@ function parseSharedBuildFromUrl() {
       selfHp,
       effectToggles,
       vampireFull: Boolean(extra.vf),
-      r2Stacks: extra.st !== undefined ? Math.max(0, getNumber(extra.st)) : undefined,
+      combat: extra,
       damageBonus: extra.db !== undefined ? getNumber(extra.db) : 0,
       skillReduction: extra.sr !== undefined ? getNumber(extra.sr) : 0,
       heroFormChoice: extra.fm,
@@ -1053,10 +1086,10 @@ function normalizeComparisonSettings(settings) {
     ...DEFAULT_COMPARISON_SETTINGS,
     ...(settings || {}),
     target: { ...TARGETS[0], ...(settings?.target || {}) },
-    masteryStart: Math.max(1, Math.min(20, getNumber(settings?.masteryStart) || DEFAULT_COMPARISON_SETTINGS.masteryStart)),
-    masteryEnd: Math.max(1, Math.min(20, getNumber(settings?.masteryEnd) || DEFAULT_COMPARISON_SETTINGS.masteryEnd)),
-    masteryStep: Math.max(1, Math.min(20, getNumber(settings?.masteryStep) || DEFAULT_COMPARISON_SETTINGS.masteryStep)),
-    targetMastery: Math.max(1, Math.min(20, getNumber(settings?.targetMastery) || DEFAULT_COMPARISON_SETTINGS.targetMastery)),
+    masteryStart: clampMastery(settings?.masteryStart, DEFAULT_COMPARISON_SETTINGS.masteryStart),
+    masteryEnd: clampMastery(settings?.masteryEnd, DEFAULT_COMPARISON_SETTINGS.masteryEnd),
+    masteryStep: clampMastery(settings?.masteryStep, DEFAULT_COMPARISON_SETTINGS.masteryStep),
+    targetMastery: clampMastery(settings?.targetMastery, DEFAULT_COMPARISON_SETTINGS.targetMastery),
     selectedMetrics: Array.isArray(settings?.selectedMetrics) && settings.selectedMetrics.length
       ? settings.selectedMetrics
       : DEFAULT_COMPARISON_METRICS,
@@ -1137,11 +1170,7 @@ function loadSeenAnnouncement() {
 }
 
 function rememberSeenAnnouncement(signature) {
-  try {
-    window.localStorage.setItem(ANNOUNCEMENT_SEEN_KEY, signature);
-  } catch {
-    /* 隐私模式下写不进去就算了，大不了下次再弹一次 */
-  }
+  saveLater(ANNOUNCEMENT_SEEN_KEY, signature, String);
 }
 
 async function persistHelpNotes(notes) {
@@ -1439,10 +1468,6 @@ function traitBonusSummaryItems(bonuses) {
   ].filter(Boolean);
 }
 
-function byName(equipment, name) {
-  return equipment.find((item) => item.name === name);
-}
-
 function calculatedTraitBonusSummaryItems(result) {
   const bonuses = result?.traitBonuses || {};
   const items = [
@@ -1478,71 +1503,6 @@ function primaryOffensePath({ skills = [], masteryStat = null } = {}) {
   return 'ap';
 }
 
-/**
- * 普攻伤害。官方 Wiki 给的顺序是：
- *   ((攻击力 × 100/(100+防御) × 暴击修正) + 普攻额外伤害 − 目标承受普攻伤害减少)
- *     × (1 + 普攻增幅% − 目标普攻减伤%)
- * 关键点有两条：
- *   1. 「普攻额外伤害」是防御之后才加的固定值，不吃防御，也不吃暴击；
- *   2. 「普攻增幅%」是最后一道乘区，跟技能增幅% 是两个互不相干的桶。
- */
-function calculateBasicAttackDamage({
-  attackPower,
-  target,
-  armorPenetration,
-  armorPenetrationRatio,
-  flatBonus = 0,
-  damageIncreaseRatio,
-  targetDamageReductionRatio,
-  criticalStrikeChance,
-  criticalStrikeDamage,
-  critScaledBasicAttack = null
-}) {
-  const finalDefense = target.defense * (1 - target.defenseReduction) * (1 - armorPenetrationRatio) - armorPenetration;
-  const defenseMod = 100 / (100 + finalDefense);
-  const damageMod = 1 + damageIncreaseRatio - targetDamageReductionRatio;
-  const criticalMultiplier = 1.75 + criticalStrikeDamage;
-  const afterDefense = attackPower * defenseMod;
-  const chance = Math.max(0, Math.min(1, criticalStrikeChance));
-  // 莉央 P 集中：普攻无法暴击，基础伤害按 102% + 暴击率 × (75% + 额外暴击伤害) 转化结算
-  if (critScaledBasicAttack) {
-    const scale = getNumber(critScaledBasicAttack.baseScale) + chance * (getNumber(critScaledBasicAttack.critDamageBase) + criticalStrikeDamage);
-    const scaledHit = damageFloor((afterDefense * scale + flatBonus) * damageMod);
-    return {
-      finalDefense,
-      defenseMod,
-      damageMod,
-      flatBonus,
-      normal: scaledHit,
-      critical: scaledHit,
-      criticalMultiplier: scale,
-      cannotCrit: true,
-      criticalStrikeChance: chance,
-      criticalStrikeDamage,
-      damageIncreaseRatio,
-      targetDamageReductionRatio
-    };
-  }
-  const normal = damageFloor((afterDefense + flatBonus) * damageMod);
-  // 固定值不参与暴击倍率，所以暴击不能直接拿 normal 乘
-  const critical = damageFloor((afterDefense * criticalMultiplier + flatBonus) * damageMod);
-
-  return {
-    finalDefense,
-    defenseMod,
-    damageMod,
-    flatBonus,
-    normal,
-    critical,
-    criticalMultiplier,
-    cannotCrit: false,
-    criticalStrikeChance: chance,
-    criticalStrikeDamage,
-    damageIncreaseRatio,
-    targetDamageReductionRatio
-  };
-}
-
 function tacticalDamageResult(title, rawValue, finalMod, note, damageType = 'skill') {
   const raw = damageFloor(rawValue);
   return {
@@ -1554,7 +1514,7 @@ function tacticalDamageResult(title, rawValue, finalMod, note, damageType = 'ski
 }
 
 function calculateTacticalSkillEffect({ name, upgraded, level, extraHp, targetHp, finalMod }) {
-  const heroLevel = Math.max(1, Math.min(20, getNumber(level) || 1));
+  const heroLevel = clampMastery(level);
   const bonusHp = Math.max(0, getNumber(extraHp));
   const targetMaxHp = Math.max(0, getNumber(targetHp));
   const isUpgraded = Boolean(upgraded);
@@ -1795,8 +1755,8 @@ function calc({
   const wsDef = resolvedWeaponRaw ? (WEAPON_SKILLS_DATA.weaponSkills?.[resolvedWeaponRaw] || null) : null;
   const wsAutoLevel = mastery >= 15 ? 3 : mastery >= 10 ? 2 : 1;
   const wsUnlocked = mastery >= 5;
-  const effectiveWsLevel = weaponSkillLevel > 0 ? Math.max(1, Math.min(3, getNumber(weaponSkillLevel))) : wsAutoLevel;
-  const hammerWeaponShred = resolvedWeaponRaw === 'Hammer' && hammerShredActive && Array.isArray(wsDef?.targetDefenseShredByLevel)
+  const effectiveWsLevel = weaponSkillLevel > 0 ? clampLevel({ maxLevel: 3 }, weaponSkillLevel) : wsAutoLevel;
+  const hammerWeaponShred = wsUnlocked && resolvedWeaponRaw === 'Hammer' && hammerShredActive && Array.isArray(wsDef?.targetDefenseShredByLevel)
     ? getNumber(wsDef.targetDefenseShredByLevel[Math.max(0, Math.min(2, effectiveWsLevel - 1))])
     : 0;
 
@@ -1810,29 +1770,23 @@ function calc({
   }
 
   // 粉碎 / 邪恶之雾 / 莉央P / 锤子D 等减防与目标自身减防叠乘；雷鸣裁决的穿透加进固定穿透
-  const finalDefense = target.defense
-    * (1 - target.defenseReduction)
-    * (1 - effectMods.targetDefensePct)
-    * (1 - getNumber(buffs.targetDefensePct))
-    * (1 - passiveTargetDefenseShred)
-    * (1 - hammerWeaponShred)
-    * (1 - penPct - effectMods.penPct) - pen - effectMods.pen;
-  const defenseMod = 100 / (100 + finalDefense);
+  const finalDefense = effectiveDefense(
+    target.defense, pen + effectMods.pen, target.defenseReduction, effectMods.targetDefensePct,
+    buffs.targetDefensePct, passiveTargetDefenseShred, hammerWeaponShred, penPct + effectMods.penPct
+  );
   const enhancementDeviceDamageBonus = activeTraitEffectIds.has('enhancementDevice') ? 0.08 + mastery * 0.005 : 0;
   const falseVowBonus = tacticalSkill === '虚言' ? (tacticalUpgraded ? 0.12 : 0.08) : 0;
   const potentialDamageBonus = talentDamageBonus + enhancementDeviceDamageBonus + falseVowBonus;
-  const baseDamageBonus = damageBonus + equipDamageBonus + potentialDamageBonus + effectMods.damageBonus + heroModifiers.damageBonus + buffs.damageBonus;
+  const baseDamageBonus = getNumber(damageBonus) + equipDamageBonus + potentialDamageBonus + effectMods.damageBonus + heroModifiers.damageBonus + buffs.damageBonus;
   const totalDamageBonus = baseDamageBonus + getNumber(buffs.skillDamageBonus);
-  const targetMasteryLevel = Math.max(1, Math.min(20, getNumber(targetMastery) || 1));
+  const targetMasteryLevel = clampMastery(targetMastery);
   const targetMasterySkillReduction = targetMasteryLevel <= 1 ? 0 : targetMasteryLevel * 0.008;
   // 目标武器熟练度带来的普攻减伤：每级 1%，1 级 1% ~ 20 级 20% 线性增长
   const targetMasteryBasicReduction = targetMasteryLevel * 0.01;
-  const totalSkillReduction = skillReduction + targetMasterySkillReduction;
-  const damageMod = 1 + totalDamageBonus - target.reduction - totalSkillReduction;
-  const noSkillBuffDamageMod = 1 + baseDamageBonus - target.reduction - totalSkillReduction;
-  const finalMod = defenseMod * damageMod;
-  const noSkillBuffFinalMod = defenseMod * noSkillBuffDamageMod;
-  const stackCount = Math.min(stackLimitForHero(selectedHero, selectedHeroSkillRows), Math.max(0, r2Stacks));
+  const totalSkillReduction = ratio(ratio(skillReduction) + targetMasterySkillReduction);
+  const damageMod = damageMultiplier(totalDamageBonus, target.reduction, totalSkillReduction);
+  const noSkillBuffDamageMod = damageMultiplier(baseDamageBonus, target.reduction, totalSkillReduction);
+  const stackCount = Math.min(stackLimitForHero(selectedHero, selectedHeroSkillRows), Math.max(0, getNumber(r2Stacks)));
   // 普攻增幅（IncreaseBasicAttackDamageRatio）：官方独立的一档乘区，只作用于普攻伤害，
   // 跟技能增幅互不影响。装备的「每级别普攻增幅」已由 aggregateEquipmentStats 乘好等级
   // 折进同一个键，这里不要再乘一次。
@@ -1843,22 +1797,12 @@ function calc({
   // 普攻额外伤害（IncreaseBasicAttackDamage）：防御结算之后才加的固定值，同样已折好等级
   const basicAttackFlatBonus = statValue(equipmentStats, 'increaseBasicAttackDamage');
   const basicAttackDamageIncreaseRatio = baseDamageBonus + basicAttackAmp;
-  const basicAttackTargetReductionRatio = target.reduction + targetMasteryBasicReduction;
-  const effectiveTargetForBa = {
-    ...target,
-    defense: target.defense
-      * (1 - effectMods.targetDefensePct)
-      * (1 - getNumber(buffs.targetDefensePct))
-      * (1 - passiveTargetDefenseShred)
-      * (1 - hammerWeaponShred)
-  };
+  const basicAttackTargetReductionRatio = ratio(ratio(target.reduction) + targetMasteryBasicReduction);
   const equipCritDamage = statValue(equipmentStats, 'criticalStrikeDamage');
   const effectiveBasicCritChance = passiveStatRule?.noCritBasicAttack ? 0 : equipCritChance;
   const basicAttackDamage = calculateBasicAttackDamage({
     attackPower,
-    target: effectiveTargetForBa,
-    armorPenetration: pen + effectMods.pen,
-    armorPenetrationRatio: penPct + effectMods.penPct,
+    finalDefense,
     flatBonus: basicAttackFlatBonus,
     damageIncreaseRatio: basicAttackDamageIncreaseRatio,
     targetDamageReductionRatio: basicAttackTargetReductionRatio,
@@ -1866,6 +1810,9 @@ function calc({
     criticalStrikeDamage: equipCritDamage,
     critScaledBasicAttack: passiveStatRule?.critScaledBasicAttack || null
   });
+  const { defenseMod } = basicAttackDamage;
+  const finalMod = defenseMod * damageMod;
+  const noSkillBuffFinalMod = defenseMod * noSkillBuffDamageMod;
   const selfDefense = getNumber(baseDefense) + equipDefense;
   // 血量上限 = 实验体等级成长血量 + 装备/潜能的额外体力。开启自动跟随时直接作为 maxHp 参与技能与爆发力计算；
   // 关闭自动跟随时保留用户手填的假设血量。
@@ -1873,14 +1820,15 @@ function calc({
   const effectiveSelfHp = autoSyncSelfHp
     ? Math.max(1, Math.round(characterMaxHp))
     : Math.max(1, getNumber(selfHp));
+  const targetHp = Math.max(0, getNumber(target.hp));
   const context = {
     ap,
     attack: attackPower,
     baseAttack: baseAttackPower,
     extraAttack: extraAttackPower,
-    targetHp: target.hp,
-    targetCurrentHp: target.hp * targetHpRatio,
-    targetLostHp: target.hp * (1 - targetHpRatio),
+    targetHp,
+    targetCurrentHp: targetHp * targetHpRatio,
+    targetLostHp: targetHp * (1 - targetHpRatio),
     maxHp: effectiveSelfHp,
     selfCurrentHp: effectiveSelfHp * selfHpRatio,
     selfLostHp: effectiveSelfHp * (1 - selfHpRatio),
@@ -1901,7 +1849,7 @@ function calc({
     noSkillBuffFinalMod,
     // 被官方判定为普攻伤害的技能段（damageType: "basicAttack"）走这条：
     // 增伤那一档换成普攻增幅，减伤那一档换成目标的普攻减伤，防御修正两边一样
-    basicAttackFinalMod: defenseMod * (1 + basicAttackDamageIncreaseRatio - basicAttackTargetReductionRatio)
+    basicAttackFinalMod: defenseMod * basicAttackDamage.damageMod
   };
   const heroSkills = selectedHeroSkillRows
     .map((skill) => {
@@ -1928,7 +1876,7 @@ function calc({
       title: `${skill.title}带来的恢复`,
       kind: 'heal',
       level: skill.level,
-      rawDamage: healPerHit * hits,
+      rawDamage: getNumber(healPerHit * hits),
       coefficientText: `按结算后的额外技能伤害 × ${pct(skill.healRatio)}，共 ${hits} 次命中`
     });
   }
@@ -1940,16 +1888,16 @@ function calc({
   const basicAttackSkills = heroSkills.filter((skill) => skill.kind === 'basicAttack');
   const basicAttackBonusRaw = basicAttackSkills.reduce((sum, skill) => sum + getNumber(skill.rawDamage), 0);
   const basicAttackBonus = basicAttackSkills.reduce((sum, skill) => sum + getNumber(skill.damage), 0);
-  const hpDiffRatio = Math.min(0.4, Math.max(0.1, (target.hp - effectiveSelfHp) / effectiveSelfHp));
-  const burstBonus = Math.min(0.1, Math.max(0, (target.hp - effectiveSelfHp) / effectiveSelfHp) * 0.25);
+  const hpDiffRatio = Math.min(0.4, Math.max(0.1, (targetHp - effectiveSelfHp) / effectiveSelfHp));
+  const burstBonus = Math.min(0.1, Math.max(0, (targetHp - effectiveSelfHp) / effectiveSelfHp) * 0.25);
   const curse = 50 + ap * 0.15;
-  const scarBase = 10 + mastery + target.hp * 0.03;
-  const tearBase = 10 + mastery * 2 + target.hp * 0.08;
+  const scarBase = 10 + mastery + targetHp * 0.03;
+  const tearBase = 10 + mastery * 2 + targetHp * 0.08;
   const thunderFormula = adaptiveOffenseFormula({ base: 30 + mastery * 2, extraAttack: extraAttackPower, attackRatio: 0.5, ap, apRatio: 0.26 });
   const vortexFormula = adaptiveOffenseFormula({ base: mastery * 5, extraAttack: extraAttackPower, attackRatio: 0.8, ap, apRatio: 0.4 });
   // 12.0：爆炸仙人掌 10~150(+体力上限5%) -> 8~160(+体力上限4%)，并转为核心潜能
   // 12.2：体力上限系数 4% -> 5%（基础的 8~160 没动）
-  const cactusBase = 8 + Math.max(0, mastery - 1) * (152 / 19) + target.hp * 0.05;
+  const cactusBase = 8 + Math.max(0, mastery - 1) * (152 / 19) + targetHp * 0.05;
   const diamondShardBase = mastery * 10;
   const penanceBase = mastery * 15;
   const effects = [
@@ -1990,7 +1938,7 @@ function calc({
     upgraded: tacticalUpgraded,
     level: mastery,
     extraHp,
-    targetHp: target.hp,
+    targetHp,
     finalMod
   });
   if (tacticalEffect) effects.push(tacticalEffect);
@@ -2025,8 +1973,8 @@ function calc({
   // 装备独有效果伤害（诅咒 / 腐化 / 破裂…）：只算当前真的装上的
   effects.push(...equipmentEffectDamages(selected, context, effectToggles, { realisticEffectHits }));
   const damageEffects = effects.filter((effect) => !effect.excludeFromSubtotal);
-  const effectSubtotalRaw = damageEffects.reduce((sum, effect) => sum + effect.raw, 0);
-  const effectSubtotal = damageEffects.reduce((sum, effect) => sum + effect.value, 0);
+  const effectSubtotalRaw = getNumber(damageEffects.reduce((sum, effect) => sum + effect.raw, 0));
+  const effectSubtotal = getNumber(damageEffects.reduce((sum, effect) => sum + effect.value, 0));
   const comboSkills = heroSkills;
   const comboDamage = Object.fromEntries(comboSkills.map((skill) => [skill.id, skill.damage]));
   const comboRawDamage = Object.fromEntries(comboSkills.map((skill) => [skill.id, skill.rawDamage]));
@@ -2034,8 +1982,8 @@ function calc({
     .filter((combo) => combo.hero === selectedHero)
     .map((combo) => {
       const hitEntries = Object.entries(combo.hits || {}).filter(([, count]) => getNumber(count) > 0);
-      const value = hitEntries.reduce((sum, [skillId, count]) => sum + getNumber(comboDamage[skillId]) * getNumber(count), 0);
-      const rawValue = hitEntries.reduce((sum, [skillId, count]) => sum + getNumber(comboRawDamage[skillId]) * getNumber(count), 0);
+      const value = getNumber(hitEntries.reduce((sum, [skillId, count]) => sum + getNumber(comboDamage[skillId]) * getNumber(count), 0));
+      const rawValue = getNumber(hitEntries.reduce((sum, [skillId, count]) => sum + getNumber(comboRawDamage[skillId]) * getNumber(count), 0));
       const hitNote = hitEntries.map(([skillId, count]) => {
         const skill = comboSkills.find((item) => item.id === skillId);
         return `${skill?.title || skillId} x${getNumber(count)}`;
@@ -2043,13 +1991,16 @@ function calc({
       return { ...combo, rawValue, value, note: combo.note || hitNote };
     })
     .filter((combo) => Object.values(combo.hits || {}).some((count) => getNumber(count) > 0));
+  // 未解锁时只给技能面板预览，连招、排行和对比统一读取可用段。
+  const previewSegments = (wsDef?.segments || []).map(seg => calculateSkill(seg, effectiveWsLevel, context));
   const weaponSkill = wsDef ? {
     ...wsDef,
     weaponRaw: resolvedWeaponRaw,
     level: effectiveWsLevel,
     autoLevel: wsAutoLevel,
     unlocked: wsUnlocked,
-    segments: (wsDef.segments || []).map((seg) => calculateSkill(seg, effectiveWsLevel, context))
+    previewSegments,
+    segments: wsUnlocked ? previewSegments : []
   } : null;
   const extraHeroGroups = [];
 
@@ -2473,7 +2424,7 @@ function GearOptimizerDialog({
     const n = metricMeta?.digits > 0 ? round(v, metricMeta.digits) : Math.round(v);
     return n > 0 ? `+${n}` : `${n}`;
   };
-  const findItem = (name) => (name ? equipment.find((x) => x.name === name) : null);
+  const findItem = (name) => (name ? byName(equipment, name) : null);
   const supportsProcToggle = !metricKey.startsWith('stat:') && metricKey !== 'ba_dps' && metricKey !== 'ba_hit';
 
   return createPortal(
@@ -3126,17 +3077,25 @@ function HeaderCell({ children, note }) {
 }
 
 function Field({ label, value, onChange, suffix, min, max, step = 1, note }) {
+  // 正整数框清空时暂留空白，避免最低等级 1 被拼到下一次输入前面。
+  const [editingEmpty, setEditingEmpty] = useState(false);
   return (
     <label className="field">
       <LabelWithHelp note={note}>{label}</LabelWithHelp>
       <div className="fieldInput">
         <input
           type="number"
-          value={value}
+          value={editingEmpty ? '' : value}
           min={min}
           max={max}
           step={step}
-          onChange={(event) => onChange(getNumber(event.target.value))}
+          onBlur={() => setEditingEmpty(false)}
+          onChange={(event) => {
+            const text = event.target.value;
+            const empty = min > 0 && text === '';
+            setEditingEmpty(empty);
+            if (!empty) onChange(getNumber(text));
+          }}
         />
         {suffix ? <b>{suffix}</b> : null}
       </div>
@@ -3667,6 +3626,7 @@ export default function App() {
       };
     }
     const mergedForms = { ...(base.heroFormChoices || {}) };
+    delete mergedForms[sharedUrlBuild.selectedHero];
     if (sharedUrlBuild.heroFormChoice !== undefined) {
       mergedForms[sharedUrlBuild.selectedHero] = sharedUrlBuild.heroFormChoice;
     }
@@ -3691,7 +3651,7 @@ export default function App() {
       selfHp: sharedUrlBuild.selfHp,
       effectToggles: sharedUrlBuild.effectToggles,
       vampireFull: sharedUrlBuild.vampireFull,
-      r2Stacks: sharedUrlBuild.r2Stacks ?? base.r2Stacks,
+      ...restoreCombat(sharedUrlBuild.selectedHero, INITIAL_SKILLS, sharedUrlBuild.combat, base),
       damageBonus: sharedUrlBuild.damageBonus,
       skillReduction: sharedUrlBuild.skillReduction,
       heroFormChoices: mergedForms,
@@ -3710,7 +3670,7 @@ export default function App() {
   const [gear, setGear] = useState(() => ({ ...DEFAULT_GEAR, ...(initialWorkspaceState.gear || {}) }));
   const [weaponTypeFilter, setWeaponTypeFilter] = useState(initialWorkspaceState.weaponTypeFilter || '全部类型');
   const [selectedHero, setSelectedHero] = useState(initialWorkspaceState.selectedHero || DEFAULT_HERO);
-  const [mastery, setMastery] = useState(getNumber(initialWorkspaceState.mastery) || 20);
+  const [mastery, setMastery] = useState(() => clampMastery(initialWorkspaceState.mastery, 20));
   const [talentAp, setTalentAp] = useState(getNumber(initialWorkspaceState.talentAp));
   const [traitSelection, setTraitSelection] = useState(() => normalizeTraitSelection(initialWorkspaceState.traitSelection || DEFAULT_TRAIT_SELECTION));
   // 用户自己改过的配装，按「实验体|武器类型」存。有记录就盖过官方推荐路线的预设。
@@ -3722,7 +3682,7 @@ export default function App() {
   const adoptSavedLoadoutRef = useRef(Boolean(initialWorkspaceState.gear));
   const [targetIndex, setTargetIndex] = useState(Number.isInteger(initialWorkspaceState.targetIndex) ? initialWorkspaceState.targetIndex : 0);
   const [target, setTarget] = useState(() => (initialWorkspaceState.target ? { ...TARGETS[0], ...initialWorkspaceState.target } : TARGETS[0]));
-  const [targetMastery, setTargetMastery] = useState(getNumber(initialWorkspaceState.targetMastery) || 1);
+  const [targetMastery, setTargetMastery] = useState(() => clampMastery(initialWorkspaceState.targetMastery));
   const [selfHp, setSelfHp] = useState(getNumber(initialWorkspaceState.selfHp) || 2514);
   const [autoSyncSelfHp, setAutoSyncSelfHp] = useState(() => (
     initialWorkspaceState.autoSyncSelfHp === undefined ? true : Boolean(initialWorkspaceState.autoSyncSelfHp)
@@ -3730,8 +3690,8 @@ export default function App() {
   const [traitsCollapsed, setTraitsCollapsed] = useState(() => (
     initialWorkspaceState.traitsCollapsed === undefined ? true : Boolean(initialWorkspaceState.traitsCollapsed)
   ));
-  const [weaponSkillLevelOverride, setWeaponSkillLevelOverride] = useState(0);
-  const [hammerShredActive, setHammerShredActive] = useState(false);
+  const [weaponSkillLevelOverride, setWeaponSkillLevelOverride] = useState(initialWorkspaceState.weaponSkillLevelOverride ?? 0);
+  const [hammerShredActive, setHammerShredActive] = useState(Boolean(initialWorkspaceState.hammerShredActive));
   const [selfShield, setSelfShield] = useState(getNumber(initialWorkspaceState.selfShield));
   // 「一段时间内累计造成的伤害」，给按累计量折算的技能用（丹尼尔 W 灵感引爆的真伤）
   const [accumulatedDamage, setAccumulatedDamage] = useState(getNumber(initialWorkspaceState.accumulatedDamage));
@@ -3848,11 +3808,11 @@ export default function App() {
   const [configSaveStatus, setConfigSaveStatus] = useState('idle');
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ equipment, skills, talents, combos }));
+    saveLater(STORAGE_KEY, { equipment, skills, talents, combos });
   }, [equipment, skills, talents, combos]);
 
   useEffect(() => {
-    window.localStorage.setItem(WORKSPACE_STATE_KEY, JSON.stringify({
+    saveLater(WORKSPACE_STATE_KEY, {
       activePage,
       gear,
       weaponTypeFilter,
@@ -3882,6 +3842,8 @@ export default function App() {
       vampireFull,
       effectToggles,
       realisticEffectHits,
+      weaponSkillLevelOverride,
+      hammerShredActive,
       effectsCollapsed,
       heroAvatarQuery,
       showLowerTierEquipment,
@@ -3892,11 +3854,11 @@ export default function App() {
       selectedComparisonMastery,
       collapsedComparisonCharts,
       quickComboItems
-    }));
-  }, [activePage, gear, weaponTypeFilter, selectedHero, mastery, talentAp, traitSelection, heroLoadouts, targetIndex, target, targetMastery, targetHpPct, selfHpPct, heroModifierChoices, heroFormChoices, selfHp, autoSyncSelfHp, traitsCollapsed, selfShield, accumulatedDamage, damageBonus, skillReduction, r2Stacks, tacticalSkill, tacticalUpgraded, vampireFull, effectToggles, realisticEffectHits, effectsCollapsed, skillTargetCounts, heroAvatarQuery, showLowerTierEquipment, visibleStatKeys, skillLevels, comparisonSettings, comparisonScenarios, selectedComparisonMastery, collapsedComparisonCharts, quickComboItems]);
+    });
+  }, [activePage, gear, weaponTypeFilter, selectedHero, mastery, talentAp, traitSelection, heroLoadouts, targetIndex, target, targetMastery, targetHpPct, selfHpPct, heroModifierChoices, heroFormChoices, selfHp, autoSyncSelfHp, traitsCollapsed, selfShield, accumulatedDamage, damageBonus, skillReduction, r2Stacks, tacticalSkill, tacticalUpgraded, vampireFull, effectToggles, realisticEffectHits, weaponSkillLevelOverride, hammerShredActive, effectsCollapsed, skillTargetCounts, heroAvatarQuery, showLowerTierEquipment, visibleStatKeys, skillLevels, comparisonSettings, comparisonScenarios, selectedComparisonMastery, collapsedComparisonCharts, quickComboItems]);
 
   useEffect(() => {
-    window.localStorage.setItem(SAVED_PRESETS_KEY, JSON.stringify(savedHeroPresets));
+    saveLater(SAVED_PRESETS_KEY, savedHeroPresets);
   }, [savedHeroPresets]);
 
   useEffect(() => {
@@ -3915,14 +3877,14 @@ export default function App() {
   }, [selectedHero]);
 
   useEffect(() => {
-    window.localStorage.setItem(APP_SETTINGS_KEY, JSON.stringify({
+    saveLater(APP_SETTINGS_KEY, {
       useHeroAvatarPicker,
       useVisualGearPicker,
       editMode,
       showDamageTestHeroes,
       uiTheme,
       useLegacyUi: !wideLayout
-    }));
+    });
   }, [useHeroAvatarPicker, useVisualGearPicker, editMode, showDamageTestHeroes, uiTheme, wideLayout]);
 
   useEffect(() => {
@@ -3939,13 +3901,13 @@ export default function App() {
 
   useEffect(() => {
     if (HELP_NOTES_EDITABLE) {
-      window.localStorage.setItem(HELP_NOTES_KEY, JSON.stringify(helpNotes));
+      saveLater(HELP_NOTES_KEY, helpNotes);
     }
   }, [helpNotes]);
 
   useEffect(() => {
     if (HELP_NOTES_EDITABLE) {
-      window.localStorage.setItem(ANNOUNCEMENT_KEY, JSON.stringify(announcement));
+      saveLater(ANNOUNCEMENT_KEY, announcement);
     }
   }, [announcement]);
 
@@ -4081,7 +4043,8 @@ export default function App() {
 
   const selectedTraits = useMemo(() => selectedTraitsFrom(traitSelection), [traitSelection]);
   const hasBurstTrait = selectedTraits.some((trait) => TRAIT_EFFECTS[trait.id]?.dynamicDamage === 'burst');
-  const estimatedBurstBonus = Math.min(0.1, Math.max(0, (target.hp - selfHp) / selfHp) * 0.25);
+  const burstSelfHp = Math.max(1, getNumber(selfHp));
+  const estimatedBurstBonus = Math.min(0.1, Math.max(0, (getNumber(target.hp) - burstSelfHp) / burstSelfHp) * 0.25);
   const traitBonuses = useMemo(
     () => traitBonusesFor(selectedTraits, estimatedBurstBonus),
     [selectedTraits, estimatedBurstBonus]
@@ -4474,16 +4437,16 @@ export default function App() {
         label: resolvedLabel,
         unitFinal,
         unitRaw,
-        totalFinal: unitFinal * item.count,
-        totalRaw: unitRaw * item.count,
-        baseTotalFinal: baseUnitFinal !== undefined ? baseUnitFinal * item.count : undefined
+        totalFinal: getNumber(unitFinal * item.count),
+        totalRaw: getNumber(unitRaw * item.count),
+        baseTotalFinal: baseUnitFinal !== undefined ? getNumber(baseUnitFinal * item.count) : undefined
       };
     });
 
-    const totalDamage = items.reduce((s, x) => s + x.totalFinal, 0);
-    const totalRaw = items.reduce((s, x) => s + x.totalRaw, 0);
+    const totalDamage = getNumber(items.reduce((s, x) => s + x.totalFinal, 0));
+    const totalRaw = getNumber(items.reduce((s, x) => s + x.totalRaw, 0));
     const hasAllBase = activePin && items.length > 0 && items.every((x) => x.baseTotalFinal !== undefined);
-    const baseTotalDamage = hasAllBase ? items.reduce((s, x) => s + x.baseTotalFinal, 0) : undefined;
+    const baseTotalDamage = hasAllBase ? getNumber(items.reduce((s, x) => s + x.baseTotalFinal, 0)) : undefined;
     const targetMax = Math.max(1, getNumber(target.hp) || 1000);
     const startHpRatio = Math.max(0, Math.min(1, getNumber(targetHpPct) / 100));
     const startHp = Math.round(targetMax * startHpRatio);
@@ -5040,6 +5003,8 @@ export default function App() {
           .filter((item) => scenario.effectToggles[item.name])
           .map((item) => [item.name, true])),
         realisticEffectHits,
+        weaponSkillLevel: weaponSkillLevelOverride,
+        hammerShredActive,
         selectedHero,
         combos
       });
@@ -5076,7 +5041,7 @@ export default function App() {
         }
       };
     }))
-  ), [comparisonScenarios, comparisonMasteryLevels, comparisonSettings, equipment, skills, skillLevels, selectedCharacter, selectedTraits, talentAp, targetHpPct, selfHpPct, heroModifierChoices, activeHeroForm, skillTargetCounts, selfShield, accumulatedDamage, r2Stacks, tacticalSkill, tacticalUpgraded, realisticEffectHits, selectedHero, combos]);
+  ), [comparisonScenarios, comparisonMasteryLevels, comparisonSettings, equipment, skills, skillLevels, selectedCharacter, selectedTraits, talentAp, targetHpPct, selfHpPct, heroModifierChoices, activeHeroForm, skillTargetCounts, selfShield, accumulatedDamage, r2Stacks, tacticalSkill, tacticalUpgraded, realisticEffectHits, weaponSkillLevelOverride, hammerShredActive, selectedHero, combos]);
   // 勾选栏里能出现哪些指标：核心项恒在，其余项要「至少有一个方案真的有这个数值」
   const availableComparisonMetrics = useMemo(() => {
     const nonZero = new Set();
@@ -5302,11 +5267,14 @@ export default function App() {
   const heroCustomPresets = savedHeroPresets[selectedHero] || [];
 
   function buildShareUrl() {
-    const extra = {};
+    const extra = encodeCombat(selectedHero, skills, {
+      skillLevels, skillTargetCounts, heroModifierChoices, selfShield, accumulatedDamage,
+      realisticEffectHits, weaponSkillLevelOverride, hammerShredActive, r2Stacks
+    });
     const activeEf = Object.keys(activeEffectToggles).filter((k) => activeEffectToggles[k]);
     if (activeEf.length) extra.ef = activeEf;
     if (effectiveVampireFull) extra.vf = 1;
-    if (r2Stacks !== 1) extra.st = r2Stacks;
+
     if (damageBonus) extra.db = damageBonus;
     if (skillReduction) extra.sr = skillReduction;
     if (activeHeroForm !== undefined) extra.fm = activeHeroForm;
@@ -5324,7 +5292,7 @@ export default function App() {
     }
 
     const payload = {
-      v: 1,
+      v: 2,
       h: selectedCharacter?.code || selectedHero,
       m: mastery,
       w: selectedWeaponRaw || '',
@@ -6570,8 +6538,8 @@ export default function App() {
                 <span className="weaponSkillKeyBadge">D</span>
                 <strong>{ws.name}</strong>
                 <span className="weaponSkillMetaPill">{weaponTypeOfficialName(ws.weaponRaw)} · 冷却 {ws.cooldown}</span>
-                {!ws.unlocked && weaponSkillLevelOverride === 0 ? (
-                  <span className="weaponSkillLockedBadge" title="武器熟练度达到 Lv.5 解锁 1 级，当前按 Lv.1 预览">熟练未满5级(预览Lv.1)</span>
+                {!ws.unlocked ? (
+                  <span className="weaponSkillLockedBadge" title="熟练度达到 5 级解锁，预览不计入连招或换装排行">未解锁（预览 Lv.{ws.level}）</span>
                 ) : null}
               </div>
               <p className="weaponSkillSummary">{ws.summary}</p>
@@ -6582,7 +6550,8 @@ export default function App() {
               <label className="weaponSkillShredToggle" title="勾选后将锤子武器技能的减防计入目标最终防御与后续连招计算">
                 <input
                   type="checkbox"
-                  checked={hammerShredActive}
+                  disabled={!ws.unlocked}
+                  checked={ws.unlocked && hammerShredActive}
                   onChange={(e) => setHammerShredActive(e.target.checked)}
                 />
                 <span>减防 {pct(curShredPct)} 生效</span>
@@ -6603,9 +6572,9 @@ export default function App() {
             </div>
           </div>
         </div>
-        {ws.segments.length ? (
+        {ws.previewSegments.length ? (
           <div className="weaponSkillGrid">
-            {ws.segments.map((seg) => {
+            {ws.previewSegments.map((seg) => {
               const shortLabel = seg.title.replace(/^D\s*/, '');
               return (
                 <div className="skillDamageLeaf weaponSkillLeaf" key={seg.id}>
@@ -6636,12 +6605,12 @@ export default function App() {
                         raw={seg.rawDamage}
                         final={seg.damage}
                         baselineFinal={activePin?.skillMap?.[`ws:${seg.id}`]}
-                        onQuickCombo={() => appendQuickComboStep({
+                        onQuickCombo={ws.unlocked ? () => appendQuickComboStep({
                           key: `ws:${seg.id}`,
                           kind: 'weapon-skill',
                           refId: seg.id,
                           label: `D·${shortLabel}`
-                        })}
+                        }) : undefined}
                         quickComboTitle={`将 ${shortLabel} 加入连招`}
                       />
                     </div>
@@ -7490,7 +7459,7 @@ export default function App() {
                         {TACTICAL_SKILL_OPTIONS.map((name) => <option value={name} key={name}>{name}</option>)}
                       </select>
                     </label>
-                    <Field label="熟练度等级" value={mastery} onChange={setMastery} min={1} max={20} note={help('field.mastery')} />
+                    <Field label="熟练度等级" value={mastery} onChange={(value) => setMastery(clampMastery(value))} min={1} max={20} note={help('field.mastery')} />
                     <Field label="手动潜能法强" value={talentAp} onChange={setTalentAp} note={help('field.talentAp')} />
                   </div>
                 </>
@@ -7527,7 +7496,7 @@ export default function App() {
                       {TACTICAL_SKILL_OPTIONS.map((name) => <option value={name} key={name}>{name}</option>)}
                     </select>
                   </label>
-                  <Field label="熟练度等级" value={mastery} onChange={setMastery} min={1} max={20} note={help('field.mastery')} />
+                  <Field label="熟练度等级" value={mastery} onChange={(value) => setMastery(clampMastery(value))} min={1} max={20} note={help('field.mastery')} />
                   <Field label="手动潜能法强" value={talentAp} onChange={setTalentAp} note={help('field.talentAp')} />
                 </div>
               )}
@@ -8492,7 +8461,7 @@ export default function App() {
             </>
           ) : null}
         </div>
-        <p className="note">最终技能伤害 = 技能基础值 * 100 / (100 + 目标防御 * (1 - 防御降低) * (1 - 防穿%) - 防穿数值) * (1 + 伤害提升百分比 - 目标通用减伤 - 手动技能伤害减免 - 目标熟练度技能减伤)。目标熟练度 1 级按训练场木桩默认处理，不追加额外减伤。</p>
+        <p className="note">最终技能伤害 = 技能原始伤害 × 100 / (100 + 最终防御) × (1 + 增伤 - 通用减伤 - 技能减伤)。先算比例减防和百分比穿透，再扣固定穿透，最终防御最低为 0。负减伤按 0 计算，减伤合计达到 100% 时伤害归零。目标熟练度 1 级不追加技能减伤。</p>
       </details>
 
       {editMode ? (
