@@ -2,13 +2,13 @@
   "_comment": "官方补丁变更日志。每条记录的是「该补丁之后应该是什么值」（目标态），不是增量。",
   "_usage": "新版本上线：在 patches 末尾追加一段，然后跑 node scripts/apply-patch-log.mjs。脚本幂等，重跑只会跳过已达标的条目，不需要还原任何数据。",
   "gameVersion": {
-    "label": "13.3a",
-    "date": "2026-12-11",
-    "url": "https://playeternalreturn.com/posts/news/4014?hl=zh-CN",
-    "note": "已核对 13.3a 不停机维护。本次修复弥莎音效与特效显示、钴协议统计查看问题，计算数值沿用 13.3。",
-    "lastDataChange": "13.3"
+    "label": "13.4",
+    "date": "2026-12-23",
+    "url": "https://playeternalreturn.com/posts/news/4038?hl=zh-CN",
+    "note": "同步实验体、装备、熟练度与推荐出装。",
+    "lastDataChange": "13.4"
   },
-  "updatedAt": "2026-12-19T17:59:05.662Z",
+  "updatedAt": "2026-12-23T18:46:50.192Z",
   "patches": [
     {
       "version": "sweep-2023-07-19",
@@ -15702,6 +15702,365 @@
         }
       ],
       "note": "控制时长、部分技能冷却、厄喀翁 VF 值和储金袋荣誉值换算尚未自动计入。惩恶护盾已记录在装备效果说明。"
+    },
+    {
+      "version": "13.4",
+      "label": "13.4",
+      "date": "2026-12-23",
+      "url": "https://playeternalreturn.com/posts/news/4038?hl=zh-CN",
+      "title": "2026.12.23 - 13.4 更新日志",
+      "order": 20261223,
+      "skills": [
+        {
+          "id": "external-garnet-r-1076500-damage-stat1",
+          "hero": "盖瑞特",
+          "bases": "75,150,225",
+          "formula": "base + ap * 0.4 + targetCurrentHp * 0.12",
+          "was": {
+            "bases": "75,150,225",
+            "formula": "base + ap * 0.4 + targetCurrentHp * 0.15"
+          },
+          "coefficientText": "75/150/225(+技能增幅的40%)(+目标当前体力的12%)"
+        },
+        {
+          "id": "ingame-037-daniel-w-1037300-detonate-damage",
+          "hero": "丹尼尔",
+          "bases": "20,40,60,80,100",
+          "formula": "base + attack * 0.55",
+          "was": {
+            "bases": "20,40,60,80,100",
+            "formula": "base + attack * 0.6"
+          },
+          "coefficientText": "20/40/60/80/100(+攻击力的55%)"
+        },
+        {
+          "id": "ingame-037-daniel-r-1037510-damage-over-time",
+          "hero": "丹尼尔",
+          "bases": "10,30,50",
+          "formula": "base + attack * 0.25",
+          "was": {
+            "bases": "10,30,50",
+            "formula": "base + attack * 0.3"
+          },
+          "coefficientText": "10/30/50(+攻击力的25%)"
+        },
+        {
+          "id": "external-tia-p-1048100-blessed-chipmunk-skill-damage-stat2",
+          "hero": "蒂娅",
+          "bases": "40,75,110,145,180",
+          "formula": "base + ap * 1.4",
+          "was": {
+            "bases": "40,75,110,145,180",
+            "formula": "base + ap * 1.4"
+          },
+          "coefficientText": "伤害 40/75/110/145/180(+技能增幅140%)，恢复实际伤害的80%",
+          "healRatio": 0.8
+        },
+        {
+          "id": "ingame-001-jackie-r-1001510-slaughter-damage",
+          "hero": "杰琪",
+          "bases": "50,125,200",
+          "formula": "(base + attack * 0.4) * (1 + Math.min(1, targetLostHp / (targetHp * 0.7)))",
+          "was": {
+            "bases": "50,125,200",
+            "formula": "(base + attack * 0.4) * (1 + Math.min(1, targetLostHp / (targetHp * 0.7)))"
+          },
+          "coefficientText": "[屠杀] 伤害量 50/125/200，按敌人已失体力在 50(+攻击力40%) ~ 100(+攻击力80%) 之间变化，恢复实际伤害的40%",
+          "healRatio": 0.4
+        },
+        {
+          "id": "calib-lenore-w-1075300-shield",
+          "hero": "莉诺尔",
+          "bases": "70,85,100,115,130",
+          "formula": "base + ap * 0.35",
+          "was": {
+            "bases": "70,85,100,115,130",
+            "formula": "base + ap * 0.3"
+          },
+          "coefficientText": "70/85/100/115/130(+技能增幅的35%)"
+        },
+        {
+          "id": "augment-025-bernice-q-1025200-enhanced-damage-stat3",
+          "hero": "伯尼斯",
+          "bases": "90,130,170,210,250",
+          "formula": "base + attack * 1.2",
+          "was": {
+            "bases": "90,130,170,210,250",
+            "formula": "base + attack * 1"
+          },
+          "coefficientText": "90/130/170/210/250(+攻击力的120%)"
+        },
+        {
+          "id": "ingame-042-bianca-e-1042400-heal",
+          "hero": "比安卡",
+          "bases": "40,60,80,100,120",
+          "formula": "base + ap * 0.3",
+          "was": {
+            "bases": "25,35,45,55,65",
+            "formula": "base + ap * 0.3"
+          },
+          "coefficientText": "40/60/80/100/120(+技能增幅的30%)"
+        },
+        {
+          "id": "ingame-016-silvia-q-1016210-bike-spin",
+          "hero": "西尔维娅",
+          "bases": "60,90,120,150,180",
+          "formula": "base + ap * 0.65",
+          "was": {
+            "bases": "50,80,110,140,170",
+            "formula": "base + ap * 0.65"
+          },
+          "coefficientText": "60/90/120/150/180(+技能增幅的65%)"
+        },
+        {
+          "id": "ingame-016-silvia-e-1016410-bike-wheelie",
+          "hero": "西尔维娅",
+          "bases": "60,85,110,135,160",
+          "formula": "base + ap * 0.55",
+          "was": {
+            "bases": "40,70,100,130,160",
+            "formula": "base + ap * 0.55"
+          },
+          "coefficientText": "60/85/110/135/160(+技能增幅的55%)"
+        },
+        {
+          "id": "ingame-066-arda-p-1066100-essence-heal",
+          "hero": "阿尔达",
+          "bases": "50,85,120",
+          "formula": "base + ap * 0.15",
+          "was": {
+            "bases": "50,85,120",
+            "formula": "base + ap * 0.1"
+          },
+          "coefficientText": "体力恢复 50/85/120(+技能增幅的15%)"
+        },
+        {
+          "id": "calib-abigail-w-1067300-shield",
+          "hero": "艾比盖尔",
+          "bases": "70,95,120,145,170",
+          "formula": "base + ap * 0.4",
+          "was": {
+            "bases": "50,75,100,125,150",
+            "formula": "base + ap * 0.35"
+          },
+          "coefficientText": "基础护盾 70/95/120/145/170(+技能增幅的40%)"
+        },
+        {
+          "id": "external-alex-w-1027300-damage-stat1",
+          "hero": "亚历克斯",
+          "bases": "45,75,105,135,165",
+          "formula": "base + attack * 0.6",
+          "was": {
+            "bases": "45,75,105,135,165",
+            "formula": "base + attack * 0.7"
+          },
+          "coefficientText": "45/75/105/135/165(+攻击力的60%)"
+        },
+        {
+          "id": "external-estelle-e-1055400-forcible-entry-damage-stat2",
+          "hero": "艾丝蒂尔",
+          "bases": "60,85,110,135,160",
+          "formula": "base + ap * 0.6 + maxHp * 0.1",
+          "was": {
+            "bases": "60,85,110,135,160",
+            "formula": "base + ap * 0.7 + maxHp * 0.1"
+          },
+          "coefficientText": "60/85/110/135/160(+技能增幅的60%)(+体力上限的 10%)"
+        },
+        {
+          "id": "ingame-032-william-q-1032200-extra-ball-basic-attack",
+          "hero": "威廉",
+          "bases": "0,0,0,0,0",
+          "formula": "attack * [1.04,1.06,1.08,1.10,1.12][level - 1]",
+          "was": {
+            "bases": "0,0,0,0,0",
+            "formula": "attack * [1.03,1.06,1.09,1.12,1.15][level - 1]"
+          },
+          "coefficientText": "攻击力的104/106/108/110/112%"
+        },
+        {
+          "id": "calib-080-istvan-e-base",
+          "hero": "伊舒特",
+          "bases": "80,100,120,140,160",
+          "formula": "base + attack * 0.65",
+          "was": {
+            "bases": "50,80,110,140,170",
+            "formula": "base + attack * 0.7"
+          },
+          "coefficientText": "80/100/120/140/160(+攻击力的65%)"
+        },
+        {
+          "id": "ingame-063-lyanh-p-1063100-corruption-heal",
+          "hero": "伊安",
+          "bases": "0,0,0",
+          "formula": "selfLostHp * 0.25",
+          "was": {
+            "bases": "0,0,0",
+            "formula": "selfLostHp * 0.2"
+          },
+          "coefficientText": "恢复已失体力的25%"
+        },
+        {
+          "id": "augment-038-jenny-e-1038400-extra-damage-stat3",
+          "hero": "珍妮",
+          "bases": "60,100,140,180,220",
+          "formula": "base + ap * 0.6",
+          "was": {
+            "bases": "60,95,130,165,200",
+            "formula": "base + ap * 0.6"
+          },
+          "coefficientText": "60/100/140/180/220(+技能增幅的60%)"
+        },
+        {
+          "id": "calib-karla-q-1054200-damage",
+          "hero": "卡拉",
+          "bases": "0,0,0,0,0",
+          "formula": "attack * [1.18,1.26,1.34,1.42,1.50][level - 1]",
+          "was": {
+            "bases": "0,0,0,0,0",
+            "formula": "attack * [1.23,1.31,1.39,1.47,1.55][level - 1]"
+          },
+          "coefficientText": "攻击力的118/126/134/142/150%"
+        },
+        {
+          "id": "external-karla-w-1054300-damage-stat1",
+          "hero": "卡拉",
+          "bases": "80,105,130,155,180",
+          "formula": "(base + attack * 0.3 + ap * 0.78) * (1 + critChance * 0.65)",
+          "was": {
+            "bases": "80,105,130,155,180",
+            "formula": "(base + attack * 0.3 + ap * 0.75) * (1 + critChance * 0.65)"
+          },
+          "coefficientText": "(80/105/130/155/180 + 攻击力30% + 技能增幅78%) × (1 + 暴击率×65%)"
+        },
+        {
+          "id": "external-kenneth-e-1071400-damage-stat1",
+          "hero": "肯尼思",
+          "bases": "4,8,12,16,20",
+          "formula": "base + attack * 0.2",
+          "was": {
+            "bases": "8,16,24,32,40",
+            "formula": "base + attack * 0.25"
+          },
+          "coefficientText": "4/8/12/16/20(+攻击力的20%)"
+        },
+        {
+          "id": "ingame-087-coraline-e-1087400-white-mirror-shield",
+          "hero": "卡洛琳",
+          "bases": "60,85,110,135,160",
+          "formula": "base + ap * 0.4",
+          "was": {
+            "bases": "60,85,110,135,160",
+            "formula": "base + ap * 0.35"
+          },
+          "coefficientText": "60/85/110/135/160(+技能增幅的40%)"
+        },
+        {
+          "id": "ingame-040-chloe-q-1040200-damage",
+          "hero": "克洛伊",
+          "bases": "70,90,110,130,150",
+          "formula": "base + ([4,7,10][passiveLevel - 1] + attack * (0.62 + (heroLevel - 1) * 0.02)) * 0.9",
+          "was": {
+            "bases": "70,90,110,130,150",
+            "formula": "base + ([4,7,10][passiveLevel - 1] + attack * (0.62 + (heroLevel - 1) * 0.02)) * 0.8"
+          },
+          "coefficientText": "70/90/110/130/150(+妮娜攻击力的90%)"
+        },
+        {
+          "id": "ingame-040-chloe-e-1040400-nina-damage",
+          "hero": "克洛伊",
+          "bases": "50,80,110,140,170",
+          "formula": "base + ([4,7,10][passiveLevel - 1] + attack * (0.62 + (heroLevel - 1) * 0.02)) * 0.65",
+          "was": {
+            "bases": "50,80,110,140,170",
+            "formula": "base + ([4,7,10][passiveLevel - 1] + attack * (0.62 + (heroLevel - 1) * 0.02)) * 0.6"
+          },
+          "coefficientText": "50/80/110/140/170(+妮娜攻击力的65%)"
+        },
+        {
+          "id": "007-hyunwoo-q-1007200-damage-by-level",
+          "hero": "玄佑",
+          "bases": "90,130,170,210,250",
+          "formula": "base + extraAttack * 0.9 + ap * 0.9",
+          "was": {
+            "bases": "90,130,170,210,250",
+            "formula": "base + extraAttack * 0.9 + ap * 0.85"
+          },
+          "coefficientText": "90/130/170/210/250(+额外攻击力 90%)(+技能增幅的90%)"
+        },
+        {
+          "id": "patch-134-alonso-p",
+          "create": true,
+          "hero": "阿隆索",
+          "slot": "P",
+          "title": "P 等离子抗盾 体力恢复",
+          "group": 1068100,
+          "bases": "40,60,80",
+          "kind": "heal",
+          "coefficientText": "40/60/80(+体力上限的 3/4/5%)",
+          "formula": "base + maxHp * [0.03,0.04,0.05][level - 1]"
+        },
+        {
+          "id": "patch-134-istvan-w",
+          "create": true,
+          "hero": "伊舒特",
+          "slot": "W",
+          "title": "W 量子纠缠 护盾",
+          "group": 1080300,
+          "bases": "50,75,100,125,150",
+          "kind": "shield",
+          "coefficientText": "50/75/100/125/150(+攻击力的100%)",
+          "formula": "base + attack"
+        },
+        {
+          "id": "patch-134-istvan-e",
+          "create": true,
+          "hero": "伊舒特",
+          "slot": "E",
+          "title": "E 路径积分 目标减防",
+          "group": 1080400,
+          "bases": "15,15,15,15,15",
+          "kind": "buff",
+          "coefficientText": "目标防御力降低15%",
+          "formula": "base",
+          "buffKey": "targetDefensePct",
+          "stackLabel": "已命中普通 E",
+          "maxStacks": 1,
+          "defaultStacks": 0
+        },
+        {
+          "id": "patch-134-coraline-e",
+          "create": true,
+          "hero": "卡洛琳",
+          "slot": "E",
+          "title": "E 罪业枷锁 黑镜减防",
+          "group": 1087400,
+          "bases": "12,13,14,15,16",
+          "kind": "buff",
+          "coefficientText": "目标防御力降低12/13/14/15/16%",
+          "formula": "base",
+          "buffKey": "targetDefensePct",
+          "stackLabel": "已命中黑镜 E",
+          "maxStacks": 1,
+          "defaultStacks": 0
+        },
+        {
+          "id": "patch-134-chiara-r",
+          "create": true,
+          "hero": "奇娅拉",
+          "slot": "R",
+          "title": "R 献祭炼狱 体力上限",
+          "group": 1014500,
+          "bases": "200,275,350",
+          "kind": "buff",
+          "coefficientText": "体力上限增加200/275/350",
+          "formula": "base",
+          "buffKey": "maxHp",
+          "stackLabel": "献祭炼狱生效中",
+          "maxStacks": 1,
+          "defaultStacks": 0
+        }
+      ]
     }
   ]
 }

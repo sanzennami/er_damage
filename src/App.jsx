@@ -71,7 +71,7 @@ import {
   statConversionFor
 } from './lib/specialRules.js';
 
-const APP_VERSION = 'v0.2.103';
+const APP_VERSION = 'v0.2.104';
 
 const pendingWrites = new Map();
 
@@ -1609,11 +1609,25 @@ function calc({
   const talentPenPct = getNumber(traitBonuses.penPct);
   const talentDamageBonus = getNumber(traitBonuses.dmgAmp);
   // 玛蒂娜那种带形态开关的英雄，只保留当前形态的条目（不写 form 的条目两态都留）
+  const rattlesnake = selected.some((item) => item.type === '武器' && item.name.includes('响尾蛇'));
   const selectedHeroSkillRows = filterSkillsByForm(
     selectedHero,
     skillTable.filter((skill) => skill.hero === selectedHero),
     heroForm
-  );
+  ).map((skill) => {
+    if (!rattlesnake || skill.dataKey !== 'VfDamageBonus') return skill;
+    return {
+      ...skill,
+      bases: '0.18,0.30,0.42,0.54',
+      buffKey: 'skillDamageBonus',
+      coefficientText: '响尾蛇每点 VF 增加 0.18/0.30/0.42/0.54% 技能伤害',
+      sourceNote: '13.4 响尾蛇满 VF 技能额外伤害 18/30/42/54%',
+      sourceUrl: 'https://playeternalreturn.com/posts/news/4038?hl=zh-CN',
+      sourceTitle: '2026.12.23 - 13.4 更新日志',
+      source: 'official-patch-note',
+      patchVersion: '13.4'
+    };
+  });
   // 增益类条目（卡洛琳 W 的镜子技能增幅）：按所在技能等级 × 已选层数进对应的桶
   const buffs = buffTotals(selectedHeroSkillRows, skillLevels, skillTargetCounts);
   const offensePath = primaryOffensePath({ skills: selectedHeroSkillRows, masteryStat });
@@ -1877,7 +1891,7 @@ function calc({
       kind: 'heal',
       level: skill.level,
       rawDamage: getNumber(healPerHit * hits),
-      coefficientText: `按结算后的额外技能伤害 × ${pct(skill.healRatio)}，共 ${hits} 次命中`
+      coefficientText: `按结算后的技能伤害 × ${pct(skill.healRatio)}，共 ${hits} 次命中`
     });
   }
   const healTotal = supportSkills.filter((skill) => skill.kind === 'heal')

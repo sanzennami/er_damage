@@ -1,7 +1,7 @@
 {
   "_comment": "装备总表：属性定义 + 全部装备。与英雄技能分开存储。",
   "_usage": "改官方装备数值直接改这里；新增自定义装备追加一条，name 不要与官方重名。",
-  "generatedAt": "2026-12-10T12:33:21.867Z",
+  "generatedAt": "2026-12-23T18:44:23.877Z",
   "source": "https://github.com/pypy-vrc/er-gamedata.git",
   "counts": {
     "items": 666,
@@ -756,11 +756,11 @@
       "makeMaterial2": 401211,
       "effect": "",
       "stats": {
-        "attackPower": 54,
+        "attackPower": 55,
         "attackSpeedRatio": 0.25
       },
       "ap": 0,
-      "attackPower": 54,
+      "attackPower": 55,
       "cd": 0,
       "pen": 0,
       "penPct": 0,
@@ -1961,16 +1961,17 @@
       "effect": "",
       "stats": {
         "attackPower": 30,
-        "skillAmp": 82
+        "skillAmp": 78,
+        "maxHp": 80
       },
-      "ap": 82,
+      "ap": 78,
       "attackPower": 30,
       "cd": 0,
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 0,
+      "maxHp": 80,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -2432,7 +2433,7 @@
       "stats": {
         "attackPower": 34,
         "skillAmp": 75,
-        "maxHp": 80
+        "maxHp": 100
       },
       "ap": 75,
       "attackPower": 34,
@@ -2441,7 +2442,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 80,
+      "maxHp": 100,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -2785,7 +2786,7 @@
       "stats": {
         "attackPower": 40,
         "skillAmp": 90,
-        "maxHp": 120
+        "maxHp": 150
       },
       "ap": 90,
       "attackPower": 40,
@@ -2794,7 +2795,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 120,
+      "maxHp": 150,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -3850,7 +3851,7 @@
       "effect": "",
       "stats": {
         "attackPower": 82,
-        "maxHp": 120
+        "maxHp": 150
       },
       "ap": 0,
       "attackPower": 82,
@@ -3859,7 +3860,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 120,
+      "maxHp": 150,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -4607,10 +4608,10 @@
       "effect": "",
       "stats": {
         "attackPower": 40,
-        "skillAmp": 68,
+        "skillAmp": 71,
         "cooldownReduction": 10
       },
-      "ap": 68,
+      "ap": 71,
       "attackPower": 40,
       "cd": 10,
       "pen": 0,
@@ -4671,10 +4672,10 @@
       "effect": "",
       "stats": {
         "attackPower": 40,
-        "skillAmp": 82,
+        "skillAmp": 84,
         "moveSpeedRatio": 0.02
       },
-      "ap": 82,
+      "ap": 84,
       "attackPower": 40,
       "cd": 0,
       "pen": 0,
@@ -4833,11 +4834,11 @@
       "effect": "",
       "stats": {
         "attackPower": 45,
-        "skillAmp": 84,
+        "skillAmp": 86,
         "cooldownReduction": 15,
         "moveSpeedRatio": 0.02
       },
-      "ap": 84,
+      "ap": 86,
       "attackPower": 45,
       "cd": 15,
       "pen": 0,
@@ -5239,18 +5240,18 @@
       "makeMaterial2": 401114,
       "effect": "",
       "stats": {
-        "attackPower": 63,
-        "maxHp": 100,
+        "attackPower": 65,
+        "maxHp": 120,
         "moveSpeedRatio": 0.02
       },
       "ap": 0,
-      "attackPower": 63,
+      "attackPower": 65,
       "cd": 0,
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 100,
+      "maxHp": 120,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -5272,10 +5273,10 @@
       "effect": "",
       "stats": {
         "attackPower": 32,
-        "skillAmp": 64,
+        "skillAmp": 66,
         "cooldownReduction": 15
       },
-      "ap": 64,
+      "ap": 66,
       "attackPower": 32,
       "cd": 15,
       "pen": 0,
@@ -5909,13 +5910,13 @@
       "makeMaterial2": 401208,
       "effect": "",
       "stats": {
-        "attackPower": 60,
+        "attackPower": 62,
         "defense": 8,
         "attackSpeedRatio": 0.4,
         "cooldownReduction": 10
       },
       "ap": 0,
-      "attackPower": 60,
+      "attackPower": 62,
       "cd": 10,
       "pen": 0,
       "penPct": 0,
@@ -6292,7 +6293,7 @@
       "effect": "",
       "stats": {
         "attackPower": 76,
-        "attackSpeedRatio": 0.25
+        "attackSpeedRatio": 0.3
       },
       "ap": 0,
       "attackPower": 76,
@@ -6449,9 +6450,9 @@
       "effect": "",
       "stats": {
         "attackPower": 40,
-        "skillAmp": 94
+        "skillAmp": 96
       },
-      "ap": 94,
+      "ap": 96,
       "attackPower": 40,
       "cd": 0,
       "pen": 0,
@@ -6480,10 +6481,10 @@
       "effect": "",
       "stats": {
         "attackPower": 33,
-        "skillAmp": 68,
+        "skillAmp": 70,
         "attackSpeedRatio": 0.2
       },
-      "ap": 68,
+      "ap": 70,
       "attackPower": 33,
       "cd": 0,
       "pen": 0,
@@ -7045,10 +7046,10 @@
       "effect": "",
       "stats": {
         "attackPower": 30,
-        "skillAmp": 66,
+        "skillAmp": 68,
         "cooldownReduction": 10
       },
-      "ap": 66,
+      "ap": 68,
       "attackPower": 30,
       "cd": 10,
       "pen": 0,
@@ -7609,7 +7610,7 @@
       "effect": "",
       "stats": {
         "attackPower": 72,
-        "attackSpeedRatio": 0.3,
+        "attackSpeedRatio": 0.35,
         "moveSpeedRatio": 0.02
       },
       "ap": 0,
@@ -8644,7 +8645,7 @@
       "effect": "",
       "stats": {
         "attackPower": 75,
-        "attackSpeedRatio": 0.3,
+        "attackSpeedRatio": 0.35,
         "cooldownReduction": 10
       },
       "ap": 0,
@@ -8709,7 +8710,7 @@
       "effect": "",
       "stats": {
         "attackPower": 66,
-        "attackSpeedRatio": 0.3
+        "attackSpeedRatio": 0.25
       },
       "ap": 0,
       "attackPower": 66,
@@ -9148,7 +9149,7 @@
       "stats": {
         "attackPower": 75,
         "attackSpeedRatio": 0.25,
-        "normalLifeSteal": 0.08
+        "normalLifeSteal": 0.1
       },
       "ap": 0,
       "attackPower": 75,
@@ -9273,10 +9274,10 @@
       "effect": "",
       "stats": {
         "attackPower": 35,
-        "skillAmp": 82,
+        "skillAmp": 84,
         "attackSpeedRatio": 0.25
       },
-      "ap": 82,
+      "ap": 84,
       "attackPower": 35,
       "cd": 0,
       "pen": 0,
@@ -10142,9 +10143,9 @@
       "effect": "",
       "stats": {
         "attackPower": 38,
-        "skillAmp": 85
+        "skillAmp": 82
       },
-      "ap": 85,
+      "ap": 82,
       "attackPower": 38,
       "cd": 0,
       "pen": 0,
@@ -10203,10 +10204,10 @@
       "effect": "",
       "stats": {
         "attackPower": 35,
-        "skillAmp": 68,
+        "skillAmp": 70,
         "cooldownReduction": 10
       },
-      "ap": 68,
+      "ap": 70,
       "attackPower": 35,
       "cd": 10,
       "pen": 0,
@@ -10298,7 +10299,7 @@
       "effect": "",
       "stats": {
         "attackPower": 56,
-        "attackSpeedRatio": 0.15,
+        "attackSpeedRatio": 0.2,
         "criticalStrikeChance": 0.25
       },
       "ap": 0,
@@ -10364,10 +10365,10 @@
       "effect": "",
       "stats": {
         "attackPower": 38,
-        "skillAmp": 86,
+        "skillAmp": 88,
         "cooldownReduction": 15
       },
-      "ap": 86,
+      "ap": 88,
       "attackPower": 38,
       "cd": 15,
       "pen": 0,
@@ -10613,10 +10614,10 @@
       "effect": "",
       "stats": {
         "attackPower": 25,
-        "skillAmp": 71,
+        "skillAmp": 73,
         "cooldownReduction": 10
       },
-      "ap": 71,
+      "ap": 73,
       "attackPower": 25,
       "cd": 10,
       "pen": 0,
@@ -10772,12 +10773,12 @@
       "makeMaterial2": 401209,
       "effect": "",
       "stats": {
-        "attackPower": 62,
+        "attackPower": 64,
         "criticalStrikeChance": 0.22,
         "criticalStrikeDamage": 0.09
       },
       "ap": 0,
-      "attackPower": 62,
+      "attackPower": 64,
       "cd": 0,
       "pen": 0,
       "penPct": 0,
@@ -10902,7 +10903,7 @@
       "effect": "",
       "stats": {
         "attackPower": 57,
-        "maxHp": 120,
+        "maxHp": 150,
         "attackSpeedRatio": 0.3
       },
       "ap": 0,
@@ -10912,7 +10913,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 120,
+      "maxHp": 150,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -10965,7 +10966,7 @@
       "makeMaterial2": 401401,
       "effect": "",
       "stats": {
-        "attackPower": 8,
+        "attackPower": 10,
         "adaptiveForce": 58,
         "attackSpeedRatio": 0.3,
         "criticalStrikeDamage": 0.12,
@@ -10973,7 +10974,7 @@
         "penetrationDefenseRatio": 0.1
       },
       "ap": 58,
-      "attackPower": 8,
+      "attackPower": 10,
       "cd": 15,
       "pen": 0,
       "penPct": 0.1,
@@ -11001,7 +11002,7 @@
       "effect": "",
       "stats": {
         "attackPower": 60,
-        "maxHp": 150,
+        "maxHp": 180,
         "attackSpeedRatio": 0.3
       },
       "ap": 0,
@@ -11011,7 +11012,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 150,
+      "maxHp": 180,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -11064,14 +11065,14 @@
       "makeMaterial2": 401405,
       "effect": "",
       "stats": {
-        "attackPower": 64,
+        "attackPower": 66,
         "attackSpeedRatio": 0.3,
         "criticalStrikeChance": 0.2,
         "criticalStrikeDamage": 0.1,
         "penetrationDefenseRatio": 0.07
       },
       "ap": 0,
-      "attackPower": 64,
+      "attackPower": 66,
       "cd": 0,
       "pen": 0,
       "penPct": 0.07,
@@ -11596,11 +11597,11 @@
       "makeMaterial2": 401107,
       "effect": "",
       "stats": {
-        "attackPower": 64,
-        "attackSpeedRatio": 0.4
+        "attackPower": 65,
+        "attackSpeedRatio": 0.42
       },
       "ap": 0,
-      "attackPower": 64,
+      "attackPower": 65,
       "cd": 0,
       "pen": 0,
       "penPct": 0,
@@ -11977,13 +11978,13 @@
       "makeMaterial2": 401212,
       "effect": "",
       "stats": {
-        "attackPower": 58,
+        "attackPower": 61,
         "attackSpeedRatio": 0.2,
         "cooldownReduction": 15,
         "sightRange": 1
       },
       "ap": 0,
-      "attackPower": 58,
+      "attackPower": 61,
       "cd": 15,
       "pen": 0,
       "penPct": 0,
@@ -12176,13 +12177,13 @@
       "makeMaterial2": 401209,
       "effect": "",
       "stats": {
-        "attackPower": 72,
+        "attackPower": 74,
         "attackSpeedRatio": 0.4,
         "cooldownReduction": 15,
         "sightRange": 1
       },
       "ap": 0,
-      "attackPower": 72,
+      "attackPower": 74,
       "cd": 15,
       "pen": 0,
       "penPct": 0,
@@ -12567,7 +12568,7 @@
       "stats": {
         "attackPower": 25,
         "skillAmp": 66,
-        "maxHp": 70,
+        "maxHp": 100,
         "cooldownReduction": 10
       },
       "ap": 66,
@@ -12577,7 +12578,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 70,
+      "maxHp": 100,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -12664,9 +12665,9 @@
       "effect": "",
       "stats": {
         "attackPower": 40,
-        "skillAmp": 97
+        "skillAmp": 100
       },
-      "ap": 97,
+      "ap": 100,
       "attackPower": 40,
       "cd": 0,
       "pen": 0,
@@ -14747,11 +14748,11 @@
       "effect": "",
       "stats": {
         "skillAmp": 82,
-        "cooldownReduction": 15
+        "cooldownReduction": 10
       },
       "ap": 82,
       "attackPower": 0,
-      "cd": 15,
+      "cd": 10,
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
@@ -15258,7 +15259,7 @@
       "effect": "",
       "stats": {
         "attackPower": 25,
-        "maxHp": 150,
+        "maxHp": 180,
         "attackSpeedRatio": 0.25,
         "cooldownReduction": 15
       },
@@ -15269,7 +15270,7 @@
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
-      "maxHp": 150,
+      "maxHp": 180,
       "sightRange": 0,
       "dmgAmp": 0
     },
@@ -15421,7 +15422,7 @@
       "effect": "",
       "stats": {
         "defense": 15,
-        "maxHpByLv": 17,
+        "maxHpByLv": 18,
         "hpRegenRatio": 1
       },
       "ap": 0,
@@ -16462,7 +16463,7 @@
       "makeMaterial2": 101101,
       "effect": "",
       "stats": {
-        "defense": 28,
+        "defense": 30,
         "maxHpByLv": 18,
         "cooldownReduction": 10
       },
@@ -16472,7 +16473,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 28,
+      "defense": 30,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -16561,7 +16562,7 @@
       "stats": {
         "attackPower": 10,
         "attackPowerByLv": 3,
-        "defense": 12,
+        "defense": 14,
         "attackSpeedRatio": 0.15,
         "cooldownReduction": 10
       },
@@ -16571,7 +16572,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 12,
+      "defense": 14,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -17184,7 +17185,7 @@
       "stats": {
         "attackPower": 10,
         "attackPowerByLv": 3,
-        "defense": 20,
+        "defense": 22,
         "attackSpeedRatio": 0.42
       },
       "ap": 0,
@@ -17193,7 +17194,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 20,
+      "defense": 22,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -17641,7 +17642,7 @@
       "stats": {
         "attackPower": 15,
         "attackPowerByLv": 3,
-        "defense": 20,
+        "defense": 22,
         "attackSpeedRatio": 0.3,
         "ultCooldownReduction": 20
       },
@@ -17651,7 +17652,7 @@
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
-      "defense": 20,
+      "defense": 22,
       "maxHp": 0,
       "sightRange": 0,
       "dmgAmp": 0
@@ -17806,11 +17807,11 @@
         "attackPowerByLv": 3,
         "defense": 25,
         "maxHp": 200,
-        "cooldownReduction": 15
+        "cooldownReduction": 10
       },
       "ap": 0,
       "attackPower": 0,
-      "cd": 15,
+      "cd": 10,
       "pen": 0,
       "penPct": 0,
       "apPct": 0,
@@ -17869,11 +17870,11 @@
       "effect": "",
       "stats": {
         "defense": 25,
-        "skillAmp": 15,
+        "skillAmp": 18,
         "skillAmpByLevel": 5,
         "attackSpeedRatio": 0.2
       },
-      "ap": 15,
+      "ap": 18,
       "attackPower": 0,
       "cd": 0,
       "pen": 0,
@@ -19022,14 +19023,14 @@
       "makeMaterial2": 401208,
       "effect": "",
       "stats": {
-        "attackPower": 35,
+        "attackPower": 33,
         "cooldownReduction": 20,
-        "penetrationDefense": 13
+        "penetrationDefense": 11
       },
       "ap": 0,
-      "attackPower": 35,
+      "attackPower": 33,
       "cd": 20,
-      "pen": 13,
+      "pen": 11,
       "penPct": 0,
       "apPct": 0,
       "defense": 0,
@@ -19710,7 +19711,7 @@
       "effect": "",
       "stats": {
         "skillAmp": 60,
-        "skillAmpRatio": 0.05,
+        "skillAmpRatio": 0.06,
         "moveSpeed": 0.25
       },
       "ap": 60,
@@ -19718,7 +19719,7 @@
       "cd": 0,
       "pen": 0,
       "penPct": 0,
-      "apPct": 0.05,
+      "apPct": 0.06,
       "defense": 0,
       "maxHp": 0,
       "sightRange": 0,
@@ -20770,12 +20771,12 @@
       "makeMaterial2": 401208,
       "effect": "",
       "stats": {
-        "attackPower": 16,
+        "attackPower": 18,
         "attackSpeedRatio": 0.3,
         "criticalStrikeChance": 0.35
       },
       "ap": 0,
-      "attackPower": 16,
+      "attackPower": 18,
       "cd": 0,
       "pen": 0,
       "penPct": 0,

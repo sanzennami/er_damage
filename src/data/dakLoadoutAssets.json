@@ -2,7 +2,7 @@
   "sourcePage": "https://dak.gg/er/routes/simulator/YuMin",
   "apiBase": "https://er.dakgg.io/api/v1/data",
   "locale": "zh-CN",
-  "generatedAt": "2026-12-10T12:33:25.552Z",
+  "generatedAt": "2026-12-23T18:44:26.775Z",
   "naming": {
     "traitGroups": "assets/loadout/trait-groups/group-{groupKey}.png",
     "traits": "assets/loadout/traits/trait-{id}-{groupKey}-{type}.png",
@@ -973,7 +973,7 @@
     {
       "id": 7910111,
       "name": "攻击力 II",
-      "tooltip": "攻击力增加?。",
+      "tooltip": "增加攻击力。",
       "group": "Cobalt",
       "groupName": "无分组",
       "type": "Cobalt",
